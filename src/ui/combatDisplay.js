@@ -17,14 +17,15 @@ export function initCombatDisplay() {
 
   function updateEnemyLabel() {
     if (!enemyLabel) return
+    const star = (!enemy.isChest && !enemy.isBoss && enemy.affix) ? '(★) ' : ''
     if (enemy.isChest) {
       enemyLabel.textContent = `📦 TREASURE CHEST (W${gameManager.wave})`
     } else if (enemy.isBoss) {
       enemyLabel.textContent = `BOSS: ${enemy.name} (W${gameManager.wave})`
     } else if (gameManager.farmMode.active) {
-      enemyLabel.textContent = `${enemy.name} (W${gameManager.farmMode.bossWave - 1})`
+      enemyLabel.textContent = `${star}${enemy.name} (W${gameManager.farmMode.bossWave - 1})`
     } else {
-      enemyLabel.textContent = `${enemy.name} (W${gameManager.wave})`
+      enemyLabel.textContent = `${star}${enemy.name} (W${gameManager.wave})`
     }
   }
 
@@ -72,6 +73,7 @@ export function initCombatDisplay() {
     } else {
       enemyAffix.style.display = 'none'
     }
+    updateEnemyLabel()
   }
 
   enemy.onHpChanged.push(updateEnemyAffix)

@@ -5,6 +5,7 @@ import { itemIcons } from '../items/itemIconLibrary.js'
 import { forgeState } from './forgeState.js'
 import { newItemPanel } from './newItemPanel.js'
 import { ENCHANTMENTS, ENCHANT_COST, applyEnchantment } from '../items/enchantmentData.js'
+import { openGearInfoPopup } from './gearInfoPanel.js'
 
 const SLOT_LABELS = {
   leftHand: 'L. Hand', rightHand: 'R. Hand',
@@ -24,16 +25,16 @@ function renderSlot(type) {
   const lockedClass = locked ? ' slot-locked' : ''
 
   if (item) {
-    const enchLabel = item.enchantment
-      ? `<div class="slot-ench" style="color:${item.enchantment.color}">${item.enchantment.icon} ${item.enchantment.label}</div>`
+    const enchPrefix = item.enchantment
+      ? `<span style="color:${item.enchantment.color}">(${item.enchantment.icon})</span> `
       : ''
     return `
       <div class="gear-slot filled${lockedClass}" data-type="${type}" title="${item.name}">
         <span class="tier-badge tier-${item.tier.toLowerCase()}">${item.tier}</span>
         <span class="slot-icon">${icon}</span>
         <div class="slot-type">${label}</div>
-        <div class="slot-name">${item.name}</div>
-        ${enchLabel}
+        <div class="slot-name">${enchPrefix}${item.name}</div>
+        <button class="slot-info-btn" data-info-type="${type}" title="Item info">ⓘ</button>
         <button class="slot-enchant-btn" data-enchant-type="${type}" title="Enchant (${ENCHANT_COST} scraps)">✦</button>
         <span class="slot-lock-btn" title="Lock this slot for next forge">🔒</span>
       </div>`
@@ -157,12 +158,23 @@ export function initGearPanel() {
     })
   }
 
+  function attachInfoListeners(containerId) {
+    document.getElementById(containerId)?.addEventListener('click', e => {
+      const btn = e.target.closest('.slot-info-btn')
+      if (!btn) return
+      openGearInfoPopup(btn.dataset.infoType)
+    })
+  }
+
   attachLockListeners('gear-weapons')
   attachLockListeners('gear-armor')
   attachLockListeners('gear-travel')
   attachEnchantListeners('gear-weapons')
   attachEnchantListeners('gear-armor')
   attachEnchantListeners('gear-travel')
+  attachInfoListeners('gear-weapons')
+  attachInfoListeners('gear-armor')
+  attachInfoListeners('gear-travel')
 
   render()
   renderBox()

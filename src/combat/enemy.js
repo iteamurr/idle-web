@@ -10,11 +10,11 @@ const ENEMY_NAMES   = ['Goblin', 'Skeleton', 'Zombie', 'Alien', 'Dragon', 'Demon
 const BOSS_SPRITES = ['👺', '🦹', '🧌', '🐲', '💀', '🐉']
 const BOSS_NAMES   = ['Goblin King', 'Dark Knight', 'Stone Troll', 'Wyvern', 'Death Lord', 'Ancient Dragon']
 
-const AFFIXES = [
-  { id: 'armored',       label: 'Armored',      color: '#aaaaff' },
-  { id: 'enraged',       label: 'Enraged',       color: '#ff6666' },
-  { id: 'regenerating',  label: 'Regenerating',  color: '#66ff88' },
-  { id: 'swift',         label: 'Swift',         color: '#ffdd44' },
+export const AFFIXES = [
+  { id: 'armored',      label: 'Armored',      color: '#aaaaff', desc: 'HP ×1.75' },
+  { id: 'enraged',      label: 'Enraged',      color: '#ff6666', desc: 'Attack ×1.5' },
+  { id: 'regenerating', label: 'Regenerating', color: '#66ff88', desc: 'Regens 1% max HP/s' },
+  { id: 'swift',        label: 'Swift',        color: '#ffdd44', desc: 'Attacks every 1.6s' },
 ]
 
 function affixChance(wave) {

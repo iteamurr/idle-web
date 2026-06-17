@@ -1,0 +1,68 @@
+import { equipmentManager } from '../items/equipmentManager.js'
+import { gameManager } from '../core/gameManager.js'
+import { ENCHANTMENTS } from '../items/enchantmentData.js'
+import { itemIcons } from '../items/itemIconLibrary.js'
+
+const SLOT_LABELS = {
+  leftHand: 'L. Hand', rightHand: 'R. Hand',
+  helmet: 'Helmet', bodyArmor: 'Body', boots: 'Boots', coat: 'Coat',
+  bag: 'Bag', ring: 'Ring',
+}
+const STAT_LABEL = {
+  leftHand: 'atk', rightHand: 'atk',
+  helmet: 'def', bodyArmor: 'def', boots: 'def', coat: 'def',
+  bag: 'cap', ring: 'regen/s',
+}
+
+let _selectedType = null
+
+function render() {
+  const el = document.getElementById('gearInfoPopup')
+  if (!el || !_selectedType) return
+  const type = _selectedType
+  const item = equipmentManager.getSlot(type)
+  const icon = itemIcons[type]
+  const label = SLOT_LABELS[type]
+
+  if (!item) {
+    el.innerHTML = `
+      <div class="gi-header">${icon} ${label}</div>
+      <div class="gi-empty">Empty slot</div>`
+    return
+  }
+
+  const ench = item.enchantment
+  const enchPrefix = ench ? `<span style="color:${ench.color}">(${ench.icon})</span> ` : ''
+  const enchRow = ench
+    ? `<div class="gi-ench"><span style="color:${ench.color}">${ench.icon} ${ench.label}</span> <span class="gi-ench-desc">${ENCHANTMENTS[ench.id]?.desc ?? ''}</span></div>`
+    : ''
+
+  el.innerHTML = `
+    <div class="gi-header">${icon} ${label}</div>
+    <div class="gi-row">
+      <div class="gi-info">
+        <div class="gi-name">${enchPrefix}${item.name}</div>
+        <div class="gi-stat">${item.value} ${STAT_LABEL[type]}</div>
+        ${enchRow}
+      </div>
+    </div>`
+}
+
+export function openGearInfoPopup(type) {
+  const el = document.getElementById('gearInfoPopup')
+  if (!el) return
+  if (_selectedType === type && el.classList.contains('show')) {
+    _selectedType = null
+    el.classList.remove('show')
+    return
+  }
+  _selectedType = type
+  el.classList.add('show')
+  render()
+}
+
+export function initGearInfoPanel() {
+  gameManager.onEquipChanged.push(() => {
+    if (_selectedType) render()
+  })
+}

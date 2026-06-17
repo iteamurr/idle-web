@@ -27,6 +27,8 @@ import { itemBox } from './items/itemBox.js'
 import { newItemPanel } from './ui/newItemPanel.js'
 import { initHeroStats } from './ui/heroStats.js'
 import { initSidebarToggle } from './ui/sidebarToggle.js'
+import { initGearInfoPanel } from './ui/gearInfoPanel.js'
+import { initEnemyInfoPanel } from './ui/enemyInfoPanel.js'
 import { gameManager } from './core/gameManager.js'
 
 // load save before any UI init so UI reads correct state
@@ -86,6 +88,8 @@ tokenTreeManager.onTreeChanged.push(() => {
 })
 
 initSidebarToggle()
+initGearInfoPanel()
+initEnemyInfoPanel()
 
 // init game systems
 questManager.init()
