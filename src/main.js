@@ -18,6 +18,7 @@ import { initUpgradeShop } from './ui/upgradeShop.js'
 import { initTutorial } from './ui/tutorialOverlay.js'
 import { initBossChallengeButton } from './ui/bossChallengeButton.js'
 import { initAdminPanel } from './ui/adminPanel.js'
+import { initLockpickPanel } from './ui/lockpickPanel.js'
 
 // hero stats panel update — wired here since it reads equipmentManager directly
 import { gameManager } from './core/gameManager.js'
@@ -78,6 +79,7 @@ initQuestsPanel(tabs)
 initUpgradeShop()
 initBossChallengeButton()
 initAdminPanel()
+initLockpickPanel()
 
 // on boss wipe: enter farm mode, spawn pre-boss wave enemy
 hero.onDeath.push(() => {

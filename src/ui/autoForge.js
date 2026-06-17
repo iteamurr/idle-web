@@ -1,4 +1,5 @@
 import { gameManager } from '../core/gameManager.js'
+import { speedManager } from '../core/speedManager.js'
 import { generateRandom } from '../items/itemData.js'
 import { equipmentManager } from '../items/equipmentManager.js'
 import { newItemPanel } from './newItemPanel.js'
@@ -61,7 +62,7 @@ class AutoForge {
       this._timer = null
       this._wrap?.classList.remove('forging')
       this._forge()
-    }, FORGE_DELAY)
+    }, Math.max(50, Math.round(FORGE_DELAY / speedManager.multiplier)))
   }
 
   _cancelTimer() {
@@ -123,6 +124,12 @@ class AutoForge {
 
     newItemPanel.onClosed.push(onClose)
     newItemPanel.onKept.push(onKeep)
+  }
+
+  restartIfRunning() {
+    if (!this._timer) return
+    this._cancelTimer()
+    this._startTimer()
   }
 
   init() {

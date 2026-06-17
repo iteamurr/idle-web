@@ -881,6 +881,59 @@ body {
 .btn-reforge:disabled { opacity: 0.35; cursor: default; }
 .reforge-cost { font-size: 9px; opacity: 0.7; }
 
+/* ─── LOCKPICK PANEL ─── */
+.lp-panel {
+  display: none;
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 0;
+  width: 204px;
+  background: rgba(20, 10, 5, 0.95);
+  border: 1px solid var(--brown-mid);
+  border-radius: 10px;
+  padding: 14px 12px;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  z-index: 200;
+}
+.lp-panel.show { display: flex; }
+.lp-title {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  text-transform: uppercase;
+  text-align: center;
+}
+.lp-picks {
+  display: flex;
+  gap: 8px;
+  font-size: 18px;
+}
+.lp-pick { opacity: 1; transition: opacity 0.2s; }
+.lp-pick.broken { opacity: 0.3; font-size: 14px; color: var(--red); }
+.lp-turn-btn {
+  width: 100%;
+  padding: 7px 0;
+  background: #3a1c04;
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  color: var(--gold);
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+.lp-turn-btn:hover { background: #5a2c08; }
+.lp-hint {
+  font-size: 9px;
+  color: var(--cream);
+  opacity: 0.6;
+  text-align: center;
+  min-height: 24px;
+}
+
 /* ─── ADMIN PANEL ─── */
 .admin-panel {
   position: fixed;
@@ -1070,6 +1123,11 @@ body {
       <button class="admin-scraps-set" id="adminScrapsSet">Set</button>
     </div>
   </div>
+
+  <div>
+    <div class="admin-section-label">Spawn</div>
+    <button class="admin-btn" id="adminSpawnChest">📦 Chest</button>
+  </div>
 </div>
 
 <div class="game-wrap">
@@ -1255,6 +1313,15 @@ body {
     <label class="afs-tier" style="color:var(--tier-a)"><input type="checkbox" id="afsDiscardTierA"> A</label>
     <label class="afs-tier" style="color:var(--tier-s)"><input type="checkbox" id="afsDiscardTierS"> S</label>
   </div>
+</div>
+
+<!-- LOCKPICK PANEL -->
+<div class="lp-panel" id="lpPanel">
+  <div class="lp-title">🔒 Treasure Chest</div>
+  <canvas id="lpCanvas" width="180" height="180"></canvas>
+  <div class="lp-picks" id="lpPicks"></div>
+  <button class="lp-turn-btn" id="lpTurnBtn">Turn Lock</button>
+  <div class="lp-hint" id="lpHint">Click the lock to position your pick</div>
 </div>
 
 </div><!-- end game-wrap -->

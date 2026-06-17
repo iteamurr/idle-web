@@ -4,13 +4,14 @@ import { saveManager } from '../core/saveManager.js'
 import { hero } from '../combat/hero.js'
 import { enemy } from '../combat/enemy.js'
 import { heroAutoAttack } from '../combat/heroAutoAttack.js'
+import { autoForge } from './autoForge.js'
 
 function applySpeed(multiplier) {
   speedManager.multiplier = multiplier
   heroAutoAttack.restart()
-  // restart enemy and hero regen loops at new speed
   if (enemy._timer) enemy._startAttackLoop()
   hero.startRegenTick()
+  autoForge.restartIfRunning()
 }
 
 export function initAdminPanel() {
@@ -39,5 +40,10 @@ export function initAdminPanel() {
     gameManager.scraps = Math.min(val, gameManager.maxScraps)
     gameManager._emit(gameManager.onScrapsChanged, gameManager.scraps)
     if (scrapsInput) scrapsInput.value = ''
+  })
+
+  // ── Spawn Chest ──
+  document.getElementById('adminSpawnChest')?.addEventListener('click', () => {
+    if (!enemy.isChest) enemy.spawnChest(gameManager.wave)
   })
 }

@@ -18,6 +18,7 @@ class GameManager {
     this.onItemForged = []
     this.onEquipChanged = []
     this.onFarmModeChanged = []
+    this.onChestKilled = []
   }
 
   get maxScraps() {
@@ -78,6 +79,10 @@ class GameManager {
 
   fireEquipChanged() {
     this._emit(this.onEquipChanged)
+  }
+
+  fireChestKilled(wave) {
+    this._emit(this.onChestKilled, wave)
   }
 
   prestige() {

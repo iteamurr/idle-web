@@ -15,7 +15,9 @@ export function initCombatDisplay() {
 
   function updateEnemyLabel() {
     if (!enemyLabel) return
-    if (enemy.isBoss) {
+    if (enemy.isChest) {
+      enemyLabel.textContent = `📦 TREASURE CHEST (W${gameManager.wave})`
+    } else if (enemy.isBoss) {
       enemyLabel.textContent = `BOSS: ${enemy.name} (W${gameManager.wave})`
     } else if (gameManager.farmMode.active) {
       enemyLabel.textContent = `${enemy.name} (W${gameManager.farmMode.bossWave - 1})`

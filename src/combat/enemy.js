@@ -16,6 +16,7 @@ class Enemy {
     this.maxHp = 0
     this.attack = 0
     this.isBoss = false
+    this.isChest = false
     this._timer = null
     this.onHpChanged = []
   }
@@ -27,6 +28,16 @@ class Enemy {
     this.hp = this.maxHp
     this._emit(this.onHpChanged, this.hp, this.maxHp)
     this._startAttackLoop()
+  }
+
+  spawnChest(wave) {
+    this._stopAttackLoop()
+    this.isChest = true
+    this.isBoss = false
+    this.maxHp = Math.round(10 * Math.pow(1.15, wave - 1) * 0.5)
+    this.attack = 0
+    this.hp = this.maxHp
+    this._emit(this.onHpChanged, this.hp, this.maxHp)
   }
 
   spawnBoss(wave) {
@@ -45,12 +56,14 @@ class Enemy {
   }
 
   takeDamage(amount) {
+    if (this.hp <= 0) return
     this.hp = Math.max(0, this.hp - amount)
     this._emit(this.onHpChanged, this.hp, this.maxHp)
     if (this.hp <= 0) this._die()
   }
 
   get sprite() {
+    if (this.isChest) return '📦'
     if (this.isBoss) {
       const bossIdx = Math.floor(gameManager.wave / 5) - 1
       return BOSS_SPRITES[bossIdx % BOSS_SPRITES.length]
@@ -59,6 +72,7 @@ class Enemy {
   }
 
   get name() {
+    if (this.isChest) return 'Treasure Chest'
     if (this.isBoss) {
       const bossIdx = Math.floor(gameManager.wave / 5) - 1
       return BOSS_NAMES[bossIdx % BOSS_NAMES.length]
@@ -76,6 +90,11 @@ class Enemy {
       gameManager.addScraps(reward)
       hero.restore()
       this._spawnNext()
+    } else if (this.isChest) {
+      this.isChest = false
+      hero.restore()
+      gameManager.fireChestKilled(gameManager.wave)
+      // lockpickPanel takes over; it will call nextWave + spawnNext on resolve
     } else if (gameManager.farmMode.active) {
       const farmWave = gameManager.farmMode.bossWave - 1
       const reward = 1 + Math.floor((farmWave - 1) / 5)
@@ -86,11 +105,20 @@ class Enemy {
     } else {
       const reward = 1 + Math.floor((gameManager.wave - 1) / 5)
       gameManager.fireEnemyKilled(reward)
-      gameManager.nextWave()
+      const spawnChest = Math.random() < 0.15
       gameManager.addScraps(reward)
       hero.restore()
-      this._spawnNext()
+      if (spawnChest) {
+        this.spawnChest(gameManager.wave)
+      } else {
+        gameManager.nextWave()
+        this._spawnNext()
+      }
     }
+  }
+
+  spawnNext() {
+    this._spawnNext()
   }
 
   _spawnNext() {
