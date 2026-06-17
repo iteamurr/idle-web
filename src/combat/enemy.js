@@ -10,6 +10,20 @@ const ENEMY_NAMES   = ['Goblin', 'Skeleton', 'Zombie', 'Alien', 'Dragon', 'Demon
 const BOSS_SPRITES = ['👺', '🦹', '🧌', '🐲', '💀', '🐉']
 const BOSS_NAMES   = ['Goblin King', 'Dark Knight', 'Stone Troll', 'Wyvern', 'Death Lord', 'Ancient Dragon']
 
+const AFFIXES = [
+  { id: 'armored',       label: 'Armored',      color: '#aaaaff' },
+  { id: 'enraged',       label: 'Enraged',       color: '#ff6666' },
+  { id: 'regenerating',  label: 'Regenerating',  color: '#66ff88' },
+  { id: 'swift',         label: 'Swift',         color: '#ffdd44' },
+]
+
+function affixChance(wave) {
+  if (wave < 10)  return 0
+  if (wave < 20)  return 0.10
+  if (wave < 40)  return 0.20
+  return 0.30
+}
+
 class Enemy {
   constructor() {
     this.hp = 0
@@ -17,23 +31,39 @@ class Enemy {
     this.attack = 0
     this.isBoss = false
     this.isChest = false
+    this.affix = null
     this._timer = null
+    this._regenTimer = null
     this.onHpChanged = []
   }
 
   spawnForWave(wave) {
     this.isBoss = false
-    this.maxHp = Math.round(10 * Math.pow(1.15, wave - 1))
-    this.attack = Math.round(4 * Math.pow(1.12, wave - 1))
+    this.affix = null
+    const baseHp  = Math.round(10 * Math.pow(1.15, wave - 1))
+    const baseAtk = Math.round(4  * Math.pow(1.12, wave - 1))
+    if (Math.random() < affixChance(wave)) {
+      const a = AFFIXES[Math.floor(Math.random() * AFFIXES.length)]
+      this.affix = a
+      if (a.id === 'armored')  { this.maxHp = Math.round(baseHp * 1.75); this.attack = baseAtk }
+      else if (a.id === 'enraged') { this.maxHp = baseHp; this.attack = Math.round(baseAtk * 1.5) }
+      else { this.maxHp = baseHp; this.attack = baseAtk }
+    } else {
+      this.maxHp  = baseHp
+      this.attack = baseAtk
+    }
     this.hp = this.maxHp
     this._emit(this.onHpChanged, this.hp, this.maxHp)
     this._startAttackLoop()
+    this._startRegenTick()
   }
 
   spawnChest(wave) {
     this._stopAttackLoop()
+    this._stopRegenTick()
     this.isChest = true
     this.isBoss = false
+    this.affix = null
     this.maxHp = Math.round(10 * Math.pow(1.15, wave - 1) * 0.5)
     this.attack = 0
     this.hp = this.maxHp
@@ -41,7 +71,9 @@ class Enemy {
   }
 
   spawnBoss(wave) {
+    this._stopRegenTick()
     this.isBoss = true
+    this.affix = null
     const baseHp  = Math.round(10 * Math.pow(1.15, wave - 1))
     const baseAtk = Math.round(4  * Math.pow(1.12, wave - 1))
     this.maxHp = Math.round(baseHp  * 5)
@@ -57,7 +89,9 @@ class Enemy {
 
   travelToWave(wave) {
     this._stopAttackLoop()
+    this._stopRegenTick()
     this.isChest = false
+    this.affix = null
     gameManager.wave = wave
     gameManager._emit(gameManager.onWaveChanged, wave)
     this._spawnNext()
@@ -90,6 +124,7 @@ class Enemy {
 
   _die() {
     this._stopAttackLoop()
+    this._stopRegenTick()
     if (this.isBoss) {
       gameManager.exitFarmMode()
       const reward = (1 + Math.floor((gameManager.wave - 1) / 5)) * 3
@@ -112,7 +147,9 @@ class Enemy {
       hero.restore()
       this.spawnForWave(farmWave)
     } else {
-      const reward = 1 + Math.floor((gameManager.wave - 1) / 5)
+      const baseReward = 1 + Math.floor((gameManager.wave - 1) / 5)
+      const eliteBonus = this.affix ? Math.ceil(baseReward * 0.5) : 0
+      const reward = baseReward + eliteBonus
       gameManager.fireEnemyKilled(reward)
       const spawnChest = Math.random() < 0.15
       gameManager.addScrapsFromKill(reward)
@@ -141,7 +178,10 @@ class Enemy {
 
   _startAttackLoop() {
     this._stopAttackLoop()
-    const interval = Math.max(50, Math.round(ATTACK_INTERVAL_MS / speedManager.multiplier))
+    const baseInterval = this.affix?.id === 'swift'
+      ? Math.max(400, ATTACK_INTERVAL_MS - 400)
+      : ATTACK_INTERVAL_MS
+    const interval = Math.max(50, Math.round(baseInterval / speedManager.multiplier))
     this._timer = setInterval(() => {
       hero.takeDamage(this.attack)
     }, interval)
@@ -151,6 +191,25 @@ class Enemy {
     if (this._timer) {
       clearInterval(this._timer)
       this._timer = null
+    }
+  }
+
+  _startRegenTick() {
+    this._stopRegenTick()
+    if (this.affix?.id !== 'regenerating') return
+    const interval = Math.max(50, Math.round(1000 / speedManager.multiplier))
+    this._regenTimer = setInterval(() => {
+      if (this.hp > 0 && this.hp < this.maxHp) {
+        this.hp = Math.min(this.maxHp, this.hp + Math.max(1, Math.round(this.maxHp * 0.01)))
+        this._emit(this.onHpChanged, this.hp, this.maxHp)
+      }
+    }, interval)
+  }
+
+  _stopRegenTick() {
+    if (this._regenTimer) {
+      clearInterval(this._regenTimer)
+      this._regenTimer = null
     }
   }
 

@@ -9,9 +9,11 @@ export function initCombatDisplay() {
   const atkFlash     = document.getElementById('atkFlash')
   const enemySprite  = document.getElementById('enemySprite')
   const enemyLabel   = document.getElementById('enemyLabel')
+  const enemyAffix   = document.getElementById('enemyAffix')
   const scrapFlash   = document.getElementById('scrapFlash')
   const enemyFighter = document.getElementById('enemyFighter')
   const combatArea   = document.getElementById('combatArea')
+  const streakBadge  = document.getElementById('streakBadge')
 
   function updateEnemyLabel() {
     if (!enemyLabel) return
@@ -61,7 +63,32 @@ export function initCombatDisplay() {
     }
   })
 
+  function updateEnemyAffix() {
+    if (!enemyAffix) return
+    if (enemy.affix && !enemy.isBoss && !enemy.isChest) {
+      enemyAffix.textContent = `★ ${enemy.affix.label}`
+      enemyAffix.style.color = enemy.affix.color
+      enemyAffix.style.display = ''
+    } else {
+      enemyAffix.style.display = 'none'
+    }
+  }
+
+  enemy.onHpChanged.push(updateEnemyAffix)
+
+  gameManager.onStreakChanged.push(streak => {
+    if (!streakBadge) return
+    if (streak >= 5) {
+      const flames = streak >= 50 ? '💥' : streak >= 20 ? '🔥🔥🔥' : streak >= 10 ? '🔥🔥' : '🔥'
+      streakBadge.textContent = `${flames} ${streak}`
+      streakBadge.style.display = ''
+    } else {
+      streakBadge.style.display = 'none'
+    }
+  })
+
   gameManager.onWaveChanged.push(updateEnemyLabel)
   gameManager.onFarmModeChanged.push(applyBossVisuals)
   updateEnemyLabel()
+  updateEnemyAffix()
 }
