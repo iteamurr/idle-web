@@ -4,6 +4,7 @@ import { itemBox } from '../items/itemBox.js'
 import { itemIcons } from '../items/itemIconLibrary.js'
 import { forgeState } from './forgeState.js'
 import { newItemPanel } from './newItemPanel.js'
+import { ENCHANTMENTS, ENCHANT_COST, applyEnchantment } from '../items/enchantmentData.js'
 
 const SLOT_LABELS = {
   leftHand: 'L. Hand', rightHand: 'R. Hand',
@@ -23,12 +24,17 @@ function renderSlot(type) {
   const lockedClass = locked ? ' slot-locked' : ''
 
   if (item) {
+    const enchLabel = item.enchantment
+      ? `<div class="slot-ench" style="color:${item.enchantment.color}">${item.enchantment.icon} ${item.enchantment.label}</div>`
+      : ''
     return `
       <div class="gear-slot filled${lockedClass}" data-type="${type}" title="${item.name}">
         <span class="tier-badge tier-${item.tier.toLowerCase()}">${item.tier}</span>
         <span class="slot-icon">${icon}</span>
         <div class="slot-type">${label}</div>
         <div class="slot-name">${item.name}</div>
+        ${enchLabel}
+        <button class="slot-enchant-btn" data-enchant-type="${type}" title="Enchant (${ENCHANT_COST} scraps)">✦</button>
         <span class="slot-lock-btn" title="Lock this slot for next forge">🔒</span>
       </div>`
   }
@@ -132,9 +138,31 @@ export function initGearPanel() {
     if (slot) openBoxItem(slot.dataset.boxType)
   })
 
+  function attachEnchantListeners(containerId) {
+    const el = document.getElementById(containerId)
+    if (!el) return
+    el.addEventListener('click', e => {
+      const btn = e.target.closest('.slot-enchant-btn')
+      if (!btn) return
+      const type = btn.dataset.enchantType
+      if (!equipmentManager.getSlot(type)) return
+      if (gameManager.scraps < ENCHANT_COST) return
+      const ids = Object.keys(ENCHANTMENTS)
+      const enchId = ids[Math.floor(Math.random() * ids.length)]
+      for (let i = 0; i < ENCHANT_COST; i++) gameManager.spendScrap()
+      const current = equipmentManager.getSlot(type)
+      const enchanted = applyEnchantment(current, enchId)
+      equipmentManager.equip(enchanted)
+      gameManager.fireEquipChanged()
+    })
+  }
+
   attachLockListeners('gear-weapons')
   attachLockListeners('gear-armor')
   attachLockListeners('gear-travel')
+  attachEnchantListeners('gear-weapons')
+  attachEnchantListeners('gear-armor')
+  attachEnchantListeners('gear-travel')
 
   render()
   renderBox()

@@ -8,10 +8,10 @@ class EquipmentManager {
       helmet: null, bodyArmor: null, boots: null, coat: null,
       bag: null, ring: null,
     }
-    this.attackBonus   = 0
-    this.defenseBonus  = 0
+    this.attackBonus    = 0
+    this.defenseBonus   = 0
     this.maxScrapsBonus = 0
-    this.hpRegenBonus  = 0
+    this.hpRegenBonus   = 0
   }
 
   getSlot(type) {
@@ -37,6 +37,7 @@ class EquipmentManager {
       if (group === 'armor')  def   += item.value
       if (item.type === 'bag')  bag   += item.value
       if (item.type === 'ring') regen += item.value
+      if (item.enchantment?.id === 'vital') regen += 5
     }
     this.attackBonus    = atk
     this.defenseBonus   = def

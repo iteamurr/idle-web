@@ -71,6 +71,7 @@ export function generate(type, tier) {
     name: ITEM_NAMES[type][tier],
     statKey,
     value,
+    baseValue: value,
     icon: getIcon(type),
   }
 }

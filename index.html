@@ -179,6 +179,29 @@ body {
   100% { opacity:0; transform: translate(-50%,-120%); }
 }
 
+.streak-badge {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,160,0,0.6);
+  border-radius: 12px;
+  padding: 2px 8px;
+  font-size: 11px;
+  color: #ffcc44;
+  font-weight: bold;
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow: 0 0 6px rgba(255,160,0,0.7);
+}
+.enemy-affix {
+  font-size: 8px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  text-shadow: 0 0 6px currentColor;
+}
+
 /* ─── ACTION BAR ─── */
 .action-bar {
   background: var(--brown-dark);
@@ -612,6 +635,30 @@ body {
 .gear-slot { position: relative; }
 .gear-slot:hover .slot-lock-btn,
 .slot-locked .slot-lock-btn { opacity: 0.8; }
+.slot-ench {
+  font-size: 8px;
+  font-weight: bold;
+  letter-spacing: 0.3px;
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.slot-enchant-btn {
+  position: absolute;
+  bottom: 2px;
+  left: 2px;
+  background: none;
+  border: none;
+  font-size: 9px;
+  color: var(--gold);
+  opacity: 0.3;
+  cursor: pointer;
+  padding: 1px;
+  line-height: 1;
+  transition: opacity 0.15s;
+}
+.gear-slot:hover .slot-enchant-btn { opacity: 0.85; }
 
 /* ─── UPGRADE SHOP ─── */
 .upgrade-section { margin-top: 4px; }
@@ -1504,10 +1551,12 @@ body {
       <div class="health-bar-wrap"><div class="health-bar-fill enemy-hp" id="enemyHpBar"></div></div>
       <div class="fighter-sprite" id="enemySprite">👹</div>
       <div class="fighter-label" id="enemyLabel">Enemy</div>
+      <div class="enemy-affix" id="enemyAffix" style="display:none"></div>
       <div class="scrap-flash" id="scrapFlash"></div>
     </div>
 
     <div class="atk-flash" id="atkFlash"></div>
+    <div class="streak-badge" id="streakBadge" style="display:none"></div>
   </div>
 
   <!-- ACTION BAR -->
