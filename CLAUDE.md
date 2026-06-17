@@ -14,7 +14,7 @@ Kill enemy → earn scraps → spend scraps at anvil → get random item → equ
 
 - One enemy exists at a time; on death it respawns as the next wave with higher stats
 - Hero fully restores HP on each kill
-- Scraps are the only currency; cap is base 10 + equipped bag bonuses
+- Scraps are the only currency; cap is base 10 + equipped bag bonuses + upgrade/tree bonuses
 
 ---
 
@@ -117,7 +117,7 @@ The locked-slot forge path in `anvilButton.js` also uses `maxWave` for the same 
 - `prestigeThreshold = round(25 × 1.45^essence)` — threshold rises each run: 25 → 36 → 52 → 76 → 110…
 - `canPrestige` = `wave >= prestigeThreshold`
 - `prestige()` — awards 1 essence, resets wave to 1 (+ `startWave` upgrade), clears scraps, clears all equipment, restores hero HP, retries enemy at wave 1; also resets `maxWave` to the post-prestige starting wave
-- `scrapMultiplier = 1 + essence × 0.10` — applied to scrap reward (stacks per run)
+- `scrapMultiplier = 1 + essence × 0.10 + tokenTree.legacy bonus` — applied to scrap reward (stacks per run)
 
 `src/ui/ascendButton.js` — subscribes to `onWaveChanged` and `onEssenceChanged` events. Button label shows current threshold and turns gold when unlocked; greyed and non-interactive otherwise. Essence line shows current count and % bonus.
 
@@ -158,10 +158,65 @@ Clicking an unlocked area calls `enemy.travelToWave(startWave)` which stops the 
 
 ```js
 get maxScraps() {
-  return BASE_MAX_SCRAPS + (equipmentManager.maxScrapsBonus ?? 0);
+  return BASE_MAX_SCRAPS
+    + (equipmentManager.maxScrapsBonus ?? 0)
+    + upgradeManager.getEffect('scrapCap')
+    + tokenTreeManager.getScrapCapBonus()
 }
 // BASE_MAX_SCRAPS = 10
 ```
+
+Kill rewards go through `addScrapsFromKill(n)` which adds the `surplus` tree node bonus (+1) before applying the scrap multiplier. Quest and chest rewards use plain `addScraps(n)`.
+
+### Essence Upgrades
+
+`src/core/upgradeManager.js` — 5 permanent upgrades purchased with Essence. Persist across prestige.
+
+| ID | Name | Effect | Max level |
+|---|---|---|---|
+| `startWave` | Quick Start | +2 starting wave per level | 5 |
+| `heroHp` | Iron Will | +15 max HP per level | 4 |
+| `attackSpeed` | Swift Strikes | −100ms attack interval per level | 3 |
+| `scrapCap` | Hoarder | +5 scrap cap per level | 4 |
+| `startScraps` | Salvager | +3 starting scraps per level | 3 |
+
+UI rendered in the **right sidebar essence panel** (`src/ui/essencePanel.js`), toggled by clicking the ✨ chip in the top bar.
+
+### Token Upgrade Tree
+
+`src/core/tokenTreeManager.js` — 10-node branching tree purchased with Tokens. All nodes persist across prestige (tokens also persist).
+
+Tree layout (4 rows × 3 cols):
+
+```
+Row 0:            [forgeBoost — consumable]
+Row 1:  [blade]        [vault]        [toughness]
+Row 2:  [swift]        [hoarder]      [resilience]
+Row 3:  [berserk]      [surplus]      [legacy]
+```
+
+| ID | Label | Cost | Prereq | Effect |
+|---|---|---|---|---|
+| `forgeBoost` | Lucky Forge | 2 | — | Next forge S-tier (consumable, repeatable) |
+| `blade` | Sharpened Blade | 2 | — | +5 attack damage |
+| `swift` | Swift Strikes | 4 | blade | −150ms attack interval |
+| `berserk` | Berserker | 8 | swift | ×1.25 to all attack damage |
+| `vault` | Vault | 3 | — | +5 scrap cap |
+| `hoarder` | Hoarder | 5 | vault | +5 more scrap cap |
+| `surplus` | Surplus | 8 | hoarder | +1 scrap per kill |
+| `toughness` | Toughness | 4 | — | +15 max HP |
+| `resilience` | Resilience | 6 | toughness | +15 more max HP |
+| `legacy` | Legacy | 10 | resilience | +5% scrap multiplier per essence |
+
+Effect wiring:
+- `blade` / `swift` / `berserk` → `heroAutoAttack._tick()` via `getAttackBonus()` / `getAttackSpeedBonus()` / `getDamageMultiplier()`
+- `vault` / `hoarder` → `gameManager.maxScraps`
+- `surplus` → `gameManager.addScrapsFromKill()`
+- `toughness` / `resilience` → `hero.recalculateMaxHp()`
+- `legacy` → `gameManager.scrapMultiplier`
+- `forgeBoost` → increments `gameManager.luckyForgeCharges`
+
+UI rendered in the **right sidebar token panel** (`src/ui/tokenTreePanel.js`), toggled by clicking the 🪙 chip. Node labels appear below each circle; hovering shows full name + description in an info strip at the bottom of the panel.
 
 ---
 
@@ -217,7 +272,7 @@ Layout is a fixed-width phone frame (320px) centered on the page. See `prototype
 
 | Section | Element | Notes |
 |---|---|---|
-| Top bar | `.top-bar` | Wave chip (center), scraps + essence chips |
+| Top bar | `.top-bar` | Wave chip (center), scraps chip (left), token + essence chips (right — clickable) |
 | Combat area | `.combat-area` | Hero + enemy sprites, HP bars, attack flash |
 | Action bar | `.action-bar` | Scraps progress bar + Ascend button |
 | Tab bar | `.tab-bar` | Gear / Quests / Hero; badge on Quests when claimable |
@@ -225,6 +280,7 @@ Layout is a fixed-width phone frame (320px) centered on the page. See `prototype
 | Forge bar | `.forge-bar` | Always-visible Forge button (cost: 1 scrap) |
 | Item overlay | `.overlay` | New item found panel with equip/drop |
 | Left sidebar | `.lp-sidebar` | Lockpick HUD + lockpick minigame panel + area map panel |
+| Right sidebar | `.rp-sidebar` | Token tree panel (🪙 chip) + Essence upgrades panel (✨ chip); panels toggle on chip click |
 
 ---
 
@@ -235,7 +291,10 @@ index.html               — HTML skeleton + all CSS; loads src/main.js
 src/
   main.js                — entry point; wires all modules, starts game loops
   core/
-    gameManager.js       — scraps, wave, essence, prestige, event arrays
+    gameManager.js       — scraps, wave, essence, tokens, prestige, event arrays
+    upgradeManager.js    — essence-purchased permanent upgrades (5 upgrades, persist across prestige)
+    tokenTreeManager.js  — token-purchased branching upgrade tree (10 nodes, persist across prestige)
+    saveManager.js       — localStorage persistence; auto-saves on all currency/equip events
   combat/
     hero.js              — HP, takeDamage (with defense), regen tick, die/restore
     heroAutoAttack.js    — 1500ms attack loop; enemy ref injected via setEnemy()
@@ -258,4 +317,18 @@ src/
     ascendButton.js      — prestige threshold display, triggers prestige() on click
     questsPanel.js       — quest card rendering, claim buttons, reroll button
     mapPanel.js          — area map in .lp-sidebar; travel via enemy.travelToWave()
+    tokenTreePanel.js    — visual branching token tree in .rp-sidebar; SVG connector lines
+    essencePanel.js      — essence upgrade cards in .rp-sidebar
 ```
+
+### Currency Persistence Summary
+
+| Currency | Persists across prestige? | Notes |
+|---|---|---|
+| Scraps | No | Reset to `startScraps` upgrade value |
+| Essence | Yes | Only grows; powers scrap multiplier and essence upgrades |
+| Tokens | Yes | Earned from quests; powers token upgrade tree |
+| Lockpicks | No | Reset to 0 |
+| Equipment | No | Fully cleared |
+| Essence upgrades | Yes | Levels stored in `upgradeManager` |
+| Token tree nodes | Yes | Purchased set stored in `tokenTreeManager` |
