@@ -7,6 +7,7 @@ class GameManager {
   constructor() {
     this.scraps = 0
     this.wave = 1
+    this.maxWave = 1
     this.essence = 0
     this.farmMode = { active: false, bossWave: 0 }
 
@@ -32,7 +33,7 @@ class GameManager {
   }
 
   get canPrestige() {
-    return this.wave >= this.prestigeThreshold
+    return this.maxWave >= this.prestigeThreshold
   }
 
   get scrapMultiplier() {
@@ -68,6 +69,7 @@ class GameManager {
 
   nextWave() {
     this.wave++
+    if (this.wave > this.maxWave) this.maxWave = this.wave
     this._emit(this.onWaveChanged, this.wave)
   }
 
@@ -103,6 +105,7 @@ class GameManager {
     this.exitFarmMode()
     this.essence++
     this.wave = 1 + upgradeManager.getEffect('startWave')
+    this.maxWave = this.wave
     this.scraps = upgradeManager.getEffect('startScraps')
     this.lockpicks = 0
     equipmentManager.clearAll()

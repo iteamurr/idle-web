@@ -78,6 +78,6 @@ export function generate(type, tier) {
 export function generateRandom(tier) {
   const types = Object.values(ItemType)
   const type = types[Math.floor(Math.random() * types.length)]
-  const resolvedTier = tier ?? getTierForWave(gameManager.wave)
+  const resolvedTier = tier ?? getTierForWave(gameManager.maxWave)
   return generate(type, resolvedTier)
 }

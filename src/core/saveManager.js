@@ -10,9 +10,10 @@ function snapshot() {
   return {
     version: 1,
     game: {
-      scraps:  gameManager.scraps,
-      wave:    gameManager.wave,
-      essence: gameManager.essence,
+      scraps:   gameManager.scraps,
+      wave:     gameManager.wave,
+      maxWave:  gameManager.maxWave,
+      essence:  gameManager.essence,
     },
     equipment: {
       slots: { ...equipmentManager._slots },
@@ -45,6 +46,7 @@ function load() {
     if (typeof g.scraps  === 'number') gameManager.scraps  = g.scraps
     if (typeof g.wave    === 'number') gameManager.wave    = g.wave
     if (typeof g.essence === 'number') gameManager.essence = g.essence
+    gameManager.maxWave = typeof g.maxWave === 'number' ? g.maxWave : gameManager.wave
 
     if (data.equipment?.slots) {
       for (const [type, item] of Object.entries(data.equipment.slots)) {

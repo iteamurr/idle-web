@@ -55,6 +55,14 @@ class Enemy {
     this.spawnForWave(gameManager.wave)
   }
 
+  travelToWave(wave) {
+    this._stopAttackLoop()
+    this.isChest = false
+    gameManager.wave = wave
+    gameManager._emit(gameManager.onWaveChanged, wave)
+    this._spawnNext()
+  }
+
   takeDamage(amount) {
     if (this.hp <= 0) return
     this.hp = Math.max(0, this.hp - amount)
@@ -100,6 +108,7 @@ class Enemy {
       const reward = 1 + Math.floor((farmWave - 1) / 5)
       gameManager.fireEnemyKilled(reward)
       gameManager.addScraps(reward)
+      if (Math.random() < 0.05) gameManager.addLockpicks(1)
       hero.restore()
       this.spawnForWave(farmWave)
     } else {

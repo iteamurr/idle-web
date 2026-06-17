@@ -105,6 +105,7 @@ class AutoForge {
   }
 
   _reviewNext(items) {
+    if (!this._reviewing) return
     if (items.length === 0) {
       this._reviewing = false
       this._tryForge()
@@ -124,6 +125,13 @@ class AutoForge {
 
     newItemPanel.onClosed.push(onClose)
     newItemPanel.onKept.push(onKeep)
+  }
+
+  reset() {
+    this._queue.clear()
+    this._reviewing = false
+    this._disable()
+    this._updateReviewBtn()
   }
 
   restartIfRunning() {

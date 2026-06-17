@@ -87,6 +87,11 @@ class NewItemPanel {
     this._item = null
     for (const fn of this.onClosed) fn()
   }
+
+  dismiss() {
+    this._overlay.classList.remove('show')
+    this._item = null
+  }
 }
 
 export const newItemPanel = new NewItemPanel()

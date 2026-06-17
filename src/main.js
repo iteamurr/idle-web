@@ -10,7 +10,7 @@ import { initScrapsDisplay } from './ui/scrapsDisplay.js'
 import { initWaveDisplay } from './ui/waveDisplay.js'
 import { initGearPanel } from './ui/gearPanel.js'
 import { initAnvilButton } from './ui/anvilButton.js'
-import { initAutoForge } from './ui/autoForge.js'
+import { initAutoForge, autoForge } from './ui/autoForge.js'
 import { initAutoForgeSettings } from './ui/autoForgeSettings.js'
 import { initAscendButton } from './ui/ascendButton.js'
 import { initQuestsPanel } from './ui/questsPanel.js'
@@ -20,6 +20,7 @@ import { initBossChallengeButton } from './ui/bossChallengeButton.js'
 import { initAdminPanel } from './ui/adminPanel.js'
 import { initLockpickPanel } from './ui/lockpickPanel.js'
 import { initLockpicksDisplay } from './ui/lockpicksDisplay.js'
+import { initMapPanel } from './ui/mapPanel.js'
 import { itemBox } from './items/itemBox.js'
 import { newItemPanel } from './ui/newItemPanel.js'
 
@@ -84,10 +85,11 @@ initUpgradeShop()
 initBossChallengeButton()
 initAdminPanel()
 initLockpickPanel()
+initMapPanel()
 
 // items closed without decision go to box; clear box on prestige
 newItemPanel.onKept.push(item => itemBox.add(item))
-gameManager.onEssenceChanged.push(() => itemBox.clearAll())
+gameManager.onEssenceChanged.push(() => { itemBox.clearAll(); newItemPanel.dismiss(); autoForge.reset() })
 
 // on boss wipe: enter farm mode, spawn pre-boss wave enemy
 hero.onDeath.push(() => {

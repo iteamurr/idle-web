@@ -22,7 +22,7 @@ export function initAnvilButton() {
     for (let i = 0; i < cost; i++) gameManager.spendScrap()
 
     const item = locked
-      ? generate(locked, getTierForWave(gameManager.wave))
+      ? generate(locked, getTierForWave(gameManager.maxWave))
       : generateRandom()
 
     if (locked) forgeState.clearLock()

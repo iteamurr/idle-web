@@ -11,11 +11,10 @@ export function initAscendButton() {
 
   function update() {
     const threshold = gameManager.prestigeThreshold
-    const wave = gameManager.wave
     const ready = gameManager.canPrestige
     btn.classList.toggle('ready', ready)
     btn.disabled = !ready
-    sub.textContent = `Wave ${wave} / ${threshold}`
+    sub.textContent = `Wave ${gameManager.maxWave} / ${threshold}`
   }
 
   function updateEssence(essence) {

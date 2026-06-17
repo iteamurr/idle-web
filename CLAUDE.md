@@ -68,7 +68,7 @@ Derived properties recalculated on every equip via `recalculateBonuses()`:
 - `maxScrapsBonus` — summed bag capacity; consumed by `gameManager.maxScraps`
 - `hpRegenBonus` — summed ring regen; ticked in hero's update loop
 
-**Design decision:** No persistence (save/load) yet. All state is runtime-only.
+**Design decision:** Equipment and wave state are persisted via `saveManager`.
 
 ### Item Generation
 
@@ -89,7 +89,9 @@ Stat ranges per tier:
 
 Tier colors: D=grey · C=green · B=blue · A=purple · S=gold (CSS vars `--tier-d` … `--tier-s`)
 
-`ItemData.generateRandom()` picks a random `ItemType`, reads `gameManager.wave` to determine tier, then calls `generate(type, tier)`.
+`ItemData.generateRandom()` picks a random `ItemType`, reads `gameManager.maxWave` to determine tier, then calls `generate(type, tier)`. Using `maxWave` (not `wave`) prevents a death spiral where retreating to a lower area degrades forge output — the player always forges at their highest achieved tier regardless of current area.
+
+The locked-slot forge path in `anvilButton.js` also uses `maxWave` for the same reason.
 
 **Design decision:** Items are plain data objects, not assets. No overhead for procedural loot.
 
@@ -114,7 +116,7 @@ Tier colors: D=grey · C=green · B=blue · A=purple · S=gold (CSS vars `--tier
 
 - `prestigeThreshold = round(25 × 1.45^essence)` — threshold rises each run: 25 → 36 → 52 → 76 → 110…
 - `canPrestige` = `wave >= prestigeThreshold`
-- `prestige()` — awards 1 essence, resets wave to 1, clears scraps, clears all equipment, restores hero HP, retries enemy at wave 1
+- `prestige()` — awards 1 essence, resets wave to 1 (+ `startWave` upgrade), clears scraps, clears all equipment, restores hero HP, retries enemy at wave 1; also resets `maxWave` to the post-prestige starting wave
 - `scrapMultiplier = 1 + essence × 0.10` — applied to scrap reward (stacks per run)
 
 `src/ui/ascendButton.js` — subscribes to `onWaveChanged` and `onEssenceChanged` events. Button label shows current threshold and turns gold when unlocked; greyed and non-interactive otherwise. Essence line shows current count and % bonus.
@@ -131,6 +133,24 @@ Tier colors: D=grey · C=green · B=blue · A=purple · S=gold (CSS vars `--tier
 - White = empty slot or equal stat
 
 Travel items (Bag, Ring) participate in the color comparison using `capacity` and `hpRegen` fields respectively.
+
+### Area Map
+
+`src/ui/mapPanel.js` — rendered in `.lp-sidebar` below the lockpick HUD. Shows 5 areas tied to item tier thresholds:
+
+| Tier | Area    | Start wave | Unlocks when  |
+|------|---------|-----------|---------------|
+| D    | Fields  | 1         | always        |
+| C    | Forest  | 10        | maxWave ≥ 10  |
+| B    | Caverns | 20        | maxWave ≥ 20  |
+| A    | Ruins   | 40        | maxWave ≥ 40  |
+| S    | Abyss   | 70        | maxWave ≥ 70  |
+
+Clicking an unlocked area calls `enemy.travelToWave(startWave)` which stops the attack loop, sets `gameManager.wave`, emits `onWaveChanged`, and calls `_spawnNext()`. Guards: no travel while a chest is active; no forward jumps (can only go to a lower area than current wave).
+
+`gameManager.maxWave` — tracks the highest wave reached in the current run. Updated in `nextWave()`; reset to the post-prestige starting wave on `prestige()`. Persisted in `saveManager`.
+
+**Design decision:** `maxWave` decouples forge quality from current area, preventing the death spiral where equipping bad items and retreating produces only low-tier loot.
 
 ### Scraps
 
@@ -204,6 +224,7 @@ Layout is a fixed-width phone frame (320px) centered on the page. See `prototype
 | Tab panels | `.tab-panel` | Gear slots grouped by type, quest cards, hero stats |
 | Forge bar | `.forge-bar` | Always-visible Forge button (cost: 1 scrap) |
 | Item overlay | `.overlay` | New item found panel with equip/drop |
+| Left sidebar | `.lp-sidebar` | Lockpick HUD + lockpick minigame panel + area map panel |
 
 ---
 
@@ -236,4 +257,5 @@ src/
     newItemPanel.js      — item overlay, stat comparison coloring, equip/drop
     ascendButton.js      — prestige threshold display, triggers prestige() on click
     questsPanel.js       — quest card rendering, claim buttons, reroll button
+    mapPanel.js          — area map in .lp-sidebar; travel via enemy.travelToWave()
 ```
