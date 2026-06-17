@@ -2,6 +2,7 @@ import { gameManager } from './gameManager.js'
 import { equipmentManager } from '../items/equipmentManager.js'
 import { questManager } from '../quests/questManager.js'
 import { upgradeManager } from './upgradeManager.js'
+import { tokenShopManager } from './tokenShopManager.js'
 
 const SAVE_KEY = 'idleClicker_v1'
 let _debounceTimer = null
@@ -10,16 +11,19 @@ function snapshot() {
   return {
     version: 1,
     game: {
-      scraps:   gameManager.scraps,
-      wave:     gameManager.wave,
-      maxWave:  gameManager.maxWave,
-      essence:  gameManager.essence,
+      scraps:            gameManager.scraps,
+      wave:              gameManager.wave,
+      maxWave:           gameManager.maxWave,
+      essence:           gameManager.essence,
+      tokens:            gameManager.tokens,
+      luckyForgeCharges: gameManager.luckyForgeCharges,
     },
     equipment: {
       slots: { ...equipmentManager._slots },
     },
-    quests: questManager.getSerializableState(),
-    upgrades: upgradeManager.getSerializableState(),
+    quests:     questManager.getSerializableState(),
+    upgrades:   upgradeManager.getSerializableState(),
+    tokenShop:  tokenShopManager.getSerializableState(),
   }
 }
 
@@ -43,9 +47,11 @@ function load() {
     if (!data || data.version !== 1) return
 
     const g = data.game
-    if (typeof g.scraps  === 'number') gameManager.scraps  = g.scraps
-    if (typeof g.wave    === 'number') gameManager.wave    = g.wave
-    if (typeof g.essence === 'number') gameManager.essence = g.essence
+    if (typeof g.scraps            === 'number') gameManager.scraps            = g.scraps
+    if (typeof g.wave              === 'number') gameManager.wave              = g.wave
+    if (typeof g.essence           === 'number') gameManager.essence           = g.essence
+    if (typeof g.tokens            === 'number') gameManager.tokens            = g.tokens
+    if (typeof g.luckyForgeCharges === 'number') gameManager.luckyForgeCharges = g.luckyForgeCharges
     gameManager.maxWave = typeof g.maxWave === 'number' ? g.maxWave : gameManager.wave
 
     if (data.equipment?.slots) {
@@ -62,6 +68,10 @@ function load() {
     if (data.upgrades) {
       upgradeManager.loadState(data.upgrades)
     }
+
+    if (data.tokenShop) {
+      tokenShopManager.loadState(data.tokenShop)
+    }
   } catch (_) {}
 }
 
@@ -72,6 +82,8 @@ function startAutoSave() {
   gameManager.onEquipChanged.push(scheduleSave)
   questManager.onQuestUpdated.push(scheduleSave)
   upgradeManager.onUpgradesChanged.push(scheduleSave)
+  tokenShopManager.onShopChanged.push(scheduleSave)
+  gameManager.onTokensChanged.push(scheduleSave)
 }
 
 function clear() {

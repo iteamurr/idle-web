@@ -1,5 +1,6 @@
 import { equipmentManager } from '../items/equipmentManager.js'
 import { upgradeManager } from './upgradeManager.js'
+import { tokenShopManager } from './tokenShopManager.js'
 
 const BASE_MAX_SCRAPS = 10
 
@@ -9,6 +10,8 @@ class GameManager {
     this.wave = 1
     this.maxWave = 1
     this.essence = 0
+    this.tokens = 0
+    this.luckyForgeCharges = 0
     this.farmMode = { active: false, bossWave: 0 }
 
     // callback arrays — push handlers onto these
@@ -22,10 +25,14 @@ class GameManager {
     this.onChestKilled = []
     this.lockpicks = 3
     this.onLockpicksChanged = []
+    this.onTokensChanged = []
   }
 
   get maxScraps() {
-    return BASE_MAX_SCRAPS + (equipmentManager.maxScrapsBonus ?? 0) + upgradeManager.getEffect('scrapCap')
+    return BASE_MAX_SCRAPS
+      + (equipmentManager.maxScrapsBonus ?? 0)
+      + upgradeManager.getEffect('scrapCap')
+      + tokenShopManager.getEffect('vault')
   }
 
   get prestigeThreshold() {
@@ -87,6 +94,20 @@ class GameManager {
 
   fireChestKilled(wave) {
     this._emit(this.onChestKilled, wave)
+  }
+
+  addTokens(n) {
+    this.tokens += n
+    this._emit(this.onTokensChanged, this.tokens)
+  }
+
+  spendTokens(n) {
+    this.tokens = Math.max(0, this.tokens - n)
+    this._emit(this.onTokensChanged, this.tokens)
+  }
+
+  fireTokensChanged() {
+    this._emit(this.onTokensChanged, this.tokens)
   }
 
   addLockpicks(n) {

@@ -1,5 +1,6 @@
 import { saveManager } from './core/saveManager.js'
 import { upgradeManager } from './core/upgradeManager.js'
+import { tokenShopManager } from './core/tokenShopManager.js'
 import { hero } from './combat/hero.js'
 import { enemy } from './combat/enemy.js'
 import { heroAutoAttack } from './combat/heroAutoAttack.js'
@@ -105,6 +106,19 @@ upgradeManager.onUpgradesChanged.push(() => {
   hero.recalculateMaxHp()
   heroAutoAttack.restart()
 })
+
+// token shop purchases that affect live systems
+tokenShopManager.onShopChanged.push(() => {
+  hero.recalculateMaxHp()
+})
+
+// token count display in top bar
+const tokensTopCount = document.getElementById('tokensTopCount')
+function updateTokensDisplay(n) {
+  if (tokensTopCount) tokensTopCount.textContent = n ?? gameManager.tokens
+}
+gameManager.onTokensChanged.push(updateTokensDisplay)
+updateTokensDisplay()
 
 // init game systems
 questManager.init()

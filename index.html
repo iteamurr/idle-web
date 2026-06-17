@@ -439,6 +439,76 @@ body {
 .claim-btn:hover { background: #ffe060; }
 .quest-card.claimable .claim-btn { display: block; }
 
+/* ─── TOKEN SHOP ─── */
+.token-shop-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 4px 4px;
+  margin-top: 8px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.token-shop-title {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--brown-pale);
+  text-transform: uppercase;
+  border-left: 2px solid #f0c040;
+  padding-left: 5px;
+}
+.token-balance {
+  font-size: 12px;
+  color: #f0c040;
+  font-weight: bold;
+}
+.token-shop-list { display: flex; flex-direction: column; gap: 6px; padding-bottom: 8px; }
+.token-shop-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--brown-dark);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.token-shop-item.ts-disabled { opacity: 0.55; }
+.ts-info { flex: 1; min-width: 0; }
+.ts-name {
+  font-size: 11px;
+  font-weight: bold;
+  color: var(--cream);
+  margin-bottom: 2px;
+}
+.ts-level {
+  font-size: 9px;
+  color: var(--brown-pale);
+  font-weight: normal;
+}
+.ts-desc { font-size: 10px; color: var(--brown-pale); }
+.ts-buy-btn {
+  flex-shrink: 0;
+  background: #3d2a18;
+  border: 1px solid #f0c040;
+  border-radius: 6px;
+  color: #f0c040;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 4px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: inherit;
+}
+.ts-buy-btn:hover:not(.disabled) { background: #5a3e22; }
+.ts-buy-btn.disabled { opacity: 0.4; cursor: not-allowed; border-color: rgba(240,192,64,0.3); }
+
+/* top-bar right cluster */
+.top-bar-right { display: flex; gap: 5px; align-items: center; }
+
+/* lucky forge glow */
+.forge-btn.lucky-active { box-shadow: 0 0 10px 2px rgba(240,192,64,0.6); }
+.forge-btn.lucky-active .forge-cost::before { content: '⭐ '; }
+
 /* ─── HERO TAB ─── */
 .hero-section { margin-bottom: 12px; }
 .hero-section-label {
@@ -1207,7 +1277,10 @@ body {
   <div class="top-bar">
     <div class="currency-chip"><span class="icon">⚙</span> <span id="scrapsTopCount">0</span></div>
     <div class="wave-chip" id="waveChip">Wave 1</div>
-    <div class="currency-chip"><span class="icon">✨</span> <span id="essenceTopCount">0</span></div>
+    <div class="top-bar-right">
+      <div class="currency-chip"><span class="icon">🪙</span> <span id="tokensTopCount">0</span></div>
+      <div class="currency-chip"><span class="icon">✨</span> <span id="essenceTopCount">0</span></div>
+    </div>
   </div>
 
   <!-- FARM MODE BANNER -->
@@ -1294,6 +1367,7 @@ body {
         <span class="quests-title">QUESTS</span>
       </div>
       <div id="questsList"></div>
+      <div id="tokenShop"></div>
     </div>
   </div>
 

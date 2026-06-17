@@ -1,5 +1,5 @@
 import { gameManager } from '../core/gameManager.js'
-import { generate, generateRandom, getTierForWave } from '../items/itemData.js'
+import { generate, generateRandom, ItemTier, getTierForWave } from '../items/itemData.js'
 import { newItemPanel } from './newItemPanel.js'
 import { forgeState } from './forgeState.js'
 
@@ -11,6 +11,7 @@ export function initAnvilButton() {
     const locked = !!forgeState.lockedType
     const cost = locked ? 2 : 1
     btn.classList.toggle('disabled', gameManager.scraps < cost)
+    btn.classList.toggle('lucky-active', gameManager.luckyForgeCharges > 0 && !locked)
     if (costEl) costEl.textContent = locked ? '2 scraps (locked)' : '1 scrap'
   }
 
@@ -21,9 +22,16 @@ export function initAnvilButton() {
 
     for (let i = 0; i < cost; i++) gameManager.spendScrap()
 
-    const item = locked
-      ? generate(locked, getTierForWave(gameManager.maxWave))
-      : generateRandom()
+    let item
+    if (!locked && gameManager.luckyForgeCharges > 0) {
+      item = generateRandom(ItemTier.S)
+      gameManager.luckyForgeCharges--
+      gameManager.fireTokensChanged()
+    } else {
+      item = locked
+        ? generate(locked, getTierForWave(gameManager.maxWave))
+        : generateRandom()
+    }
 
     if (locked) forgeState.clearLock()
 
@@ -33,5 +41,6 @@ export function initAnvilButton() {
 
   forgeState.onLockChanged.push(updateState)
   gameManager.onScrapsChanged.push(updateState)
+  gameManager.onTokensChanged.push(updateState)
   updateState()
 }

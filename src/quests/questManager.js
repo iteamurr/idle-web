@@ -85,6 +85,8 @@ class QuestManager {
 
     if (step.reward.type === 'scraps') {
       gameManager.addScraps(step.reward.value)
+    } else if (step.reward.type === 'tokens') {
+      gameManager.addTokens(step.reward.value)
     } else if (step.reward.type === 'guaranteedTier') {
       const item = generateRandom(step.reward.value)
       import('../ui/newItemPanel.js').then(m => m.newItemPanel.show(item))
