@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Idle Clicker — Full UI Prototype</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --brown-darkest: #3a2510;
+  --brown-dark:    #5a3e28;
+  --brown-mid:     #8b5e3c;
+  --brown-light:   #c8955a;
+  --brown-pale:    #d4a96a;
+  --cream:         #ffe0a0;
+  --gold:          #f0c040;
+  --gold-dark:     #c89020;
+  --green:         #5dc040;
+  --red:           #e04040;
+  --tier-d: #888888;
+  --tier-c: #40c840;
+  --tier-b: #4488ff;
+  --tier-a: #c040e0;
+  --tier-s: #f0c040;
+}
+
+body {
+  background: radial-gradient(ellipse at center, #4a2e18 0%, #1a0e08 100%);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 20px;
+  font-family: 'Georgia', 'Times New Roman', serif;
+}
+
+/* ─── PHONE FRAME ─── */
+.phone {
+  width: 320px;
+  background: var(--brown-mid);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 4px solid var(--brown-darkest);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── TOP BAR ─── */
+.top-bar {
+  background: var(--brown-darkest);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-bottom: 2px solid #1a0a00;
+}
+.currency-chip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 20px;
+  padding: 3px 8px;
+  font-size: 12px;
+  color: var(--cream);
+}
+.currency-chip .icon { font-size: 14px; }
+.wave-chip {
+  background: var(--brown-dark);
+  border: 2px solid var(--gold);
+  border-radius: 20px;
+  padding: 3px 12px;
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-shadow: 0 0 8px rgba(240,192,64,0.5);
+}
+
+/* ─── COMBAT AREA ─── */
+.combat-area {
+  background: linear-gradient(180deg, #7a9e55 0%, #6a8e45 60%, #8b7055 100%);
+  height: 155px;
+  position: relative;
+  border-bottom: 3px solid var(--brown-darkest);
+  overflow: hidden;
+}
+.combat-ground {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 40px;
+  background: linear-gradient(180deg, #8b7055 0%, #6a5038 100%);
+  border-top: 2px solid var(--brown-darkest);
+}
+.combat-sky-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(180deg, rgba(120,170,80,0.3) 0%, transparent 60%);
+}
+
+/* fighters */
+.fighter {
+  position: absolute;
+  bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.fighter.hero  { left: 28px; }
+.fighter.enemy { right: 28px; }
+
+.fighter-sprite {
+  width: 44px;
+  height: 50px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,0.5));
+  transition: transform 0.1s;
+}
+.fighter-sprite:active { transform: scale(0.95); }
+
+.health-bar-wrap {
+  width: 56px;
+  background: rgba(0,0,0,0.6);
+  border: 1px solid rgba(0,0,0,0.8);
+  border-radius: 3px;
+  height: 6px;
+  overflow: hidden;
+}
+.health-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+.health-bar-fill.hero-hp  { background: linear-gradient(90deg, #40e040, #80ff40); width: 75%; }
+.health-bar-fill.enemy-hp { background: linear-gradient(90deg, #e04040, #ff8040); width: 60%; }
+
+.fighter-label {
+  font-size: 9px;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+}
+
+/* attack flash */
+.atk-flash {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--gold);
+  font-size: 18px;
+  font-weight: bold;
+  text-shadow: 0 0 8px rgba(240,192,64,0.8);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.1s;
+}
+.atk-flash.show { opacity: 1; animation: floatUp 0.6s forwards; }
+@keyframes floatUp {
+  0%   { opacity:1; transform: translate(-50%,-50%); }
+  100% { opacity:0; transform: translate(-50%,-120%); }
+}
+
+/* ─── ACTION BAR ─── */
+.action-bar {
+  background: var(--brown-dark);
+  border-bottom: 3px solid var(--brown-darkest);
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.scraps-display {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: 1;
+}
+.scraps-icon { font-size: 16px; }
+.scraps-info { flex: 1; }
+.scraps-label { font-size: 9px; color: var(--brown-pale); letter-spacing: 1px; text-transform: uppercase; }
+.scraps-bar-wrap {
+  background: rgba(0,0,0,0.4);
+  border-radius: 3px;
+  height: 8px;
+  margin-top: 2px;
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,0.3);
+}
+.scraps-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+  border-radius: 3px;
+  width: 70%;
+  transition: width 0.3s ease;
+}
+.scraps-count { font-size: 10px; color: var(--cream); margin-top: 1px; }
+
+.ascend-btn {
+  background: var(--brown-mid);
+  border: 2px solid var(--brown-darkest);
+  border-radius: 8px;
+  padding: 5px 10px;
+  color: var(--brown-pale);
+  font-size: 10px;
+  cursor: not-allowed;
+  opacity: 0.65;
+  text-align: center;
+  min-width: 72px;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+.ascend-btn.ready {
+  background: var(--gold);
+  border-color: var(--brown-darkest);
+  color: var(--brown-darkest);
+  opacity: 1;
+  cursor: pointer;
+  font-weight: bold;
+  animation: pulse 1.5s infinite;
+  box-shadow: 0 0 12px rgba(240,192,64,0.5);
+}
+@keyframes pulse {
+  0%,100% { box-shadow: 0 0 8px rgba(240,192,64,0.4); }
+  50%      { box-shadow: 0 0 18px rgba(240,192,64,0.8); }
+}
+.ascend-btn-label { font-size: 11px; font-weight: bold; display: block; }
+.ascend-btn-sub   { font-size: 9px; opacity: 0.8; display: block; }
+
+/* ─── TABS ─── */
+.tab-bar {
+  display: flex;
+  background: var(--brown-darkest);
+  border-bottom: 3px solid var(--brown-darkest);
+}
+.tab-btn {
+  flex: 1;
+  padding: 7px 4px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--brown-pale);
+  cursor: pointer;
+  background: var(--brown-dark);
+  border-right: 1px solid var(--brown-darkest);
+  letter-spacing: 0.5px;
+  transition: background 0.15s, color 0.15s;
+  font-family: inherit;
+  border: none;
+  position: relative;
+}
+.tab-btn:last-child { border-right: none; }
+.tab-btn.active {
+  background: var(--brown-mid);
+  color: var(--cream);
+  font-weight: bold;
+}
+.tab-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--gold);
+}
+.tab-btn .tab-icon { font-size: 14px; display: block; margin-bottom: 1px; }
+.tab-badge {
+  position: absolute;
+  top: 4px; right: 8px;
+  background: var(--red);
+  color: #fff;
+  font-size: 9px;
+  font-weight: bold;
+  border-radius: 8px;
+  padding: 1px 4px;
+  min-width: 14px;
+  text-align: center;
+}
+
+/* ─── TAB PANELS ─── */
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* scroll container */
+.panel-scroll {
+  height: 220px;
+  overflow-y: auto;
+  padding: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--brown-dark) transparent;
+}
+.panel-scroll::-webkit-scrollbar { width: 4px; }
+.panel-scroll::-webkit-scrollbar-thumb { background: var(--brown-dark); border-radius: 2px; }
+
+/* ─── GEAR TAB ─── */
+.gear-group { margin-bottom: 10px; }
+.gear-group-label {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--brown-pale);
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  padding-left: 2px;
+  border-left: 2px solid var(--gold);
+  padding-left: 5px;
+}
+.gear-row { display: flex; gap: 5px; }
+.gear-slot {
+  flex: 1;
+  background: var(--brown-dark);
+  border: 2px solid var(--brown-darkest);
+  border-radius: 7px;
+  padding: 5px 4px;
+  text-align: center;
+  min-width: 0;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  position: relative;
+}
+.gear-slot:hover { border-color: var(--brown-pale); background: #6a4832; }
+.gear-slot.filled { border-color: var(--brown-pale); }
+.gear-slot .slot-icon { font-size: 18px; display: block; margin-bottom: 2px; }
+.gear-slot .slot-type { font-size: 8px; color: rgba(212,169,106,0.6); letter-spacing: 0.5px; }
+.gear-slot .slot-name { font-size: 9px; color: var(--cream); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gear-slot .slot-empty { font-size: 9px; color: rgba(212,169,106,0.4); font-style: italic; }
+.tier-badge {
+  position: absolute;
+  top: 3px; right: 3px;
+  font-size: 8px;
+  font-weight: bold;
+  padding: 1px 3px;
+  border-radius: 3px;
+  background: rgba(0,0,0,0.5);
+}
+.tier-d { color: var(--tier-d); }
+.tier-c { color: var(--tier-c); }
+.tier-b { color: var(--tier-b); }
+.tier-a { color: var(--tier-a); }
+.tier-s { color: var(--tier-s); }
+
+/* ─── QUESTS TAB ─── */
+.quests-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.quests-title { color: var(--cream); font-size: 12px; font-weight: bold; letter-spacing: 1px; }
+.reroll-btn {
+  background: var(--brown-darkest);
+  border: 1px solid var(--brown-pale);
+  border-radius: 5px;
+  color: var(--brown-pale);
+  font-size: 10px;
+  padding: 2px 7px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+}
+.reroll-btn:hover { color: var(--cream); border-color: var(--cream); }
+
+.quest-card {
+  background: var(--brown-dark);
+  border: 2px solid var(--brown-darkest);
+  border-radius: 8px;
+  padding: 8px 9px;
+  margin-bottom: 7px;
+  transition: border-color 0.2s;
+}
+.quest-card.claimable { border-color: var(--gold); }
+.quest-card.claimable .quest-icon { animation: wobble 1s infinite; }
+@keyframes wobble {
+  0%,100% { transform: rotate(0deg); }
+  25%      { transform: rotate(-8deg); }
+  75%      { transform: rotate(8deg); }
+}
+
+.quest-row1 { display: flex; align-items: flex-start; gap: 6px; margin-bottom: 6px; }
+.quest-icon { font-size: 20px; flex-shrink: 0; margin-top: -1px; }
+.quest-text { flex: 1; min-width: 0; }
+.quest-name { font-size: 11px; color: var(--cream); font-weight: bold; line-height: 1.2; }
+.quest-chain { font-size: 9px; color: rgba(212,169,106,0.6); margin-top: 1px; }
+.quest-reward-chip {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  background: rgba(0,0,0,0.3);
+  border-radius: 5px;
+  padding: 3px 6px;
+  flex-shrink: 0;
+  font-size: 10px;
+  color: var(--cream);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.progress-track {
+  background: rgba(0,0,0,0.5);
+  border-radius: 4px;
+  height: 8px;
+  overflow: hidden;
+  margin-bottom: 3px;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #c07820, var(--gold));
+  transition: width 0.5s ease;
+}
+.quest-card.claimable .progress-fill {
+  background: linear-gradient(90deg, #30a020, var(--green));
+  width: 100% !important;
+}
+.progress-nums {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  color: var(--brown-pale);
+}
+
+.claim-btn {
+  width: 100%;
+  margin-top: 6px;
+  padding: 5px;
+  background: var(--gold);
+  border: 2px solid var(--brown-darkest);
+  border-radius: 6px;
+  color: var(--brown-darkest);
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: inherit;
+  letter-spacing: 1px;
+  transition: background 0.15s;
+  display: none;
+}
+.claim-btn:hover { background: #ffe060; }
+.quest-card.claimable .claim-btn { display: block; }
+
+/* ─── HERO TAB ─── */
+.hero-section { margin-bottom: 12px; }
+.hero-section-label {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--brown-pale);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  border-left: 2px solid var(--gold);
+  padding-left: 5px;
+}
+.stat-row {
+  display: flex;
+  align-items: center;
+  padding: 5px 8px;
+  background: var(--brown-dark);
+  border-radius: 6px;
+  margin-bottom: 4px;
+  gap: 8px;
+}
+.stat-icon { font-size: 14px; width: 20px; text-align: center; }
+.stat-name { font-size: 10px; color: var(--brown-pale); flex: 1; }
+.stat-val { font-size: 12px; color: var(--cream); font-weight: bold; }
+.stat-bar-wrap {
+  width: 60px;
+  background: rgba(0,0,0,0.4);
+  border-radius: 3px;
+  height: 4px;
+  overflow: hidden;
+}
+.stat-bar-fill { height: 100%; border-radius: 3px; background: var(--gold); }
+
+.essence-box {
+  background: linear-gradient(135deg, var(--brown-dark), #4a2e10);
+  border: 2px solid var(--gold);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: inset 0 0 12px rgba(240,192,64,0.1);
+}
+.essence-icon { font-size: 24px; }
+.essence-info { flex: 1; }
+.essence-title { font-size: 10px; color: var(--gold); letter-spacing: 1px; font-weight: bold; }
+.essence-count { font-size: 20px; color: var(--cream); font-weight: bold; line-height: 1; }
+.essence-bonus { font-size: 10px; color: var(--green); margin-top: 1px; }
+
+/* ─── FORGE BAR ─── */
+.forge-bar {
+  background: var(--brown-darkest);
+  padding: 8px 10px;
+  border-top: 3px solid var(--brown-darkest);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.forge-btn {
+  flex: 1;
+  background: linear-gradient(180deg, #7a5535 0%, #5a3e28 100%);
+  border: 2px solid var(--brown-darkest);
+  border-radius: 10px;
+  padding: 9px;
+  color: var(--cream);
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: inherit;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: all 0.15s;
+  box-shadow: 0 3px 0 var(--brown-darkest), 0 4px 8px rgba(0,0,0,0.4);
+  position: relative;
+  overflow: hidden;
+}
+.forge-btn:hover { background: linear-gradient(180deg, #8a6545 0%, #6a4e38 100%); transform: translateY(-1px); }
+.forge-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--brown-darkest); }
+.forge-btn.disabled { opacity: 0.45; cursor: not-allowed; }
+.forge-btn.disabled:hover { transform: none; }
+.forge-icon { font-size: 20px; }
+.forge-cost {
+  position: absolute;
+  top: 4px; right: 6px;
+  font-size: 9px;
+  color: var(--gold);
+  opacity: 0.8;
+}
+.forge-btn::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+  transition: left 0.4s;
+}
+.forge-btn:hover::after { left: 150%; }
+
+/* ─── NEW ITEM OVERLAY ─── */
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 100;
+  justify-content: center;
+  align-items: center;
+}
+.overlay.show { display: flex; }
+.item-panel {
+  background: var(--brown-mid);
+  border: 3px solid var(--brown-darkest);
+  border-radius: 14px;
+  width: 280px;
+  padding: 16px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.7);
+  animation: popIn 0.2s ease;
+}
+@keyframes popIn {
+  from { transform: scale(0.85); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+.item-panel-header { text-align: center; margin-bottom: 12px; }
+.item-new-label { font-size: 10px; color: var(--brown-pale); letter-spacing: 2px; text-transform: uppercase; }
+.item-name { font-size: 18px; font-weight: bold; margin-top: 3px; }
+.item-icon-big { font-size: 48px; text-align: center; margin: 8px 0; display: block; }
+.item-stats-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  background: var(--brown-dark);
+  border-radius: 8px;
+  padding: 8px;
+  margin-bottom: 12px;
+}
+.item-stat { text-align: center; }
+.item-stat-val { font-size: 16px; font-weight: bold; color: var(--cream); }
+.item-stat-val.better { color: var(--green); }
+.item-stat-val.worse  { color: var(--red); }
+.item-stat-lbl { font-size: 9px; color: var(--brown-pale); }
+.item-panel-btns { display: flex; gap: 8px; }
+.btn-equip, .btn-drop {
+  flex: 1;
+  padding: 9px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: inherit;
+  letter-spacing: 0.5px;
+  border: 2px solid var(--brown-darkest);
+  transition: all 0.15s;
+}
+.btn-equip { background: var(--green); color: var(--brown-darkest); }
+.btn-equip:hover { background: #70e050; }
+.btn-drop  { background: var(--brown-dark); color: var(--brown-pale); }
+.btn-drop:hover  { background: var(--brown-darkest); color: var(--cream); }
+
+/* ─── DESIGN NOTES sidebar ─── */
+.notes {
+  width: 240px;
+  margin-left: 24px;
+  color: #c8a880;
+  font-family: monospace;
+  font-size: 11px;
+  line-height: 1.6;
+  align-self: flex-start;
+  padding-top: 10px;
+}
+.notes h3 { color: var(--gold); font-size: 12px; margin-bottom: 8px; letter-spacing: 1px; border-bottom: 1px solid #5a3e28; padding-bottom: 4px; }
+.notes .decision { margin-bottom: 10px; }
+.notes .decision b { color: var(--cream); }
+.notes .note-sep { border: none; border-top: 1px solid #5a3e28; margin: 10px 0; }
+
+.layout-wrap { display: flex; align-items: flex-start; }
+</style>
+</head>
+<body>
+
+<div class="layout-wrap">
+
+<!-- ═══ PHONE ═══ -->
+<div class="phone">
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="currency-chip"><span class="icon">🪙</span> 999 ml</div>
+    <div class="wave-chip">Wave 8</div>
+    <div class="currency-chip"><span class="icon">💎</span> 999 ml</div>
+  </div>
+
+  <!-- COMBAT AREA -->
+  <div class="combat-area" id="combatArea">
+    <div class="combat-sky-overlay"></div>
+    <div class="combat-ground"></div>
+
+    <!-- Hero -->
+    <div class="fighter hero">
+      <div class="health-bar-wrap"><div class="health-bar-fill hero-hp" id="heroHpBar"></div></div>
+      <div class="fighter-sprite" id="heroSprite">🧔</div>
+      <div class="fighter-label">Hero</div>
+    </div>
+
+    <!-- Enemy -->
+    <div class="fighter enemy">
+      <div class="health-bar-wrap"><div class="health-bar-fill enemy-hp" id="enemyHpBar"></div></div>
+      <div class="fighter-sprite" id="enemySprite">👹</div>
+      <div class="fighter-label">Enemy</div>
+    </div>
+
+    <div class="atk-flash" id="atkFlash">-12</div>
+  </div>
+
+  <!-- ACTION BAR -->
+  <div class="action-bar">
+    <div class="scraps-display">
+      <span class="scraps-icon">⚙</span>
+      <div class="scraps-info">
+        <div class="scraps-label">Scraps</div>
+        <div class="scraps-bar-wrap"><div class="scraps-bar-fill" id="scrapsBar" style="width:70%"></div></div>
+        <div class="scraps-count" id="scrapsCount">7 / 10</div>
+      </div>
+    </div>
+    <button class="ascend-btn" id="ascendBtn" onclick="toggleAscend()">
+      <span class="ascend-btn-label">ASCEND</span>
+      <span class="ascend-btn-sub" id="ascendSub">Wave 8 / 25</span>
+    </button>
+  </div>
+
+  <!-- TABS -->
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('gear')">
+      <span class="tab-icon">⚔</span>Gear
+    </button>
+    <button class="tab-btn" onclick="switchTab('quests')">
+      <span class="tab-icon">📋</span>Quests
+      <span class="tab-badge" id="questBadge">1</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('hero')">
+      <span class="tab-icon">🧔</span>Hero
+    </button>
+  </div>
+
+  <!-- ── GEAR TAB ── -->
+  <div class="tab-panel active" id="tab-gear">
+    <div class="panel-scroll">
+
+      <div class="gear-group">
+        <div class="gear-group-label">Weapons</div>
+        <div class="gear-row">
+          <div class="gear-slot filled" title="[C] Sword — +14 ATK">
+            <span class="tier-badge tier-c">C</span>
+            <span class="slot-icon">⚔</span>
+            <div class="slot-type">L. Hand</div>
+            <div class="slot-name">Sword</div>
+          </div>
+          <div class="gear-slot" title="Empty">
+            <span class="slot-icon" style="opacity:0.25">🛡</span>
+            <div class="slot-type">R. Hand</div>
+            <div class="slot-empty">Empty</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gear-group">
+        <div class="gear-group-label">Armor</div>
+        <div class="gear-row">
+          <div class="gear-slot filled">
+            <span class="tier-badge tier-d">D</span>
+            <span class="slot-icon">⛑</span>
+            <div class="slot-type">Helmet</div>
+            <div class="slot-name">Iron Cap</div>
+          </div>
+          <div class="gear-slot" title="Empty">
+            <span class="slot-icon" style="opacity:0.25">🥋</span>
+            <div class="slot-type">Body</div>
+            <div class="slot-empty">Empty</div>
+          </div>
+          <div class="gear-slot" title="Empty">
+            <span class="slot-icon" style="opacity:0.25">👢</span>
+            <div class="slot-type">Boots</div>
+            <div class="slot-empty">Empty</div>
+          </div>
+          <div class="gear-slot filled">
+            <span class="tier-badge tier-b">B</span>
+            <span class="slot-icon">🧥</span>
+            <div class="slot-type">Coat</div>
+            <div class="slot-name">War Coat</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gear-group">
+        <div class="gear-group-label">Travel</div>
+        <div class="gear-row" style="max-width:160px;">
+          <div class="gear-slot filled">
+            <span class="tier-badge tier-c">C</span>
+            <span class="slot-icon">👜</span>
+            <div class="slot-type">Bag</div>
+            <div class="slot-name">Satchel</div>
+          </div>
+          <div class="gear-slot" title="Empty">
+            <span class="slot-icon" style="opacity:0.25">💍</span>
+            <div class="slot-type">Ring</div>
+            <div class="slot-empty">Empty</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── QUESTS TAB ── -->
+  <div class="tab-panel" id="tab-quests">
+    <div class="panel-scroll">
+      <div class="quests-header">
+        <span class="quests-title">QUESTS</span>
+        <button class="reroll-btn">↺ 1 reroll left</button>
+      </div>
+
+      <!-- Quest 1: claimable -->
+      <div class="quest-card claimable" id="quest-1">
+        <div class="quest-row1">
+          <span class="quest-icon">🌊</span>
+          <div class="quest-text">
+            <div class="quest-name">Reach Wave 10</div>
+            <div class="quest-chain">Next: Reach Wave 25</div>
+          </div>
+          <div class="quest-reward-chip">💎 +5</div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="qp1" style="width:100%"></div></div>
+        <div class="progress-nums"><span>10 / 10</span><span>✓ Done!</span></div>
+        <button class="claim-btn" onclick="claimQuest(1, 'Reach Wave 25', '🌊', '💎 +8', 25)">CLAIM REWARD</button>
+      </div>
+
+      <!-- Quest 2: in progress -->
+      <div class="quest-card" id="quest-2">
+        <div class="quest-row1">
+          <span class="quest-icon">🔨</span>
+          <div class="quest-text">
+            <div class="quest-name">Forge 5 Items</div>
+            <div class="quest-chain">Next: Forge 15 items</div>
+          </div>
+          <div class="quest-reward-chip">⭐ C-tier</div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="qp2" style="width:60%"></div></div>
+        <div class="progress-nums"><span>3 / 5</span><span id="qn2">2 left</span></div>
+        <button class="claim-btn" onclick="claimQuest(2,'Forge 15 items','🔨','⭐ B-tier',15)">CLAIM REWARD</button>
+      </div>
+
+      <!-- Quest 3: early progress -->
+      <div class="quest-card" id="quest-3">
+        <div class="quest-row1">
+          <span class="quest-icon">⚔</span>
+          <div class="quest-text">
+            <div class="quest-name">Kill 30 Enemies</div>
+            <div class="quest-chain">Next: Kill 75 enemies</div>
+          </div>
+          <div class="quest-reward-chip">💎 +3</div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="qp3" style="width:43%"></div></div>
+        <div class="progress-nums"><span>13 / 30</span><span id="qn3">17 left</span></div>
+        <button class="claim-btn" onclick="claimQuest(3,'Kill 75 enemies','⚔','💎 +6',75)">CLAIM REWARD</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── HERO TAB ── -->
+  <div class="tab-panel" id="tab-hero">
+    <div class="panel-scroll">
+
+      <div class="hero-section">
+        <div class="hero-section-label">Combat Stats</div>
+        <div class="stat-row">
+          <span class="stat-icon">❤</span>
+          <span class="stat-name">Health</span>
+          <div class="stat-bar-wrap"><div class="stat-bar-fill" style="width:75%;background:#5dc040"></div></div>
+          <span class="stat-val">60</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-icon">⚔</span>
+          <span class="stat-name">Attack</span>
+          <div class="stat-bar-wrap"><div class="stat-bar-fill" style="width:40%"></div></div>
+          <span class="stat-val">5 <small style="color:var(--green);font-size:9px">+14</small></span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-icon">⚡</span>
+          <span class="stat-name">Atk Speed</span>
+          <div class="stat-bar-wrap"><div class="stat-bar-fill" style="width:55%"></div></div>
+          <span class="stat-val">1.5s</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-icon">🛡</span>
+          <span class="stat-name">Defense</span>
+          <div class="stat-bar-wrap"><div class="stat-bar-fill" style="width:30%;background:#4488ff"></div></div>
+          <span class="stat-val">0 <small style="color:var(--green);font-size:9px">+8</small></span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-icon">💚</span>
+          <span class="stat-name">HP Regen</span>
+          <div class="stat-bar-wrap"><div class="stat-bar-fill" style="width:0%;background:#5dc040"></div></div>
+          <span class="stat-val">0 /s</span>
+        </div>
+      </div>
+
+      <div class="hero-section">
+        <div class="hero-section-label">Prestige</div>
+        <div class="essence-box">
+          <span class="essence-icon">✨</span>
+          <div class="essence-info">
+            <div class="essence-title">ESSENCE</div>
+            <div class="essence-count">3</div>
+            <div class="essence-bonus">+30% scrap bonus per run</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FORGE BAR -->
+  <div class="forge-bar">
+    <button class="forge-btn" id="forgeBtn" onclick="doForge()">
+      <span class="forge-icon">🔨</span>
+      <span>FORGE</span>
+      <span class="forge-cost">1 scrap</span>
+    </button>
+  </div>
+
+</div><!-- end phone -->
+
+<!-- DESIGN NOTES -->
+<div class="notes">
+  <h3>⚙ Design Decisions</h3>
+
+  <div class="decision">
+    <b>Wave chip (top center)</b><br>
+    Wave is the #1 progress signal. Placed at top center, always visible regardless of tab. Gold border = can't miss it.
+  </div>
+  <hr class="note-sep">
+  <div class="decision">
+    <b>Action bar (scraps + ascend)</b><br>
+    Scraps and Forge live together (bottom bar). Ascend sits in the action bar — always visible but greyed until ready. Removes it from a tab where it could be missed.
+  </div>
+  <hr class="note-sep">
+  <div class="decision">
+    <b>Three tabs: Gear / Quests / Hero</b><br>
+    QuestsPanel was a dumping ground. Tabs give each system a home. Hero tab absorbs stats + Essence — frees up screen real estate. Red badge on Quests when something is claimable.
+  </div>
+  <hr class="note-sep">
+  <div class="decision">
+    <b>Gear grouped by type</b><br>
+    Flat grid gave no context. Weapons / Armor / Travel rows show what goes where. Tier badge (D/C/B/A/S) on each slot at a glance.
+  </div>
+  <hr class="note-sep">
+  <div class="decision">
+    <b>Forge always visible</b><br>
+    Primary action, always accessible. Showing cost inline (1 scrap) removes ambiguity. Button is subdued when you have 0 scraps.
+  </div>
+  <hr class="note-sep">
+  <div class="decision">
+    <b>Chained quests</b><br>
+    Completing "Reach Wave 10" unlocks "Reach Wave 25." Players always feel mid-progress on something. Next chain shown as hint below name.
+  </div>
+  <hr class="note-sep">
+  <div class="decision">
+    <b>Quest rewards bridge forging</b><br>
+    Small quests → bonus scraps.<br>
+    Medium quests → guaranteed tier item.<br>
+    Ties quest and forge loops together.
+  </div>
+</div>
+
+</div><!-- end layout-wrap -->
+
+<!-- NEW ITEM OVERLAY -->
+<div class="overlay" id="overlay">
+  <div class="item-panel">
+    <div class="item-panel-header">
+      <div class="item-new-label">New Item Found!</div>
+      <div class="item-name" id="itemName">⚔ [B] Longsword</div>
+    </div>
+    <span class="item-icon-big" id="itemIcon">⚔</span>
+    <div class="item-stats-row">
+      <div class="item-stat">
+        <div class="item-stat-val better" id="itemStatVal">+22</div>
+        <div class="item-stat-lbl" id="itemStatLbl">Attack</div>
+      </div>
+      <div class="item-stat">
+        <div class="item-stat-val" style="color:var(--brown-pale)">vs</div>
+        <div class="item-stat-lbl">Equipped</div>
+      </div>
+      <div class="item-stat">
+        <div class="item-stat-val" id="equippedStatVal">+14</div>
+        <div class="item-stat-lbl" id="equippedStatLbl">Current</div>
+      </div>
+    </div>
+    <div class="item-panel-btns">
+      <button class="btn-equip" onclick="closeOverlay()">✓ Equip</button>
+      <button class="btn-drop"  onclick="closeOverlay()">✗ Drop</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Tab switching ──
+function switchTab(name) {
+  document.querySelectorAll('.tab-btn').forEach((b,i) =>
+    b.classList.toggle('active', ['gear','quests','hero'][i] === name));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  if (name === 'quests') document.getElementById('questBadge').style.display = 'none';
+}
+
+// ── Ascend toggle demo ──
+let ascendReady = false;
+function toggleAscend() {
+  ascendReady = !ascendReady;
+  const btn = document.getElementById('ascendBtn');
+  const sub = document.getElementById('ascendSub');
+  btn.classList.toggle('ready', ascendReady);
+  btn.querySelector('.ascend-btn-label').textContent = ascendReady ? 'ASCEND!' : 'ASCEND';
+  sub.textContent = ascendReady ? 'Wave 25 / 25 ✓' : 'Wave 8 / 25';
+}
+
+// ── Forge demo ──
+const items = [
+  { name:'[B] Longsword', icon:'⚔', stat:'+28', lbl:'Attack',  cur:'+14', tier:'b' },
+  { name:'[C] Chain Mail', icon:'🥋', stat:'+9',  lbl:'Defense', cur:'0',   tier:'c' },
+  { name:'[D] Worn Boots', icon:'👢', stat:'+4',  lbl:'Defense', cur:'+8',  tier:'d' },
+  { name:'[A] Shadow Ring',icon:'💍', stat:'+11', lbl:'HP Regen',cur:'0',   tier:'a' },
+];
+let scraps = 7;
+function doForge() {
+  if (scraps <= 0) return;
+  scraps--;
+  updateScraps();
+  const it = items[Math.floor(Math.random() * items.length)];
+  document.getElementById('itemName').textContent = it.icon + ' ' + it.name;
+  document.getElementById('itemName').style.color = `var(--tier-${it.tier})`;
+  document.getElementById('itemIcon').textContent = it.icon;
+  document.getElementById('itemStatVal').textContent = it.stat;
+  document.getElementById('equippedStatVal').textContent = it.cur;
+  document.getElementById('itemStatLbl').textContent = it.lbl;
+  document.getElementById('equippedStatLbl').textContent = 'Current ' + it.lbl;
+  const newN = parseInt(it.stat);
+  const curN = parseInt(it.cur);
+  const sv = document.getElementById('itemStatVal');
+  sv.className = 'item-stat-val ' + (newN > curN ? 'better' : newN < curN ? 'worse' : '');
+  document.getElementById('overlay').classList.add('show');
+}
+function updateScraps() {
+  const max = 10;
+  document.getElementById('scrapsBar').style.width = (scraps/max*100) + '%';
+  document.getElementById('scrapsCount').textContent = scraps + ' / ' + max;
+  document.getElementById('forgeBtn').classList.toggle('disabled', scraps <= 0);
+}
+function closeOverlay() {
+  document.getElementById('overlay').classList.remove('show');
+}
+
+// ── Quest claim ──
+function claimQuest(id, nextName, icon, reward, nextTarget) {
+  const card = document.getElementById('quest-' + id);
+  card.style.opacity = '0';
+  card.style.transition = 'opacity 0.25s';
+  setTimeout(() => {
+    card.classList.remove('claimable');
+    card.innerHTML = `
+      <div class="quest-row1">
+        <span class="quest-icon">${icon}</span>
+        <div class="quest-text">
+          <div class="quest-name">${nextName}</div>
+          <div class="quest-chain">Keep going!</div>
+        </div>
+        <div class="quest-reward-chip">${reward}</div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:0%"></div></div>
+      <div class="progress-nums"><span>0 / ${nextTarget}</span><span>${nextTarget} left</span></div>
+      <button class="claim-btn">CLAIM REWARD</button>
+    `;
+    card.style.opacity = '1';
+    // give back a scrap as reward
+    if (scraps < 10) { scraps = Math.min(10, scraps + 3); updateScraps(); }
+  }, 260);
+}
+
+// ── Simulate combat ──
+let heroHp = 75, enemyHp = 60;
+setInterval(() => {
+  enemyHp = Math.max(0, enemyHp - 8);
+  document.getElementById('enemyHpBar').style.width = enemyHp + '%';
+  showFlash('-8');
+  if (enemyHp <= 0) {
+    enemyHp = 100;
+    heroHp = 100;
+    scraps = Math.min(10, scraps + 1);
+    updateScraps();
+  }
+}, 1500);
+setInterval(() => {
+  heroHp = Math.max(20, heroHp - 4);
+  document.getElementById('heroHpBar').style.width = heroHp + '%';
+}, 2000);
+
+function showFlash(txt) {
+  const el = document.getElementById('atkFlash');
+  el.textContent = txt;
+  el.classList.remove('show');
+  void el.offsetWidth;
+  el.classList.add('show');
+}
+
+updateScraps();
+</script>
+</body>
+</html>

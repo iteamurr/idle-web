@@ -1,0 +1,70 @@
+import { hero } from './combat/hero.js'
+import { enemy } from './combat/enemy.js'
+import { heroAutoAttack } from './combat/heroAutoAttack.js'
+import { questManager } from './quests/questManager.js'
+import { initTabs } from './ui/tabs.js'
+import { initCombatDisplay } from './ui/combatDisplay.js'
+import { initScrapsDisplay } from './ui/scrapsDisplay.js'
+import { initWaveDisplay } from './ui/waveDisplay.js'
+import { initGearPanel } from './ui/gearPanel.js'
+import { initAnvilButton } from './ui/anvilButton.js'
+import { initAscendButton } from './ui/ascendButton.js'
+import { initQuestsPanel } from './ui/questsPanel.js'
+
+// hero stats panel update — wired here since it reads equipmentManager directly
+import { gameManager } from './core/gameManager.js'
+import { equipmentManager } from './items/equipmentManager.js'
+
+function initHeroStats() {
+  const statAtk   = document.getElementById('statAtk')
+  const statDef   = document.getElementById('statDef')
+  const statRegen = document.getElementById('statRegen')
+  const statBarAtk   = document.getElementById('statBarAtk')
+  const statBarDef   = document.getElementById('statBarDef')
+  const statBarRegen = document.getElementById('statBarRegen')
+
+  function update() {
+    const atk = equipmentManager.attackBonus
+    const def = equipmentManager.defenseBonus
+    const regen = equipmentManager.hpRegenBonus
+    if (statAtk) {
+      statAtk.innerHTML = atk > 0
+        ? `5 <small style="color:var(--green);font-size:9px">+${atk}</small>`
+        : '5'
+      if (statBarAtk) statBarAtk.style.width = Math.min(100, 5 + atk) + '%'
+    }
+    if (statDef) {
+      statDef.innerHTML = def > 0
+        ? `0 <small style="color:var(--green);font-size:9px">+${def}</small>`
+        : '0'
+      if (statBarDef) statBarDef.style.width = Math.min(100, def * 2) + '%'
+    }
+    if (statRegen) {
+      statRegen.textContent = `${regen} /s`
+      if (statBarRegen) statBarRegen.style.width = Math.min(100, regen * 5) + '%'
+    }
+  }
+
+  gameManager.onEquipChanged.push(update)
+  update()
+}
+
+// inject enemy into heroAutoAttack here to break the circular import cycle
+heroAutoAttack.setEnemy(enemy)
+
+// init UI
+const tabs = initTabs()
+initCombatDisplay()
+initScrapsDisplay()
+initWaveDisplay()
+initGearPanel()
+initAnvilButton()
+initAscendButton()
+initHeroStats()
+initQuestsPanel(tabs)
+
+// init game systems
+questManager.init()
+hero.startRegenTick()
+heroAutoAttack.start()
+enemy.spawnForWave(1)

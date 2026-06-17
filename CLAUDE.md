@@ -1,0 +1,239 @@
+# Idle Clicker — Design & Architecture Records
+
+## Game Overview
+
+An idle clicker where the hero auto-fights enemies, earns scraps, and forges random equipment at the anvil. Equipment improves combat stats and unlocks passive benefits (bag capacity, ring regen). Enemies scale in waves indefinitely.
+
+---
+
+## Core Game Loop
+
+```
+Kill enemy → earn scraps → spend scraps at anvil → get random item → equip if better → kill harder enemies → Ascend at threshold → repeat with scrap bonus
+```
+
+- One enemy exists at a time; on death it respawns as the next wave with higher stats
+- Hero fully restores HP on each kill
+- Scraps are the only currency; cap is base 10 + equipped bag bonuses
+
+---
+
+## Tech Stack
+
+Vanilla JS (ES modules), plain HTML/CSS. No framework, no build step. Entry point is `index.html`; game logic lives in `src/`.
+
+---
+
+## Systems
+
+### Combat
+
+| Module | File | Role |
+|---|---|---|
+| Hero | `src/combat/hero.js` | HP pool, takes damage, regenerates HP (ring), restores on kill |
+| HeroAutoAttack | `src/combat/heroAutoAttack.js` | `setInterval` loop dealing damage to enemy; reads `equipmentManager.attackBonus` |
+| Enemy | `src/combat/enemy.js` | `setInterval` loop dealing damage to hero; stats derived from wave on spawn |
+
+**Death mechanic:** When hero HP reaches 0, `hero.die()` fires — hero instantly restores to full HP and `enemy.retryWave()` resets the enemy to current wave stats (no scrap reward, wave does not advance). Enemy attack timer also resets.
+
+**Design decision:** Hero HP fully restores on both enemy kill and hero death. Survivability is about lasting through a single fight. Ring regen matters at high waves where fights are long enough that starting a retry at partial HP would be dangerous.
+
+### Wave Progression
+
+Handled in `src/combat/enemy.js` + `src/core/gameManager.js`.
+
+Formulas (both rounded):
+- `Enemy HP     = 10  × 1.15^(wave − 1)`
+- `Enemy attack = 4   × 1.12^(wave − 1)`
+- `Scrap reward = 1 + (wave − 1) / 5`  (integer division; increases every 5 waves)
+
+Wave 1 target: 2–3 hero attacks to kill. Wave ~10 requires meaningful weapon investment. Wave ~20 requires armor to survive.
+
+Enemy attack interval is fixed at `2s`; only damage and HP scale.
+
+**Design decision:** Stats live on `Enemy`, not a separate wave manager. Enemy reads `gameManager.wave` on spawn and after each `die()`. Kept simple because wave number is the only shared state needed.
+
+### Equipment
+
+`src/items/equipmentManager.js` — singleton module, one item per `ItemType` slot.
+
+Slots and groups:
+- **Weapon** — `leftHand`, `rightHand` → contributes `attackBonus`
+- **Armor** — `helmet`, `bodyArmor`, `boots`, `coat` → contributes `defenseBonus`
+- **Travel** — `bag` (capacity), `ring` (HP regen)
+
+Derived properties recalculated on every equip via `recalculateBonuses()`:
+- `attackBonus` — summed weapon attack
+- `defenseBonus` — summed armor defense; applied in `hero.takeDamage` as `max(1, raw − defense)`
+- `maxScrapsBonus` — summed bag capacity; consumed by `gameManager.maxScraps`
+- `hpRegenBonus` — summed ring regen; ticked in hero's update loop
+
+**Design decision:** No persistence (save/load) yet. All state is runtime-only.
+
+### Item Generation
+
+`src/items/itemData.js` — plain JS class.
+
+Items have a **tier** (`ItemTier`: D, C, B, A, S) derived from the current wave via `getTierForWave(wave)`. Tier is embedded in the item name: `[B] Sword`.
+
+Wave thresholds: D <10 · C <20 · B <40 · A <70 · S 70+
+
+Stat ranges per tier:
+
+| Stat | D | C | B | A | S |
+|---|---|---|---|---|---|
+| Weapon attack | 6–12 | 11–20 | 18–32 | 28–50 | 45–80 |
+| Armor defense | 3–8 | 6–13 | 11–20 | 18–30 | 28–48 |
+| Bag capacity | 3–7 | 5–10 | 8–15 | 13–22 | 20–35 |
+| Ring HP regen | 1–3 | 2–5 | 4–8 | 7–13 | 12–20 |
+
+Tier colors: D=grey · C=green · B=blue · A=purple · S=gold (CSS vars `--tier-d` … `--tier-s`)
+
+`ItemData.generateRandom()` picks a random `ItemType`, reads `gameManager.wave` to determine tier, then calls `generate(type, tier)`.
+
+**Design decision:** Items are plain data objects, not assets. No overhead for procedural loot.
+
+### Item Icons
+
+`src/items/itemIconLibrary.js` — maps `ItemType` → emoji (or `<img>` src). Used when rendering the new-item overlay and gear slots.
+
+| ItemType | Icon |
+|---|---|
+| leftHand | ⚔ |
+| rightHand | 🛡 |
+| helmet | ⛑ |
+| bodyArmor | 🥋 |
+| boots | 👢 |
+| coat | 🧥 |
+| bag | 👜 |
+| ring | 💍 |
+
+### Prestige (Ascension)
+
+`src/core/gameManager.js` — tracks `essence` (permanent, survives resets).
+
+- `prestigeThreshold = round(25 × 1.45^essence)` — threshold rises each run: 25 → 36 → 52 → 76 → 110…
+- `canPrestige` = `wave >= prestigeThreshold`
+- `prestige()` — awards 1 essence, resets wave to 1, clears scraps, clears all equipment, restores hero HP, retries enemy at wave 1
+- `scrapMultiplier = 1 + essence × 0.10` — applied to scrap reward (stacks per run)
+
+`src/ui/ascendButton.js` — subscribes to `onWaveChanged` and `onEssenceChanged` events. Button label shows current threshold and turns gold when unlocked; greyed and non-interactive otherwise. Essence line shows current count and % bonus.
+
+**Design decision:** Prestige resets wave and gear but not Essence — the scrap multiplier is the permanent carry-forward. All-or-nothing reset keeps early waves fast after prestige (dopamine loop) while pushing players to reach a higher threshold each run.
+
+### Forging (Anvil)
+
+`src/ui/anvilButton.js` — consumes 1 scrap, calls `newItemPanel.show(ItemData.generateRandom())`.
+
+`src/ui/newItemPanel.js` — displays item stats; if the slot is already filled, colors the stat value:
+- Green = new item is strictly better
+- Red = new item is strictly worse
+- White = empty slot or equal stat
+
+Travel items (Bag, Ring) participate in the color comparison using `capacity` and `hpRegen` fields respectively.
+
+### Scraps
+
+`src/core/gameManager.js` — tracks scrap count. `maxScraps` is dynamic:
+
+```js
+get maxScraps() {
+  return BASE_MAX_SCRAPS + (equipmentManager.maxScrapsBonus ?? 0);
+}
+// BASE_MAX_SCRAPS = 10
+```
+
+---
+
+## Architectural Patterns
+
+### Module Singletons
+`gameManager`, `equipmentManager`, `hero`, `enemy` are exported as singleton instances from their modules (`export const gameManager = new GameManager()`). Imported directly wherever needed — no service locator required at this scale.
+
+### Event-Driven UI
+`gameManager` exposes `onScrapsChanged`, `onWaveChanged`, `onEssenceChanged`, `onEnemyKilled`, `onItemForged`, and `onEquipChanged` as simple callback arrays. UI modules and the quest system push handler functions onto these arrays. This keeps UI decoupled from game logic.
+
+### No Build Step
+All files use native ES module `import`/`export` and are loaded via `<script type="module">` in `index.html`. No bundler, no transpilation. Keeps the dev loop instant.
+
+### ItemGroup
+`ItemGroup` (Weapon / Armor / Travel) is derived from `ItemType` via a switch — never stored. Avoids sync bugs between two enums.
+
+---
+
+## Balance Reference
+
+| Scenario | TTK enemy | Hero damage taken | Outcome |
+|---|---|---|---|
+| Wave 1, no gear | 3s (2 hits) | 4 dmg | Trivially safe |
+| Wave 10, no gear | 10.5s (7 hits) | ~55 dmg | Hero dies (60 HP) — gear required |
+| Wave 10, avg weapon (+9) | 3.3s (2 hits) | ~16 dmg | Safe |
+| Wave 10, avg armor (+5) | 10.5s | max(1, 11−5)=6 × 5 hits = 30 dmg | Survives at 30 HP |
+| Wave 10, ring (+2/s) | 10.5s | 55 − 21 (regen) = 34 dmg | Survives at 26 HP |
+
+Hero base: `60 HP`, `5 dmg / 1.5s`, auto-attack. Enemy attack interval: `2s`.
+
+---
+
+### Quest System
+
+`src/quests/questDefinitions.js` — quest chain data. Each chain is `{ id, icon, steps[] }` where each step has a `condition` and a `reward`.
+
+Condition types: `'wave'` (current wave ≥ target), `'kills'` (lifetime enemy kills), `'forges'` (lifetime forge count).
+
+Reward types: `'scraps'` (add N scraps), `'guaranteedTier'` (show a guaranteed-tier item in the forge overlay).
+
+Three chains (wave → 10/25/50/100, forges → 5/15/30, kills → 30/75/150). Kill and forge counts reset on prestige; reroll count (1 per run) also resets on prestige.
+
+`src/quests/questManager.js` — singleton. Holds 3 active quest slots (one chain per slot). Tracks `_kills`, `_forges` counters. `claim(chainIdx)` applies reward and advances to next step. `reroll(slotIdx)` swaps a slot to a different chain.
+
+`src/ui/questsPanel.js` — re-renders quest cards on every `onQuestUpdated` event. Routes claim-button clicks to `questManager.claim()`. Shows quest badge on tab when any quest is claimable.
+
+---
+
+## UI Structure
+
+Layout is a fixed-width phone frame (320px) centered on the page. See `prototype_full_ui.html` for the reference design.
+
+| Section | Element | Notes |
+|---|---|---|
+| Top bar | `.top-bar` | Wave chip (center), scraps + essence chips |
+| Combat area | `.combat-area` | Hero + enemy sprites, HP bars, attack flash |
+| Action bar | `.action-bar` | Scraps progress bar + Ascend button |
+| Tab bar | `.tab-bar` | Gear / Quests / Hero; badge on Quests when claimable |
+| Tab panels | `.tab-panel` | Gear slots grouped by type, quest cards, hero stats |
+| Forge bar | `.forge-bar` | Always-visible Forge button (cost: 1 scrap) |
+| Item overlay | `.overlay` | New item found panel with equip/drop |
+
+---
+
+## File Map
+
+```
+index.html               — HTML skeleton + all CSS; loads src/main.js
+src/
+  main.js                — entry point; wires all modules, starts game loops
+  core/
+    gameManager.js       — scraps, wave, essence, prestige, event arrays
+  combat/
+    hero.js              — HP, takeDamage (with defense), regen tick, die/restore
+    heroAutoAttack.js    — 1500ms attack loop; enemy ref injected via setEnemy()
+    enemy.js             — wave-scaled spawn, 2000ms attack loop, die → nextWave
+  items/
+    itemIconLibrary.js   — ItemType → emoji map
+    itemData.js          — ItemTier, stat ranges, generate(), generateRandom()
+    equipmentManager.js  — slot map, recalculateBonuses(), clearAll()
+  quests/
+    questDefinitions.js  — QUEST_CHAINS data (condition/reward per step)
+    questManager.js      — active slots, progress tracking, claim, reroll
+  ui/
+    tabs.js              — tab switching, quest badge show/hide
+    combatDisplay.js     — hero/enemy HP bars, attack flash animation
+    scrapsDisplay.js     — scraps bar + count, updates on onScrapsChanged/onEquipChanged
+    waveDisplay.js       — wave chip, updates on onWaveChanged
+    gearPanel.js         — gear slot rendering, updates on onEquipChanged
+    anvilButton.js       — forge click → spendScrap → generateRandom → newItemPanel
+    newItemPanel.js      — item overlay, stat comparison coloring, equip/drop
+    ascendButton.js      — prestige threshold display, triggers prestige() on click
+    questsPanel.js       — quest card rendering, claim buttons, reroll button
+```
