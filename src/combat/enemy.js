@@ -1,23 +1,40 @@
 import { gameManager } from '../core/gameManager.js'
 import { hero } from './hero.js'
+import { speedManager } from '../core/speedManager.js'
 
 const ATTACK_INTERVAL_MS = 2000
 
 const ENEMY_SPRITES = ['👹', '💀', '🧟', '👾', '🐉', '👿', '🦂', '🕷']
 const ENEMY_NAMES   = ['Goblin', 'Skeleton', 'Zombie', 'Alien', 'Dragon', 'Demon', 'Scorpion', 'Spider']
 
+const BOSS_SPRITES = ['👺', '🦹', '🧌', '🐲', '💀', '🐉']
+const BOSS_NAMES   = ['Goblin King', 'Dark Knight', 'Stone Troll', 'Wyvern', 'Death Lord', 'Ancient Dragon']
+
 class Enemy {
   constructor() {
     this.hp = 0
     this.maxHp = 0
     this.attack = 0
+    this.isBoss = false
     this._timer = null
     this.onHpChanged = []
   }
 
   spawnForWave(wave) {
+    this.isBoss = false
     this.maxHp = Math.round(10 * Math.pow(1.15, wave - 1))
     this.attack = Math.round(4 * Math.pow(1.12, wave - 1))
+    this.hp = this.maxHp
+    this._emit(this.onHpChanged, this.hp, this.maxHp)
+    this._startAttackLoop()
+  }
+
+  spawnBoss(wave) {
+    this.isBoss = true
+    const baseHp  = Math.round(10 * Math.pow(1.15, wave - 1))
+    const baseAtk = Math.round(4  * Math.pow(1.12, wave - 1))
+    this.maxHp = Math.round(baseHp  * 5)
+    this.attack = Math.round(baseAtk * 1.5)
     this.hp = this.maxHp
     this._emit(this.onHpChanged, this.hp, this.maxHp)
     this._startAttackLoop()
@@ -34,28 +51,62 @@ class Enemy {
   }
 
   get sprite() {
+    if (this.isBoss) {
+      const bossIdx = Math.floor(gameManager.wave / 5) - 1
+      return BOSS_SPRITES[bossIdx % BOSS_SPRITES.length]
+    }
     return ENEMY_SPRITES[(gameManager.wave - 1) % ENEMY_SPRITES.length]
   }
 
   get name() {
+    if (this.isBoss) {
+      const bossIdx = Math.floor(gameManager.wave / 5) - 1
+      return BOSS_NAMES[bossIdx % BOSS_NAMES.length]
+    }
     return ENEMY_NAMES[(gameManager.wave - 1) % ENEMY_NAMES.length]
   }
 
   _die() {
     this._stopAttackLoop()
-    const reward = 1 + Math.floor((gameManager.wave - 1) / 5)
-    gameManager.fireEnemyKilled(reward)
-    gameManager.nextWave()
-    gameManager.addScraps(reward)
-    hero.restore()
-    this.spawnForWave(gameManager.wave)
+    if (this.isBoss) {
+      gameManager.exitFarmMode()
+      const reward = (1 + Math.floor((gameManager.wave - 1) / 5)) * 3
+      gameManager.fireEnemyKilled(reward)
+      gameManager.nextWave()
+      gameManager.addScraps(reward)
+      hero.restore()
+      this._spawnNext()
+    } else if (gameManager.farmMode.active) {
+      const farmWave = gameManager.farmMode.bossWave - 1
+      const reward = 1 + Math.floor((farmWave - 1) / 5)
+      gameManager.fireEnemyKilled(reward)
+      gameManager.addScraps(reward)
+      hero.restore()
+      this.spawnForWave(farmWave)
+    } else {
+      const reward = 1 + Math.floor((gameManager.wave - 1) / 5)
+      gameManager.fireEnemyKilled(reward)
+      gameManager.nextWave()
+      gameManager.addScraps(reward)
+      hero.restore()
+      this._spawnNext()
+    }
+  }
+
+  _spawnNext() {
+    if (gameManager.isBossWave(gameManager.wave)) {
+      this.spawnBoss(gameManager.wave)
+    } else {
+      this.spawnForWave(gameManager.wave)
+    }
   }
 
   _startAttackLoop() {
     this._stopAttackLoop()
+    const interval = Math.max(50, Math.round(ATTACK_INTERVAL_MS / speedManager.multiplier))
     this._timer = setInterval(() => {
       hero.takeDamage(this.attack)
-    }, ATTACK_INTERVAL_MS)
+    }, interval)
   }
 
   _stopAttackLoop() {

@@ -8,6 +8,7 @@ class GameManager {
     this.scraps = 0
     this.wave = 1
     this.essence = 0
+    this.farmMode = { active: false, bossWave: 0 }
 
     // callback arrays — push handlers onto these
     this.onScrapsChanged = []
@@ -16,6 +17,7 @@ class GameManager {
     this.onEnemyKilled = []
     this.onItemForged = []
     this.onEquipChanged = []
+    this.onFarmModeChanged = []
   }
 
   get maxScraps() {
@@ -47,6 +49,20 @@ class GameManager {
     return true
   }
 
+  isBossWave(wave) {
+    return wave % 5 === 0
+  }
+
+  enterFarmMode(bossWave) {
+    this.farmMode = { active: true, bossWave }
+    this._emit(this.onFarmModeChanged, this.farmMode)
+  }
+
+  exitFarmMode() {
+    this.farmMode = { active: false, bossWave: 0 }
+    this._emit(this.onFarmModeChanged, this.farmMode)
+  }
+
   nextWave() {
     this.wave++
     this._emit(this.onWaveChanged, this.wave)
@@ -65,6 +81,7 @@ class GameManager {
   }
 
   prestige() {
+    this.exitFarmMode()
     this.essence++
     this.wave = 1 + upgradeManager.getEffect('startWave')
     this.scraps = upgradeManager.getEffect('startScraps')

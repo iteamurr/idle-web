@@ -72,4 +72,8 @@ function startAutoSave() {
   upgradeManager.onUpgradesChanged.push(scheduleSave)
 }
 
-export const saveManager = { load, startAutoSave }
+function clear() {
+  try { localStorage.removeItem(SAVE_KEY) } catch (_) {}
+}
+
+export const saveManager = { load, startAutoSave, clear }

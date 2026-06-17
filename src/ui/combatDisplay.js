@@ -4,15 +4,32 @@ import { heroAutoAttack } from '../combat/heroAutoAttack.js'
 import { gameManager } from '../core/gameManager.js'
 
 export function initCombatDisplay() {
-  const heroBar     = document.getElementById('heroHpBar')
-  const enemyBar    = document.getElementById('enemyHpBar')
-  const atkFlash    = document.getElementById('atkFlash')
-  const enemySprite = document.getElementById('enemySprite')
-  const enemyLabel  = document.getElementById('enemyLabel')
-  const scrapFlash  = document.getElementById('scrapFlash')
+  const heroBar      = document.getElementById('heroHpBar')
+  const enemyBar     = document.getElementById('enemyHpBar')
+  const atkFlash     = document.getElementById('atkFlash')
+  const enemySprite  = document.getElementById('enemySprite')
+  const enemyLabel   = document.getElementById('enemyLabel')
+  const scrapFlash   = document.getElementById('scrapFlash')
+  const enemyFighter = document.getElementById('enemyFighter')
+  const combatArea   = document.getElementById('combatArea')
 
   function updateEnemyLabel() {
-    if (enemyLabel) enemyLabel.textContent = `${enemy.name} (W${gameManager.wave})`
+    if (!enemyLabel) return
+    if (enemy.isBoss) {
+      enemyLabel.textContent = `BOSS: ${enemy.name} (W${gameManager.wave})`
+    } else if (gameManager.farmMode.active) {
+      enemyLabel.textContent = `${enemy.name} (W${gameManager.farmMode.bossWave - 1})`
+    } else {
+      enemyLabel.textContent = `${enemy.name} (W${gameManager.wave})`
+    }
+  }
+
+  function applyBossVisuals() {
+    const isBoss = enemy.isBoss
+    if (enemyFighter) enemyFighter.classList.toggle('boss', isBoss)
+    if (enemyBar)     enemyBar.classList.toggle('boss-hp', isBoss)
+    if (combatArea)   combatArea.classList.toggle('boss-fight', isBoss)
+    updateEnemyLabel()
   }
 
   hero.onHpChanged.push((hp, maxHp) => {
@@ -22,6 +39,7 @@ export function initCombatDisplay() {
   enemy.onHpChanged.push((hp, maxHp) => {
     enemyBar.style.width = maxHp > 0 ? (hp / maxHp * 100) + '%' : '100%'
     if (enemySprite) enemySprite.textContent = enemy.sprite
+    applyBossVisuals()
   })
 
   heroAutoAttack.onAttack.push(dmg => {
@@ -42,5 +60,6 @@ export function initCombatDisplay() {
   })
 
   gameManager.onWaveChanged.push(updateEnemyLabel)
+  gameManager.onFarmModeChanged.push(applyBossVisuals)
   updateEnemyLabel()
 }

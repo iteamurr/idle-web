@@ -1,5 +1,6 @@
 import { equipmentManager } from '../items/equipmentManager.js'
 import { upgradeManager } from '../core/upgradeManager.js'
+import { speedManager } from '../core/speedManager.js'
 
 const BASE_DAMAGE = 5
 const BASE_INTERVAL_MS = 1500
@@ -17,7 +18,8 @@ class HeroAutoAttack {
   }
 
   get _interval() {
-    return Math.max(500, BASE_INTERVAL_MS - upgradeManager.getEffect('attackSpeed'))
+    const base = Math.max(500, BASE_INTERVAL_MS - upgradeManager.getEffect('attackSpeed'))
+    return Math.max(50, Math.round(base / speedManager.multiplier))
   }
 
   start() {

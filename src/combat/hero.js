@@ -1,5 +1,6 @@
 import { equipmentManager } from '../items/equipmentManager.js'
 import { upgradeManager } from '../core/upgradeManager.js'
+import { speedManager } from '../core/speedManager.js'
 
 const BASE_MAX_HP = 60
 
@@ -9,6 +10,7 @@ class Hero {
     this.maxHp = BASE_MAX_HP
     this._regenTimer = null
     this.onHpChanged = []
+    this.onDeath = []
   }
 
   recalculateMaxHp() {
@@ -35,15 +37,17 @@ class Hero {
   }
 
   die() {
+    this._emit(this.onDeath)
     this.restore()
   }
 
   startRegenTick() {
     if (this._regenTimer) clearInterval(this._regenTimer)
+    const interval = Math.max(50, Math.round(1000 / speedManager.multiplier))
     this._regenTimer = setInterval(() => {
       const regen = equipmentManager.hpRegenBonus
       if (regen > 0 && this.hp < this.maxHp) this.heal(regen)
-    }, 1000)
+    }, interval)
   }
 
   _emit(listeners, ...args) {

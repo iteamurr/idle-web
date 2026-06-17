@@ -14,6 +14,8 @@ import { initAscendButton } from './ui/ascendButton.js'
 import { initQuestsPanel } from './ui/questsPanel.js'
 import { initUpgradeShop } from './ui/upgradeShop.js'
 import { initTutorial } from './ui/tutorialOverlay.js'
+import { initBossChallengeButton } from './ui/bossChallengeButton.js'
+import { initAdminPanel } from './ui/adminPanel.js'
 
 // hero stats panel update — wired here since it reads equipmentManager directly
 import { gameManager } from './core/gameManager.js'
@@ -70,6 +72,17 @@ initAscendButton()
 initHeroStats()
 initQuestsPanel(tabs)
 initUpgradeShop()
+initBossChallengeButton()
+initAdminPanel()
+
+// on boss wipe: enter farm mode, spawn pre-boss wave enemy
+hero.onDeath.push(() => {
+  if (enemy.isBoss) {
+    gameManager.enterFarmMode(gameManager.wave)
+    enemy.isBoss = false
+    enemy.spawnForWave(gameManager.wave - 1)
+  }
+})
 
 // react to upgrade purchases that affect live systems
 upgradeManager.onUpgradesChanged.push(() => {
@@ -81,6 +94,10 @@ upgradeManager.onUpgradesChanged.push(() => {
 questManager.init()
 hero.startRegenTick()
 heroAutoAttack.start()
-enemy.spawnForWave(gameManager.wave)
+if (gameManager.isBossWave(gameManager.wave)) {
+  enemy.spawnBoss(gameManager.wave)
+} else {
+  enemy.spawnForWave(gameManager.wave)
+}
 saveManager.startAutoSave()
 initTutorial()

@@ -728,9 +728,197 @@ body {
 .btn-reforge:hover:not(:disabled) { color: var(--cream); border-color: var(--gold); }
 .btn-reforge:disabled { opacity: 0.35; cursor: default; }
 .reforge-cost { font-size: 9px; opacity: 0.7; }
+
+/* ─── ADMIN PANEL ─── */
+.admin-panel {
+  position: fixed;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 160px;
+  background: rgba(20, 10, 5, 0.92);
+  border: 1px solid var(--brown-mid);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: 'Georgia', 'Times New Roman', serif;
+  z-index: 1000;
+}
+.admin-title {
+  font-size: 10px;
+  color: var(--brown-pale);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  text-align: center;
+  border-bottom: 1px solid var(--brown-mid);
+  padding-bottom: 6px;
+}
+.admin-section-label {
+  font-size: 9px;
+  color: var(--brown-pale);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 2px;
+}
+.admin-btn {
+  width: 100%;
+  background: var(--brown-dark);
+  border: 1px solid var(--brown-mid);
+  border-radius: 5px;
+  color: var(--cream);
+  font-size: 11px;
+  font-family: inherit;
+  padding: 5px 6px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s;
+}
+.admin-btn:hover { background: var(--brown-mid); }
+.admin-btn.danger { border-color: var(--red); color: #ff9090; }
+.admin-btn.danger:hover { background: rgba(224,64,64,0.2); }
+.admin-speed-row {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.admin-speed-btn {
+  flex: 1;
+  background: var(--brown-dark);
+  border: 1px solid var(--brown-mid);
+  border-radius: 4px;
+  color: var(--cream);
+  font-size: 10px;
+  font-family: inherit;
+  padding: 4px 2px;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.15s;
+  min-width: 28px;
+}
+.admin-speed-btn:hover { background: var(--brown-mid); }
+.admin-speed-btn.active { background: var(--gold-dark); border-color: var(--gold); color: var(--brown-darkest); font-weight: bold; }
+.admin-scraps-row {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.admin-scraps-input {
+  flex: 1;
+  background: var(--brown-darkest);
+  border: 1px solid var(--brown-mid);
+  border-radius: 4px;
+  color: var(--cream);
+  font-size: 11px;
+  font-family: inherit;
+  padding: 4px 5px;
+  width: 0;
+}
+.admin-scraps-set {
+  background: var(--brown-mid);
+  border: 1px solid var(--brown-light);
+  border-radius: 4px;
+  color: var(--cream);
+  font-size: 10px;
+  font-family: inherit;
+  padding: 4px 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+.admin-scraps-set:hover { background: var(--brown-light); }
+
+/* ─── BOSS WAVE ─── */
+.wave-chip.boss-wave {
+  border-color: var(--red);
+  color: var(--red);
+  text-shadow: 0 0 8px rgba(224,64,64,0.6);
+  animation: boss-chip-pulse 1.5s ease-in-out infinite;
+}
+@keyframes boss-chip-pulse {
+  0%,100% { box-shadow: 0 0 4px rgba(224,64,64,0.3); }
+  50%      { box-shadow: 0 0 10px rgba(224,64,64,0.7); }
+}
+
+.combat-area.boss-fight {
+  background: linear-gradient(180deg, #7a4545 0%, #5a3535 60%, #5a4040 100%);
+}
+
+.fighter.boss .fighter-sprite {
+  transform: scale(1.3);
+  filter: drop-shadow(0 0 10px rgba(224,64,64,0.9));
+  animation: boss-sprite-pulse 2s ease-in-out infinite;
+}
+.fighter.boss .fighter-label { color: var(--red); font-weight: bold; }
+@keyframes boss-sprite-pulse {
+  0%,100% { filter: drop-shadow(0 0 8px rgba(224,64,64,0.8)); }
+  50%      { filter: drop-shadow(0 0 16px rgba(224,64,64,1.0)); }
+}
+
+.health-bar-fill.boss-hp { background: linear-gradient(90deg, #8800cc, #ff0044); }
+
+.farm-mode-banner {
+  background: rgba(90,40,20,0.95);
+  border-bottom: 1px solid var(--brown-mid);
+  color: var(--brown-pale);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-align: center;
+  padding: 3px 0;
+  text-transform: uppercase;
+}
+
+.boss-challenge-btn {
+  background: linear-gradient(135deg, #8b0000, #cc2020);
+  border: 2px solid var(--red);
+  border-radius: 8px;
+  padding: 5px 8px;
+  color: #fff;
+  font-size: 10px;
+  font-weight: bold;
+  font-family: inherit;
+  cursor: pointer;
+  min-width: 72px;
+  text-align: center;
+  animation: boss-btn-pulse 1.2s ease-in-out infinite;
+}
+@keyframes boss-btn-pulse {
+  0%,100% { box-shadow: 0 0 6px rgba(224,64,64,0.4); }
+  50%      { box-shadow: 0 0 14px rgba(224,64,64,0.8); }
+}
 </style>
 </head>
 <body>
+
+<!-- ADMIN PANEL -->
+<div class="admin-panel" id="adminPanel">
+  <div class="admin-title">⚙ Admin</div>
+
+  <div>
+    <div class="admin-section-label">Progress</div>
+    <button class="admin-btn danger" id="adminReset">↺ Reset all</button>
+  </div>
+
+  <div>
+    <div class="admin-section-label">Speed</div>
+    <div class="admin-speed-row">
+      <button class="admin-speed-btn active" data-speed="1">1×</button>
+      <button class="admin-speed-btn" data-speed="2">2×</button>
+      <button class="admin-speed-btn" data-speed="5">5×</button>
+      <button class="admin-speed-btn" data-speed="10">10×</button>
+      <button class="admin-speed-btn" data-speed="20">20×</button>
+    </div>
+  </div>
+
+  <div>
+    <div class="admin-section-label">Scraps</div>
+    <div class="admin-scraps-row">
+      <input class="admin-scraps-input" id="adminScrapsInput" type="number" min="0" placeholder="0" />
+      <button class="admin-scraps-set" id="adminScrapsSet">Set</button>
+    </div>
+  </div>
+</div>
 
 <div class="phone">
 
@@ -740,6 +928,9 @@ body {
     <div class="wave-chip" id="waveChip">Wave 1</div>
     <div class="currency-chip"><span class="icon">✨</span> <span id="essenceTopCount">0</span></div>
   </div>
+
+  <!-- FARM MODE BANNER -->
+  <div class="farm-mode-banner" id="farmModeBanner" style="display:none">🌾 Farming — Boss awaits your challenge</div>
 
   <!-- COMBAT AREA -->
   <div class="combat-area" id="combatArea">
@@ -752,7 +943,7 @@ body {
       <div class="fighter-label">Hero</div>
     </div>
 
-    <div class="fighter enemy">
+    <div class="fighter enemy" id="enemyFighter">
       <div class="health-bar-wrap"><div class="health-bar-fill enemy-hp" id="enemyHpBar"></div></div>
       <div class="fighter-sprite" id="enemySprite">👹</div>
       <div class="fighter-label" id="enemyLabel">Enemy</div>
@@ -772,6 +963,7 @@ body {
         <div class="scraps-count" id="scrapsCount">0 / 10</div>
       </div>
     </div>
+    <button class="boss-challenge-btn" id="bossChallengeBtn" style="display:none">⚔ Challenge Boss!</button>
     <button class="ascend-btn" id="ascendBtn" disabled>
       <span class="ascend-btn-label">ASCEND</span>
       <span class="ascend-btn-sub" id="ascendSub">Wave 1 / 25</span>
