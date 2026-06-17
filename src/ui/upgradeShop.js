@@ -47,9 +47,8 @@ function render(container) {
       btn.disabled = !affordable
       btn.addEventListener('click', () => {
         if (!upgradeManager.canBuy(id, gameManager.essence)) return
-        gameManager.essence -= cost
+        gameManager.spendEssence(cost)
         upgradeManager.buy(id)
-        gameManager._emit(gameManager.onEssenceChanged, gameManager.essence)
       })
     }
 

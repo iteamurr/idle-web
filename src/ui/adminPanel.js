@@ -8,7 +8,7 @@ import { autoForge } from './autoForge.js'
 
 function applySpeed(multiplier) {
   speedManager.multiplier = multiplier
-  heroAutoAttack.restart()
+  heroAutoAttack.start()
   if (enemy._timer) enemy._startAttackLoop()
   hero.startRegenTick()
   autoForge.restartIfRunning()
@@ -37,8 +37,7 @@ export function initAdminPanel() {
   document.getElementById('adminScrapsSet')?.addEventListener('click', () => {
     const val = parseInt(scrapsInput?.value ?? '', 10)
     if (isNaN(val) || val < 0) return
-    gameManager.scraps = Math.min(val, gameManager.maxScraps)
-    gameManager._emit(gameManager.onScrapsChanged, gameManager.scraps)
+    gameManager.setScraps(val)
     if (scrapsInput) scrapsInput.value = ''
   })
 

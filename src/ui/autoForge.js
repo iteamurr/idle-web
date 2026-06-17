@@ -1,6 +1,6 @@
 import { gameManager } from '../core/gameManager.js'
 import { speedManager } from '../core/speedManager.js'
-import { generateRandom } from '../items/itemData.js'
+import { generateRandom, getTierForWave } from '../items/itemData.js'
 import { equipmentManager } from '../items/equipmentManager.js'
 import { newItemPanel } from './newItemPanel.js'
 import { autoForgeSettings } from './autoForgeSettings.js'
@@ -74,7 +74,7 @@ class AutoForge {
 
   _forge() {
     if (!gameManager.spendScrap()) return
-    const item = generateRandom()
+    const item = generateRandom(getTierForWave(gameManager.maxWave))
     gameManager.fireItemForged()
     if (!this._shouldDiscard(item)) this._addToQueue(item)
     this._tryForge()

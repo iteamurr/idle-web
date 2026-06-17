@@ -28,6 +28,18 @@ class EquipmentManager {
     this.recalculateBonuses()
   }
 
+  getSerializableState() {
+    return { slots: { ...this._slots } }
+  }
+
+  loadState(data) {
+    if (!data?.slots) return
+    for (const [type, item] of Object.entries(data.slots)) {
+      this._slots[type] = item ?? null
+    }
+    this.recalculateBonuses()
+  }
+
   recalculateBonuses() {
     let atk = 0, def = 0, bag = 0, regen = 0
     for (const item of Object.values(this._slots)) {

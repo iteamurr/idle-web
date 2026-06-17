@@ -80,6 +80,11 @@ class GameManager {
     this._emit(this.onFarmModeChanged, this.farmMode)
   }
 
+  setWave(wave) {
+    this.wave = wave
+    this._emit(this.onWaveChanged, this.wave)
+  }
+
   nextWave() {
     this.wave++
     if (this.wave > this.maxWave) this.maxWave = this.wave
@@ -124,6 +129,28 @@ class GameManager {
 
   fireTokensChanged() {
     this._emit(this.onTokensChanged, this.tokens)
+  }
+
+  consumeLuckyForge() {
+    if (this.luckyForgeCharges <= 0) return false
+    this.luckyForgeCharges--
+    this._emit(this.onTokensChanged, this.tokens)
+    return true
+  }
+
+  spendEssence(n) {
+    this.essence = Math.max(0, this.essence - n)
+    this._emit(this.onEssenceChanged, this.essence)
+  }
+
+  resetStreak() {
+    this.killStreak = 0
+    this._emit(this.onStreakChanged, 0)
+  }
+
+  setScraps(n) {
+    this.scraps = Math.min(this.maxScraps, Math.max(0, n))
+    this._emit(this.onScrapsChanged, this.scraps)
   }
 
   addLockpicks(n) {

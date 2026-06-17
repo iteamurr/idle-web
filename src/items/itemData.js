@@ -1,4 +1,3 @@
-import { gameManager } from '../core/gameManager.js'
 import { getIcon } from './itemIconLibrary.js'
 
 export const ItemTier = { D: 'D', C: 'C', B: 'B', A: 'A', S: 'S' }
@@ -79,6 +78,5 @@ export function generate(type, tier) {
 export function generateRandom(tier) {
   const types = Object.values(ItemType)
   const type = types[Math.floor(Math.random() * types.length)]
-  const resolvedTier = tier ?? getTierForWave(gameManager.maxWave)
-  return generate(type, resolvedTier)
+  return generate(type, tier)
 }

@@ -25,12 +25,11 @@ export function initAnvilButton() {
     let item
     if (!locked && gameManager.luckyForgeCharges > 0) {
       item = generateRandom(ItemTier.S)
-      gameManager.luckyForgeCharges--
-      gameManager.fireTokensChanged()
+      gameManager.consumeLuckyForge()
     } else {
       item = locked
         ? generate(locked, getTierForWave(gameManager.maxWave))
-        : generateRandom()
+        : generateRandom(getTierForWave(gameManager.maxWave))
     }
 
     if (locked) forgeState.clearLock()

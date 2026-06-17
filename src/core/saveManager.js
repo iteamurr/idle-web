@@ -17,10 +17,9 @@ function snapshot() {
       essence:           gameManager.essence,
       tokens:            gameManager.tokens,
       luckyForgeCharges: gameManager.luckyForgeCharges,
+      lockpicks:         gameManager.lockpicks,
     },
-    equipment: {
-      slots: { ...equipmentManager._slots },
-    },
+    equipment: equipmentManager.getSerializableState(),
     quests:     questManager.getSerializableState(),
     upgrades:   upgradeManager.getSerializableState(),
     tokenTree:  tokenTreeManager.getSerializableState(),
@@ -52,14 +51,10 @@ function load() {
     if (typeof g.essence           === 'number') gameManager.essence           = g.essence
     if (typeof g.tokens            === 'number') gameManager.tokens            = g.tokens
     if (typeof g.luckyForgeCharges === 'number') gameManager.luckyForgeCharges = g.luckyForgeCharges
+    if (typeof g.lockpicks         === 'number') gameManager.lockpicks         = g.lockpicks
     gameManager.maxWave = typeof g.maxWave === 'number' ? g.maxWave : gameManager.wave
 
-    if (data.equipment?.slots) {
-      for (const [type, item] of Object.entries(data.equipment.slots)) {
-        equipmentManager._slots[type] = item ?? null
-      }
-      equipmentManager.recalculateBonuses()
-    }
+    equipmentManager.loadState(data.equipment)
 
     if (data.quests) {
       questManager.loadState(data.quests)

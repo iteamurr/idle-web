@@ -31,10 +31,6 @@ class HeroAutoAttack {
     this._timer = setInterval(() => this._tick(), this._interval)
   }
 
-  restart() {
-    this.start()
-  }
-
   _tick() {
     if (!this._enemy) return
     const baseDmg = BASE_DAMAGE + equipmentManager.attackBonus + tokenTreeManager.getAttackBonus()

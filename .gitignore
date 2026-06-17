@@ -1,6 +1,9 @@
 # Screenshots taken by the run skill
 screenshots/
 
+# graphify build cache (regenerable)
+graphify-out/cache/
+
 # macOS
 .DS_Store
 

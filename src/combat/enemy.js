@@ -92,8 +92,7 @@ class Enemy {
     this._stopRegenTick()
     this.isChest = false
     this.affix = null
-    gameManager.wave = wave
-    gameManager._emit(gameManager.onWaveChanged, wave)
+    gameManager.setWave(wave)
     this._spawnNext()
   }
 

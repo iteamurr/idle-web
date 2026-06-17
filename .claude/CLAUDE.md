@@ -301,8 +301,8 @@ src/
     enemy.js             — wave-scaled spawn, 2000ms attack loop, die → nextWave
   items/
     itemIconLibrary.js   — ItemType → emoji map
-    itemData.js          — ItemTier, stat ranges, generate(), generateRandom()
-    equipmentManager.js  — slot map, recalculateBonuses(), clearAll()
+    itemData.js          — ItemTier, stat ranges, generate(), generateRandom(tier) [no gameManager import]
+    equipmentManager.js  — slot map, recalculateBonuses(), clearAll(), getSerializableState(), loadState()
   quests/
     questDefinitions.js  — QUEST_CHAINS data (condition/reward per step)
     questManager.js      — active slots, progress tracking, claim, reroll
@@ -319,6 +319,8 @@ src/
     mapPanel.js          — area map in .lp-sidebar; travel via enemy.travelToWave()
     tokenTreePanel.js    — visual branching token tree in .rp-sidebar; SVG connector lines
     essencePanel.js      — essence upgrade cards in .rp-sidebar
+    heroStats.js         — hero stats panel (atk/def/regen bars), updates on onEquipChanged
+    sidebarToggle.js     — token chip display + 🪙/✨ chip toggle for right sidebar panels
 ```
 
 ### Currency Persistence Summary
