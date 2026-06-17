@@ -8,16 +8,15 @@ function rewardLabel(reward) {
 }
 
 function renderCard(quest) {
-  const pct = Math.min(100, Math.round(quest.progress / quest.condition.target * 100))
+  const pct  = Math.min(100, Math.round(quest.progress / quest.condition.target * 100))
   const done = quest.claimable
-  const nextHint = quest.nextName ? `Next: ${quest.nextName}` : 'Final step!'
   return `
     <div class="quest-card${done ? ' claimable' : ''}" data-chain="${quest.chainIdx}">
       <div class="quest-row1">
         <span class="quest-icon">${quest.icon}</span>
         <div class="quest-text">
           <div class="quest-name">${quest.name}</div>
-          <div class="quest-chain">${nextHint}</div>
+          <div class="quest-chain">Next: ${quest.nextName}</div>
         </div>
         <div class="quest-reward-chip">${rewardLabel(quest.reward)}</div>
       </div>
@@ -33,8 +32,7 @@ function renderCard(quest) {
 }
 
 export function initQuestsPanel(tabs) {
-  const list      = document.getElementById('questsList')
-  const rerollBtn = document.getElementById('rerollBtn')
+  const list = document.getElementById('questsList')
 
   function render(quests) {
     list.innerHTML = quests.map(renderCard).join('')
@@ -46,19 +44,8 @@ export function initQuestsPanel(tabs) {
       })
     })
 
-    const anyClaimable = quests.some(q => q.claimable)
-    if (anyClaimable) tabs.showQuestBadge()
-
-    rerollBtn.textContent = `↺ ${questManager.rerollsLeft} reroll left`
-    rerollBtn.disabled = questManager.rerollsLeft <= 0
+    if (quests.some(q => q.claimable)) tabs.showQuestBadge()
   }
-
-  rerollBtn.addEventListener('click', () => {
-    // reroll first non-claimable slot
-    const quests = questManager.getActiveQuests()
-    const target = quests.find(q => !q.claimable)
-    if (target) questManager.reroll(target.slotIdx)
-  })
 
   questManager.onQuestUpdated.push(render)
   render(questManager.getActiveQuests())
