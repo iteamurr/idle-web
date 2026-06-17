@@ -1,6 +1,6 @@
 import { gameManager } from '../core/gameManager.js'
 
-let _autoOpen = false
+let _autoOpen = true
 
 export function isAutoOpen() { return _autoOpen }
 
@@ -12,6 +12,7 @@ export function initLockpicksDisplay() {
     if (countEl) countEl.textContent = n
   }
 
+  autoBtn?.classList.add('active')
   autoBtn?.addEventListener('click', () => {
     _autoOpen = !_autoOpen
     autoBtn.classList.toggle('active', _autoOpen)

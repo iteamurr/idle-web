@@ -29,6 +29,7 @@ class Enemy {
     this.hp = 0
     this.maxHp = 0
     this.attack = 0
+    this.attackInterval = 2000
     this.isBoss = false
     this.isChest = false
     this.affix = null
@@ -180,10 +181,10 @@ class Enemy {
     const baseInterval = this.affix?.id === 'swift'
       ? Math.max(400, ATTACK_INTERVAL_MS - 400)
       : ATTACK_INTERVAL_MS
-    const interval = Math.max(50, Math.round(baseInterval / speedManager.multiplier))
+    this.attackInterval = Math.max(50, Math.round(baseInterval / speedManager.multiplier))
     this._timer = setInterval(() => {
       hero.takeDamage(this.attack)
-    }, interval)
+    }, this.attackInterval)
   }
 
   _stopAttackLoop() {

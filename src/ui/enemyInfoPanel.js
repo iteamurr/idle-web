@@ -12,7 +12,9 @@ function render() {
     : e.isBoss ? `BOSS: ${e.name}`
     : `${star}${e.name}`
 
-  const atkInterval = (e.attackInterval / 1000).toFixed(1)
+  const statLine = e.isChest
+    ? `❤ ${e.maxHp} HP`
+    : `❤ ${e.maxHp} HP &nbsp;·&nbsp; ⚔ ${e.attack} / ${(e.attackInterval / 1000).toFixed(1)}s`
   const affixRow = affix
     ? `<div class="gi-ench"><span style="color:${affix.color}">★ ${affix.label}</span> <span class="gi-ench-desc">${affix.desc ?? ''}</span></div>`
     : ''
@@ -22,7 +24,7 @@ function render() {
     <div class="gi-row">
       <div class="gi-info">
         <div class="gi-name">${name}</div>
-        <div class="gi-stat">❤ ${e.maxHp} HP &nbsp;·&nbsp; ⚔ ${e.attack} / ${atkInterval}s</div>
+        <div class="gi-stat">${statLine}</div>
         ${affixRow}
       </div>
     </div>`
