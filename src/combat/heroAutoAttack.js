@@ -1,7 +1,8 @@
 import { equipmentManager } from '../items/equipmentManager.js'
+import { upgradeManager } from '../core/upgradeManager.js'
 
 const BASE_DAMAGE = 5
-const INTERVAL_MS = 1500
+const BASE_INTERVAL_MS = 1500
 
 class HeroAutoAttack {
   constructor() {
@@ -15,9 +16,17 @@ class HeroAutoAttack {
     this._enemy = enemy
   }
 
+  get _interval() {
+    return Math.max(500, BASE_INTERVAL_MS - upgradeManager.getEffect('attackSpeed'))
+  }
+
   start() {
     if (this._timer) clearInterval(this._timer)
-    this._timer = setInterval(() => this._tick(), INTERVAL_MS)
+    this._timer = setInterval(() => this._tick(), this._interval)
+  }
+
+  restart() {
+    this.start()
   }
 
   _tick() {

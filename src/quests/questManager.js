@@ -100,6 +100,24 @@ class QuestManager {
 
   get rerollsLeft() { return this._rerollsLeft }
 
+  getSerializableState() {
+    return {
+      stepIndex:    [...this._stepIndex],
+      kills:        this._kills,
+      forges:       this._forges,
+      rerollsLeft:  this._rerollsLeft,
+      slotChains:   [...this._slotChains],
+    }
+  }
+
+  loadState(data) {
+    if (Array.isArray(data.stepIndex))  this._stepIndex   = data.stepIndex
+    if (typeof data.kills  === 'number') this._kills       = data.kills
+    if (typeof data.forges === 'number') this._forges      = data.forges
+    if (typeof data.rerollsLeft === 'number') this._rerollsLeft = data.rerollsLeft
+    if (Array.isArray(data.slotChains)) this._slotChains  = data.slotChains
+  }
+
   _getProgress(condition) {
     if (condition.type === 'wave')   return gameManager.wave
     if (condition.type === 'kills')  return this._kills

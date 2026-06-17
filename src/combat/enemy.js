@@ -4,6 +4,7 @@ import { hero } from './hero.js'
 const ATTACK_INTERVAL_MS = 2000
 
 const ENEMY_SPRITES = ['👹', '💀', '🧟', '👾', '🐉', '👿', '🦂', '🕷']
+const ENEMY_NAMES   = ['Goblin', 'Skeleton', 'Zombie', 'Alien', 'Dragon', 'Demon', 'Scorpion', 'Spider']
 
 class Enemy {
   constructor() {
@@ -36,10 +37,14 @@ class Enemy {
     return ENEMY_SPRITES[(gameManager.wave - 1) % ENEMY_SPRITES.length]
   }
 
+  get name() {
+    return ENEMY_NAMES[(gameManager.wave - 1) % ENEMY_NAMES.length]
+  }
+
   _die() {
     this._stopAttackLoop()
     const reward = 1 + Math.floor((gameManager.wave - 1) / 5)
-    gameManager.fireEnemyKilled()
+    gameManager.fireEnemyKilled(reward)
     gameManager.nextWave()
     gameManager.addScraps(reward)
     hero.restore()

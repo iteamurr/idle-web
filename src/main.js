@@ -1,3 +1,5 @@
+import { saveManager } from './core/saveManager.js'
+import { upgradeManager } from './core/upgradeManager.js'
 import { hero } from './combat/hero.js'
 import { enemy } from './combat/enemy.js'
 import { heroAutoAttack } from './combat/heroAutoAttack.js'
@@ -10,6 +12,8 @@ import { initGearPanel } from './ui/gearPanel.js'
 import { initAnvilButton } from './ui/anvilButton.js'
 import { initAscendButton } from './ui/ascendButton.js'
 import { initQuestsPanel } from './ui/questsPanel.js'
+import { initUpgradeShop } from './ui/upgradeShop.js'
+import { initTutorial } from './ui/tutorialOverlay.js'
 
 // hero stats panel update — wired here since it reads equipmentManager directly
 import { gameManager } from './core/gameManager.js'
@@ -49,6 +53,9 @@ function initHeroStats() {
   update()
 }
 
+// load save before any UI init so UI reads correct state
+saveManager.load()
+
 // inject enemy into heroAutoAttack here to break the circular import cycle
 heroAutoAttack.setEnemy(enemy)
 
@@ -62,9 +69,18 @@ initAnvilButton()
 initAscendButton()
 initHeroStats()
 initQuestsPanel(tabs)
+initUpgradeShop()
+
+// react to upgrade purchases that affect live systems
+upgradeManager.onUpgradesChanged.push(() => {
+  hero.recalculateMaxHp()
+  heroAutoAttack.restart()
+})
 
 // init game systems
 questManager.init()
 hero.startRegenTick()
 heroAutoAttack.start()
-enemy.spawnForWave(1)
+enemy.spawnForWave(gameManager.wave)
+saveManager.startAutoSave()
+initTutorial()

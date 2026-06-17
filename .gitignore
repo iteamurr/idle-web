@@ -1,0 +1,13 @@
+# Screenshots taken by the run skill
+screenshots/
+
+# macOS
+.DS_Store
+
+# Editor directories
+.idea/
+.vscode/
+
+# Local environment overrides
+.env
+.env.local

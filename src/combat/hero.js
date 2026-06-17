@@ -1,13 +1,20 @@
 import { equipmentManager } from '../items/equipmentManager.js'
+import { upgradeManager } from '../core/upgradeManager.js'
 
-const MAX_HP = 60
+const BASE_MAX_HP = 60
 
 class Hero {
   constructor() {
-    this.hp = MAX_HP
-    this.maxHp = MAX_HP
+    this.hp = BASE_MAX_HP
+    this.maxHp = BASE_MAX_HP
     this._regenTimer = null
     this.onHpChanged = []
+  }
+
+  recalculateMaxHp() {
+    this.maxHp = BASE_MAX_HP + upgradeManager.getEffect('heroHp')
+    this.hp = Math.min(this.hp, this.maxHp)
+    this._emit(this.onHpChanged, this.hp, this.maxHp)
   }
 
   takeDamage(raw) {

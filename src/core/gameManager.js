@@ -1,4 +1,5 @@
 import { equipmentManager } from '../items/equipmentManager.js'
+import { upgradeManager } from './upgradeManager.js'
 
 const BASE_MAX_SCRAPS = 10
 
@@ -18,7 +19,7 @@ class GameManager {
   }
 
   get maxScraps() {
-    return BASE_MAX_SCRAPS + (equipmentManager.maxScrapsBonus ?? 0)
+    return BASE_MAX_SCRAPS + (equipmentManager.maxScrapsBonus ?? 0) + upgradeManager.getEffect('scrapCap')
   }
 
   get prestigeThreshold() {
@@ -51,8 +52,8 @@ class GameManager {
     this._emit(this.onWaveChanged, this.wave)
   }
 
-  fireEnemyKilled() {
-    this._emit(this.onEnemyKilled, this.wave)
+  fireEnemyKilled(scrapsEarned) {
+    this._emit(this.onEnemyKilled, this.wave, scrapsEarned)
   }
 
   fireItemForged() {
@@ -65,8 +66,8 @@ class GameManager {
 
   prestige() {
     this.essence++
-    this.wave = 1
-    this.scraps = 0
+    this.wave = 1 + upgradeManager.getEffect('startWave')
+    this.scraps = upgradeManager.getEffect('startScraps')
     equipmentManager.clearAll()
     this._emit(this.onEssenceChanged, this.essence)
     this._emit(this.onWaveChanged, this.wave)

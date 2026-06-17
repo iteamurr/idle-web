@@ -1,5 +1,6 @@
 import { equipmentManager } from '../items/equipmentManager.js'
 import { gameManager } from '../core/gameManager.js'
+import { generate } from '../items/itemData.js'
 
 const STAT_LABELS = {
   weapon: 'Attack',
@@ -11,6 +12,7 @@ const STAT_LABELS = {
 class NewItemPanel {
   constructor() {
     this._item = null
+    this.onItemEquipped = [] // fires with equipped item type
     this._overlay    = document.getElementById('overlay')
     this._itemName   = document.getElementById('itemName')
     this._itemIcon   = document.getElementById('itemIcon')
@@ -20,9 +22,11 @@ class NewItemPanel {
     this._equippedStatLbl = document.getElementById('equippedStatLbl')
     this._btnEquip   = document.getElementById('btnEquip')
     this._btnDrop    = document.getElementById('btnDrop')
+    this._btnReforge = document.getElementById('btnReforge')
 
-    this._btnEquip.addEventListener('click', () => this._equip())
-    this._btnDrop.addEventListener('click',  () => this._close())
+    this._btnEquip.addEventListener('click',   () => this._equip())
+    this._btnDrop.addEventListener('click',    () => this._close())
+    this._btnReforge.addEventListener('click', () => this._reforge())
   }
 
   show(item) {
@@ -46,12 +50,22 @@ class NewItemPanel {
     }
 
     this._overlay.classList.add('show')
+    if (this._btnReforge) this._btnReforge.disabled = gameManager.scraps <= 0
+  }
+
+  _reforge() {
+    if (!this._item || !gameManager.spendScrap()) return
+    const newItem = generate(this._item.type, this._item.tier)
+    gameManager.fireItemForged()
+    this.show(newItem)
   }
 
   _equip() {
     if (!this._item) return
+    const type = this._item.type
     equipmentManager.equip(this._item)
     gameManager.fireEquipChanged()
+    for (const fn of this.onItemEquipped) fn(type)
     this._close()
   }
 

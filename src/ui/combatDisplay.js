@@ -1,12 +1,19 @@
 import { hero } from '../combat/hero.js'
 import { enemy } from '../combat/enemy.js'
 import { heroAutoAttack } from '../combat/heroAutoAttack.js'
+import { gameManager } from '../core/gameManager.js'
 
 export function initCombatDisplay() {
-  const heroBar    = document.getElementById('heroHpBar')
-  const enemyBar   = document.getElementById('enemyHpBar')
-  const atkFlash   = document.getElementById('atkFlash')
+  const heroBar     = document.getElementById('heroHpBar')
+  const enemyBar    = document.getElementById('enemyHpBar')
+  const atkFlash    = document.getElementById('atkFlash')
   const enemySprite = document.getElementById('enemySprite')
+  const enemyLabel  = document.getElementById('enemyLabel')
+  const scrapFlash  = document.getElementById('scrapFlash')
+
+  function updateEnemyLabel() {
+    if (enemyLabel) enemyLabel.textContent = `${enemy.name} (W${gameManager.wave})`
+  }
 
   hero.onHpChanged.push((hp, maxHp) => {
     heroBar.style.width = (hp / maxHp * 100) + '%'
@@ -20,7 +27,20 @@ export function initCombatDisplay() {
   heroAutoAttack.onAttack.push(dmg => {
     atkFlash.textContent = `-${dmg}`
     atkFlash.classList.remove('show')
-    void atkFlash.offsetWidth // reflow to restart animation
+    void atkFlash.offsetWidth
     atkFlash.classList.add('show')
   })
+
+  gameManager.onEnemyKilled.push((wave, scraps) => {
+    if (scrapFlash) {
+      const multiplied = Math.floor(scraps * gameManager.scrapMultiplier)
+      scrapFlash.textContent = `+${multiplied} ⚙`
+      scrapFlash.classList.remove('show')
+      void scrapFlash.offsetWidth
+      scrapFlash.classList.add('show')
+    }
+  })
+
+  gameManager.onWaveChanged.push(updateEnemyLabel)
+  updateEnemyLabel()
 }
