@@ -13,6 +13,8 @@ class NewItemPanel {
   constructor() {
     this._item = null
     this.onItemEquipped = [] // fires with equipped item type
+    this.onClosed = []       // fires on equip and drop
+    this.onKept   = []       // fires with item when dismissed without decision
     this._overlay    = document.getElementById('overlay')
     this._itemName   = document.getElementById('itemName')
     this._itemIcon   = document.getElementById('itemIcon')
@@ -23,10 +25,12 @@ class NewItemPanel {
     this._btnEquip   = document.getElementById('btnEquip')
     this._btnDrop    = document.getElementById('btnDrop')
     this._btnReforge = document.getElementById('btnReforge')
+    this._btnKeep    = document.getElementById('btnKeep')
 
     this._btnEquip.addEventListener('click',   () => this._equip())
     this._btnDrop.addEventListener('click',    () => this._close())
     this._btnReforge.addEventListener('click', () => this._reforge())
+    this._btnKeep?.addEventListener('click',   () => this._keep())
   }
 
   show(item) {
@@ -69,9 +73,19 @@ class NewItemPanel {
     this._close()
   }
 
+  _keep() {
+    if (!this._item) return
+    const item = this._item
+    this._overlay.classList.remove('show')
+    this._item = null
+    for (const fn of this.onKept) fn(item)
+    for (const fn of this.onClosed) fn()
+  }
+
   _close() {
     this._overlay.classList.remove('show')
     this._item = null
+    for (const fn of this.onClosed) fn()
   }
 }
 

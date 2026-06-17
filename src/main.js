@@ -10,6 +10,8 @@ import { initScrapsDisplay } from './ui/scrapsDisplay.js'
 import { initWaveDisplay } from './ui/waveDisplay.js'
 import { initGearPanel } from './ui/gearPanel.js'
 import { initAnvilButton } from './ui/anvilButton.js'
+import { initAutoForge } from './ui/autoForge.js'
+import { initAutoForgeSettings } from './ui/autoForgeSettings.js'
 import { initAscendButton } from './ui/ascendButton.js'
 import { initQuestsPanel } from './ui/questsPanel.js'
 import { initUpgradeShop } from './ui/upgradeShop.js'
@@ -68,6 +70,8 @@ initScrapsDisplay()
 initWaveDisplay()
 initGearPanel()
 initAnvilButton()
+initAutoForge()
+initAutoForgeSettings()
 initAscendButton()
 initHeroStats()
 initQuestsPanel(tabs)
