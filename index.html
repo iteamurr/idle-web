@@ -1030,6 +1030,209 @@ body {
 .map-name { flex: 1; }
 .map-range { font-size: 9px; opacity: 0.5; }
 .map-lock { font-size: 10px; }
+/* ─── RIGHT SIDEBAR ─── */
+.rp-sidebar {
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 0;
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 200;
+}
+.token-panel,
+.essence-panel {
+  display: none;
+  flex-direction: column;
+  background: rgba(20,10,5,0.95);
+  border: 1px solid var(--brown-mid);
+  border-radius: 10px;
+  padding: 10px;
+  gap: 8px;
+}
+.token-panel.show,
+.essence-panel.show { display: flex; }
+
+/* clickable top-bar chip */
+.chip-clickable {
+  cursor: pointer;
+  user-select: none;
+  transition: opacity 0.15s;
+}
+.chip-clickable:hover { opacity: 0.8; }
+.chip-clickable.active { border-color: var(--gold); color: var(--gold); }
+
+/* ─── TOKEN TREE ─── */
+.tree-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.tree-title {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.8;
+}
+.tree-balance {
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--gold);
+}
+.tree-canvas {
+  position: relative;
+  overflow: visible;
+  flex-shrink: 0;
+}
+.tree-node {
+  position: absolute;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  font-size: 16px;
+  transition: transform 0.1s, box-shadow 0.1s;
+  user-select: none;
+}
+.tree-node .node-icon { line-height: 1; }
+.tree-node .node-cost {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  font-size: 8px;
+  background: rgba(0,0,0,0.75);
+  border-radius: 8px;
+  padding: 1px 3px;
+  color: var(--gold);
+  font-weight: bold;
+  pointer-events: none;
+}
+.tree-node .node-check {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  font-size: 9px;
+  color: var(--green);
+  font-weight: bold;
+  pointer-events: none;
+}
+.node-locked {
+  background: rgba(40,25,10,0.7);
+  border: 2px solid rgba(255,255,255,0.1);
+  opacity: 0.4;
+}
+.node-prereq {
+  background: rgba(40,25,10,0.85);
+  border: 2px solid rgba(255,255,255,0.25);
+  opacity: 0.75;
+}
+.node-available {
+  background: rgba(60,35,10,0.9);
+  border: 2px solid var(--gold);
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(240,192,64,0.35);
+}
+.node-available:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 14px rgba(240,192,64,0.6);
+}
+.node-purchased {
+  background: rgba(240,192,64,0.18);
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 6px rgba(240,192,64,0.25);
+}
+.node-label {
+  position: absolute;
+  text-align: center;
+  font-size: 8px;
+  color: var(--cream);
+  opacity: 0.75;
+  letter-spacing: 0.3px;
+  pointer-events: none;
+  line-height: 1.2;
+}
+.node-label-locked { opacity: 0.3; }
+.tree-info {
+  min-height: 30px;
+  padding: 5px 6px;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.tree-info-name {
+  font-size: 10px;
+  color: var(--gold);
+  font-weight: bold;
+}
+.tree-info-desc {
+  font-size: 9px;
+  color: var(--brown-light);
+  line-height: 1.3;
+}
+
+/* ─── ESSENCE PANEL ─── */
+.ep-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.ep-title {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.8;
+}
+.ep-balance {
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--gold);
+}
+.ep-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 7px;
+  border: 1px solid rgba(255,255,255,0.07);
+}
+.ep-maxed { opacity: 0.45; }
+.ep-info { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.ep-name { font-size: 11px; color: var(--cream); font-weight: bold; }
+.ep-effect { font-size: 9px; color: var(--brown-light); }
+.ep-pips { display: flex; gap: 3px; margin-top: 2px; }
+.ep-pip {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+.ep-pip.filled { background: var(--gold); border-color: var(--gold); }
+.ep-buy-btn {
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: bold;
+  padding: 4px 7px;
+  border-radius: 5px;
+  border: 1px solid var(--gold);
+  background: rgba(240,192,64,0.1);
+  color: var(--gold);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s;
+}
+.ep-buy-btn:hover:not(:disabled) { background: rgba(240,192,64,0.25); }
+.ep-buy-btn:disabled { opacity: 0.35; cursor: default; }
+
 .lp-title {
   font-size: 10px;
   letter-spacing: 2px;
@@ -1278,8 +1481,8 @@ body {
     <div class="currency-chip"><span class="icon">⚙</span> <span id="scrapsTopCount">0</span></div>
     <div class="wave-chip" id="waveChip">Wave 1</div>
     <div class="top-bar-right">
-      <div class="currency-chip"><span class="icon">🪙</span> <span id="tokensTopCount">0</span></div>
-      <div class="currency-chip"><span class="icon">✨</span> <span id="essenceTopCount">0</span></div>
+      <div class="currency-chip chip-clickable" id="tokenChip"><span class="icon">🪙</span> <span id="tokensTopCount">0</span></div>
+      <div class="currency-chip chip-clickable" id="essenceChip"><span class="icon">✨</span> <span id="essenceTopCount">0</span></div>
     </div>
   </div>
 
@@ -1367,7 +1570,6 @@ body {
         <span class="quests-title">QUESTS</span>
       </div>
       <div id="questsList"></div>
-      <div id="tokenShop"></div>
     </div>
   </div>
 
@@ -1420,10 +1622,6 @@ body {
         </div>
       </div>
 
-      <div class="hero-section upgrade-section">
-        <div class="hero-section-label">Upgrades</div>
-        <div id="upgradeShopContainer"></div>
-      </div>
     </div>
   </div>
 
@@ -1481,6 +1679,12 @@ body {
   </div>
   <!-- MAP -->
   <div class="map-panel" id="mapPanel"></div>
+</div>
+
+<!-- RIGHT SIDEBAR -->
+<div class="rp-sidebar">
+  <div class="token-panel" id="tokenPanel"></div>
+  <div class="essence-panel" id="essencePanel"></div>
 </div>
 
 </div><!-- end game-wrap -->

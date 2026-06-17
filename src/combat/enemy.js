@@ -95,7 +95,7 @@ class Enemy {
       const reward = (1 + Math.floor((gameManager.wave - 1) / 5)) * 3
       gameManager.fireEnemyKilled(reward)
       gameManager.nextWave()
-      gameManager.addScraps(reward)
+      gameManager.addScrapsFromKill(reward)
       hero.restore()
       this._spawnNext()
     } else if (this.isChest) {
@@ -107,7 +107,7 @@ class Enemy {
       const farmWave = gameManager.farmMode.bossWave - 1
       const reward = 1 + Math.floor((farmWave - 1) / 5)
       gameManager.fireEnemyKilled(reward)
-      gameManager.addScraps(reward)
+      gameManager.addScrapsFromKill(reward)
       if (Math.random() < 0.05) gameManager.addLockpicks(1)
       hero.restore()
       this.spawnForWave(farmWave)
@@ -115,7 +115,7 @@ class Enemy {
       const reward = 1 + Math.floor((gameManager.wave - 1) / 5)
       gameManager.fireEnemyKilled(reward)
       const spawnChest = Math.random() < 0.15
-      gameManager.addScraps(reward)
+      gameManager.addScrapsFromKill(reward)
       if (Math.random() < 0.05) gameManager.addLockpicks(1)
       hero.restore()
       if (spawnChest) {

@@ -1,6 +1,6 @@
 import { equipmentManager } from '../items/equipmentManager.js'
 import { upgradeManager } from './upgradeManager.js'
-import { tokenShopManager } from './tokenShopManager.js'
+import { tokenTreeManager } from './tokenTreeManager.js'
 
 const BASE_MAX_SCRAPS = 10
 
@@ -32,7 +32,7 @@ class GameManager {
     return BASE_MAX_SCRAPS
       + (equipmentManager.maxScrapsBonus ?? 0)
       + upgradeManager.getEffect('scrapCap')
-      + tokenShopManager.getEffect('vault')
+      + tokenTreeManager.getScrapCapBonus()
   }
 
   get prestigeThreshold() {
@@ -44,13 +44,17 @@ class GameManager {
   }
 
   get scrapMultiplier() {
-    return 1 + this.essence * 0.1
+    return 1 + this.essence * 0.1 + tokenTreeManager.getLegacyMultiplierBonus(this.essence)
   }
 
   addScraps(n) {
     const amount = Math.floor(n * this.scrapMultiplier)
     this.scraps = Math.min(this.maxScraps, this.scraps + amount)
     this._emit(this.onScrapsChanged, this.scraps)
+  }
+
+  addScrapsFromKill(n) {
+    this.addScraps(n + tokenTreeManager.getSurplusBonus())
   }
 
   spendScrap() {

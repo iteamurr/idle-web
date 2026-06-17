@@ -2,7 +2,7 @@ import { gameManager } from './gameManager.js'
 import { equipmentManager } from '../items/equipmentManager.js'
 import { questManager } from '../quests/questManager.js'
 import { upgradeManager } from './upgradeManager.js'
-import { tokenShopManager } from './tokenShopManager.js'
+import { tokenTreeManager } from './tokenTreeManager.js'
 
 const SAVE_KEY = 'idleClicker_v1'
 let _debounceTimer = null
@@ -23,7 +23,7 @@ function snapshot() {
     },
     quests:     questManager.getSerializableState(),
     upgrades:   upgradeManager.getSerializableState(),
-    tokenShop:  tokenShopManager.getSerializableState(),
+    tokenTree:  tokenTreeManager.getSerializableState(),
   }
 }
 
@@ -69,8 +69,16 @@ function load() {
       upgradeManager.loadState(data.upgrades)
     }
 
-    if (data.tokenShop) {
-      tokenShopManager.loadState(data.tokenShop)
+    if (data.tokenTree) {
+      tokenTreeManager.loadState(data.tokenTree)
+    } else if (data.tokenShop) {
+      // migrate old tokenShop save data
+      const levels = data.tokenShop.levels ?? {}
+      tokenTreeManager.loadState({
+        purchased: [],
+        vaultLevel: levels.vault ?? 0,
+        toughnessLevel: levels.toughness ?? 0,
+      })
     }
   } catch (_) {}
 }
@@ -82,7 +90,7 @@ function startAutoSave() {
   gameManager.onEquipChanged.push(scheduleSave)
   questManager.onQuestUpdated.push(scheduleSave)
   upgradeManager.onUpgradesChanged.push(scheduleSave)
-  tokenShopManager.onShopChanged.push(scheduleSave)
+  tokenTreeManager.onTreeChanged.push(scheduleSave)
   gameManager.onTokensChanged.push(scheduleSave)
 }
 

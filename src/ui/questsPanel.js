@@ -1,12 +1,10 @@
 import { questManager } from '../quests/questManager.js'
-import { gameManager } from '../core/gameManager.js'
-import { tokenShopManager } from '../core/tokenShopManager.js'
 
 function rewardLabel(reward) {
-  if (reward.type === 'scraps')        return `⚙ +${reward.value}`
-  if (reward.type === 'tokens')        return `🪙 +${reward.value}`
+  if (reward.type === 'scraps')         return `⚙ +${reward.value}`
+  if (reward.type === 'tokens')         return `🪙 +${reward.value}`
   if (reward.type === 'guaranteedTier') return `⭐ ${reward.value}-tier item`
-  if (reward.type === 'lockpicks')     return `📌 +${reward.value}`
+  if (reward.type === 'lockpicks')      return `📌 +${reward.value}`
   return ''
 }
 
@@ -34,45 +32,8 @@ function renderCard(quest) {
     </div>`
 }
 
-function renderShopItem(item) {
-  const maxed   = item.maxLevel !== Infinity && item.level >= item.maxLevel
-  const levelTxt = item.maxLevel === Infinity
-    ? (item.instant ? '' : ``)
-    : `${item.level}/${item.maxLevel}`
-  const disabled = !item.canBuy || maxed
-  return `
-    <div class="token-shop-item${disabled ? ' ts-disabled' : ''}">
-      <div class="ts-info">
-        <div class="ts-name">${item.name}${levelTxt ? ` <span class="ts-level">${levelTxt}</span>` : ''}</div>
-        <div class="ts-desc">${item.desc}</div>
-      </div>
-      <button class="ts-buy-btn${disabled ? ' disabled' : ''}" data-shop-id="${item.id}">
-        ${maxed ? 'MAX' : `🪙 ${item.cost}`}
-      </button>
-    </div>`
-}
-
-function renderShop(shopEl) {
-  const items = tokenShopManager.getItems()
-  shopEl.innerHTML = `
-    <div class="token-shop-header">
-      <span class="token-shop-title">TOKEN SHOP</span>
-      <span class="token-balance">🪙 ${gameManager.tokens}</span>
-    </div>
-    <div class="token-shop-list">
-      ${items.map(renderShopItem).join('')}
-    </div>`
-
-  shopEl.querySelectorAll('.ts-buy-btn:not(.disabled)').forEach(btn => {
-    btn.addEventListener('click', () => {
-      tokenShopManager.buy(btn.dataset.shopId)
-    })
-  })
-}
-
 export function initQuestsPanel(tabs) {
-  const list   = document.getElementById('questsList')
-  const shopEl = document.getElementById('tokenShop')
+  const list = document.getElementById('questsList')
 
   function render(quests) {
     list.innerHTML = quests.map(renderCard).join('')
@@ -87,14 +48,6 @@ export function initQuestsPanel(tabs) {
     if (quests.some(q => q.claimable)) tabs.showQuestBadge()
   }
 
-  function renderShopWrapper() {
-    if (shopEl) renderShop(shopEl)
-  }
-
   questManager.onQuestUpdated.push(render)
-  gameManager.onTokensChanged.push(renderShopWrapper)
-  tokenShopManager.onShopChanged.push(renderShopWrapper)
-
   render(questManager.getActiveQuests())
-  renderShopWrapper()
 }

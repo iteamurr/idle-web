@@ -1,6 +1,6 @@
 import { saveManager } from './core/saveManager.js'
 import { upgradeManager } from './core/upgradeManager.js'
-import { tokenShopManager } from './core/tokenShopManager.js'
+import { tokenTreeManager } from './core/tokenTreeManager.js'
 import { hero } from './combat/hero.js'
 import { enemy } from './combat/enemy.js'
 import { heroAutoAttack } from './combat/heroAutoAttack.js'
@@ -15,7 +15,8 @@ import { initAutoForge, autoForge } from './ui/autoForge.js'
 import { initAutoForgeSettings } from './ui/autoForgeSettings.js'
 import { initAscendButton } from './ui/ascendButton.js'
 import { initQuestsPanel } from './ui/questsPanel.js'
-import { initUpgradeShop } from './ui/upgradeShop.js'
+import { initTokenTreePanel } from './ui/tokenTreePanel.js'
+import { initEssencePanel } from './ui/essencePanel.js'
 import { initTutorial } from './ui/tutorialOverlay.js'
 import { initBossChallengeButton } from './ui/bossChallengeButton.js'
 import { initAdminPanel } from './ui/adminPanel.js'
@@ -66,6 +67,10 @@ function initHeroStats() {
 // load save before any UI init so UI reads correct state
 saveManager.load()
 
+// apply saved upgrades to live systems immediately after load
+hero.recalculateMaxHp()
+heroAutoAttack.restart()
+
 // inject enemy into heroAutoAttack here to break the circular import cycle
 heroAutoAttack.setEnemy(enemy)
 
@@ -82,7 +87,8 @@ initAutoForgeSettings()
 initAscendButton()
 initHeroStats()
 initQuestsPanel(tabs)
-initUpgradeShop()
+initTokenTreePanel()
+initEssencePanel()
 initBossChallengeButton()
 initAdminPanel()
 initLockpickPanel()
@@ -107,9 +113,10 @@ upgradeManager.onUpgradesChanged.push(() => {
   heroAutoAttack.restart()
 })
 
-// token shop purchases that affect live systems
-tokenShopManager.onShopChanged.push(() => {
+// token tree purchases that affect live systems
+tokenTreeManager.onTreeChanged.push(() => {
   hero.recalculateMaxHp()
+  heroAutoAttack.restart()
 })
 
 // token count display in top bar
@@ -119,6 +126,32 @@ function updateTokensDisplay(n) {
 }
 gameManager.onTokensChanged.push(updateTokensDisplay)
 updateTokensDisplay()
+
+// chip click → toggle right sidebar panels
+const tokenChip   = document.getElementById('tokenChip')
+const essenceChip = document.getElementById('essenceChip')
+const tokenPanel  = document.getElementById('tokenPanel')
+const essencePanel = document.getElementById('essencePanel')
+
+function togglePanel(showEl, hideEl, chip, otherChip) {
+  const isOpen = showEl.classList.contains('show')
+  hideEl.classList.remove('show')
+  otherChip?.classList.remove('active')
+  if (isOpen) {
+    showEl.classList.remove('show')
+    chip.classList.remove('active')
+  } else {
+    showEl.classList.add('show')
+    chip.classList.add('active')
+  }
+}
+
+if (tokenChip && tokenPanel) {
+  tokenChip.addEventListener('click', () => togglePanel(tokenPanel, essencePanel, tokenChip, essenceChip))
+}
+if (essenceChip && essencePanel) {
+  essenceChip.addEventListener('click', () => togglePanel(essencePanel, tokenPanel, essenceChip, tokenChip))
+}
 
 // init game systems
 questManager.init()
