@@ -9,15 +9,15 @@ export function initAnvilButton() {
 
   function updateState() {
     const locked = !!forgeState.lockedType
-    const cost = locked ? 2 : 1
+    const cost = locked ? 5 : 1
     btn.classList.toggle('disabled', gameManager.scraps < cost)
     btn.classList.toggle('lucky-active', gameManager.luckyForgeCharges > 0 && !locked)
-    if (costEl) costEl.textContent = locked ? '2 scraps (locked)' : '1 scrap'
+    if (costEl) costEl.textContent = locked ? '5 scraps (locked)' : '1 scrap'
   }
 
   btn.addEventListener('click', () => {
     const locked = forgeState.lockedType
-    const cost = locked ? 2 : 1
+    const cost = locked ? 5 : 1
     if (gameManager.scraps < cost) return
 
     for (let i = 0; i < cost; i++) gameManager.spendScrap()

@@ -54,11 +54,12 @@ class NewItemPanel {
     }
 
     this._overlay.classList.add('show')
-    if (this._btnReforge) this._btnReforge.disabled = gameManager.scraps <= 0
+    if (this._btnReforge) this._btnReforge.disabled = gameManager.scraps < 2
   }
 
   _reforge() {
-    if (!this._item || !gameManager.spendScrap()) return
+    if (!this._item || gameManager.scraps < 2) return
+    gameManager.spendScrap(); gameManager.spendScrap()
     const newItem = generate(this._item.type, this._item.tier)
     gameManager.fireItemForged()
     this.show(newItem)

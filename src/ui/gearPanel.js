@@ -7,6 +7,24 @@ import { newItemPanel } from './newItemPanel.js'
 import { ENCHANTMENTS, ENCHANT_COST, applyEnchantment } from '../items/enchantmentData.js'
 import { openGearInfoPopup } from './gearInfoPanel.js'
 
+const HELP_CONTENT = {
+  lock:    { title: '🔒 Lock Slot',  desc: 'Costs 5 scraps. Forces the next forge to produce an item for this slot type.' },
+  enchant: { title: '✦ Enchant',     desc: 'Costs 10 scraps. Applies a random enchantment: Razor +15% stat, Reinforced +20% stat, or Vital +5 HP regen/s.' },
+}
+
+function showGearHelp(type) {
+  const panel = document.getElementById('gearHelpPanel')
+  if (!panel) return
+  const c = HELP_CONTENT[type]
+  panel.querySelector('.gh-title').textContent = c.title
+  panel.querySelector('.gh-desc').textContent = c.desc
+  panel.classList.add('show')
+}
+
+function hideGearHelp() {
+  document.getElementById('gearHelpPanel')?.classList.remove('show')
+}
+
 const SLOT_LABELS = {
   leftHand: 'L. Hand', rightHand: 'R. Hand',
   helmet: 'Helmet', bodyArmor: 'Body', boots: 'Boots', coat: 'Coat',
@@ -158,6 +176,16 @@ export function initGearPanel() {
     })
   }
 
+  function attachHelpListeners(containerId) {
+    const el = document.getElementById(containerId)
+    if (!el) return
+    el.addEventListener('mouseover', e => {
+      if (e.target.closest('.slot-lock-btn')) showGearHelp('lock')
+      else if (e.target.closest('.slot-enchant-btn')) showGearHelp('enchant')
+    })
+    el.addEventListener('mouseleave', hideGearHelp)
+  }
+
   function attachInfoListeners(containerId) {
     document.getElementById(containerId)?.addEventListener('click', e => {
       const btn = e.target.closest('.slot-info-btn')
@@ -175,6 +203,9 @@ export function initGearPanel() {
   attachInfoListeners('gear-weapons')
   attachInfoListeners('gear-armor')
   attachInfoListeners('gear-travel')
+  attachHelpListeners('gear-weapons')
+  attachHelpListeners('gear-armor')
+  attachHelpListeners('gear-travel')
 
   render()
   renderBox()

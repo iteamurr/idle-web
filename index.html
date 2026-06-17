@@ -854,6 +854,7 @@ body {
   padding: 10px 12px;
   flex-direction: column;
   gap: 5px;
+  width: 200px;
 }
 .afs-panel.show { display: flex; }
 .afs-title {
@@ -1148,8 +1149,40 @@ body {
   flex-direction: column;
   gap: 8px;
   align-items: stretch;
-  width: 200px;
+  min-width: 200px;
   z-index: 200;
+}
+.br-gear-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.gear-help-panel {
+  display: none;
+  flex-direction: column;
+  background: rgba(20,10,5,0.95);
+  border: 1px solid var(--brown-mid);
+  border-radius: 10px;
+  padding: 10px;
+  gap: 6px;
+  width: 200px;
+  pointer-events: none;
+}
+.gear-help-panel.show { display: flex; }
+.gh-title {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.8;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.gh-desc {
+  font-size: 10px;
+  color: var(--cream);
+  opacity: 0.8;
+  line-height: 1.5;
 }
 .gear-info-popup {
   display: none;
@@ -1159,6 +1192,7 @@ body {
   border-radius: 10px;
   padding: 10px;
   gap: 8px;
+  width: 240px;
 }
 .gear-info-popup.show { display: flex; }
 
@@ -1801,7 +1835,13 @@ body {
 </div><!-- end phone -->
 
 <div class="br-stack">
-  <div class="gear-info-popup" id="gearInfoPopup"></div>
+  <div class="br-gear-row">
+    <div class="gear-info-popup" id="gearInfoPopup"></div>
+    <div class="gear-help-panel" id="gearHelpPanel">
+      <div class="gh-title"></div>
+      <div class="gh-desc"></div>
+    </div>
+  </div>
   <div class="afs-panel" id="afsPanel">
     <div class="afs-title">Auto-discard</div>
     <label class="afs-row">
@@ -1881,7 +1921,7 @@ body {
       <button class="btn-drop"  id="btnDrop">✗ Drop</button>
     </div>
     <div class="item-panel-reforge">
-      <button class="btn-reforge" id="btnReforge">↺ Reforge <span class="reforge-cost">(1 scrap)</span></button>
+      <button class="btn-reforge" id="btnReforge">↺ Reforge <span class="reforge-cost">(2 scraps)</span></button>
     </div>
   </div>
 </div>

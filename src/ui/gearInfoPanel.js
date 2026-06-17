@@ -14,6 +14,13 @@ const STAT_LABEL = {
   bag: 'cap', ring: 'regen/s',
 }
 
+function enchEffect(item) {
+  const id = item.enchantment.id
+  if (id === 'vital') return '+5 HP regen/s'
+  const delta = item.value - (item.baseValue ?? item.value)
+  return delta ? `+${delta} ${STAT_LABEL[item.type]}` : (ENCHANTMENTS[id]?.desc ?? '')
+}
+
 let _selectedType = null
 
 function render() {
@@ -34,7 +41,7 @@ function render() {
   const ench = item.enchantment
   const enchPrefix = ench ? `<span style="color:${ench.color}">(${ench.icon})</span> ` : ''
   const enchRow = ench
-    ? `<div class="gi-ench"><span style="color:${ench.color}">${ench.icon} ${ench.label}</span> <span class="gi-ench-desc">${ENCHANTMENTS[ench.id]?.desc ?? ''}</span></div>`
+    ? `<div class="gi-ench"><span style="color:${ench.color}">${ench.icon} ${ench.label}</span> <span class="gi-ench-desc">(${enchEffect(item)})</span></div>`
     : ''
 
   el.innerHTML = `

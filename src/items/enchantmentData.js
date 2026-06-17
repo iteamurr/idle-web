@@ -4,7 +4,7 @@ export const ENCHANTMENTS = {
   vital:      { id: 'vital',      label: 'Vital',      icon: '💗', desc: '+5 HP regen/s',   color: '#ff4488' },
 }
 
-export const ENCHANT_COST = 3
+export const ENCHANT_COST = 10
 
 // always reads baseValue so re-enchanting doesn't compound
 export function applyEnchantment(item, enchId) {

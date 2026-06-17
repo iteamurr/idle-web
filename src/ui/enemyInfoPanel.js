@@ -16,7 +16,7 @@ function render() {
     ? `❤ ${e.maxHp} HP`
     : `❤ ${e.maxHp} HP &nbsp;·&nbsp; ⚔ ${e.attack} / ${(e.attackInterval / 1000).toFixed(1)}s`
   const affixRow = affix
-    ? `<div class="gi-ench"><span style="color:${affix.color}">★ ${affix.label}</span> <span class="gi-ench-desc">${affix.desc ?? ''}</span></div>`
+    ? `<div class="gi-ench"><span style="color:${affix.color}">★ ${affix.label}</span> <span class="gi-ench-desc">(${affix.desc ?? ''})</span></div>`
     : ''
 
   el.innerHTML = `
