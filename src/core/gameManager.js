@@ -26,6 +26,8 @@ class GameManager {
     this.lockpicks = 3
     this.onLockpicksChanged = []
     this.onTokensChanged = []
+    this.killStreak = 0
+    this.onStreakChanged = []
   }
 
   get maxScraps() {
@@ -84,7 +86,17 @@ class GameManager {
     this._emit(this.onWaveChanged, this.wave)
   }
 
+  getStreakDamageBonus() {
+    if (this.killStreak >= 50) return 0.25
+    if (this.killStreak >= 20) return 0.15
+    if (this.killStreak >= 10) return 0.10
+    if (this.killStreak >= 5)  return 0.05
+    return 0
+  }
+
   fireEnemyKilled(scrapsEarned) {
+    this.killStreak++
+    this._emit(this.onStreakChanged, this.killStreak)
     this._emit(this.onEnemyKilled, this.wave, scrapsEarned)
   }
 
@@ -133,7 +145,9 @@ class GameManager {
     this.maxWave = this.wave
     this.scraps = upgradeManager.getEffect('startScraps')
     this.lockpicks = 0
+    this.killStreak = 0
     equipmentManager.clearAll()
+    this._emit(this.onStreakChanged, 0)
     this._emit(this.onEssenceChanged, this.essence)
     this._emit(this.onWaveChanged, this.wave)
     this._emit(this.onScrapsChanged, this.scraps)

@@ -2,6 +2,7 @@ import { equipmentManager } from '../items/equipmentManager.js'
 import { upgradeManager } from '../core/upgradeManager.js'
 import { tokenTreeManager } from '../core/tokenTreeManager.js'
 import { speedManager } from '../core/speedManager.js'
+import { gameManager } from '../core/gameManager.js'
 
 const BASE_DAMAGE = 5
 const BASE_INTERVAL_MS = 1500
@@ -37,7 +38,8 @@ class HeroAutoAttack {
   _tick() {
     if (!this._enemy) return
     const baseDmg = BASE_DAMAGE + equipmentManager.attackBonus + tokenTreeManager.getAttackBonus()
-    const dmg = Math.round(baseDmg * tokenTreeManager.getDamageMultiplier())
+    const streakMult = 1 + gameManager.getStreakDamageBonus()
+    const dmg = Math.round(baseDmg * tokenTreeManager.getDamageMultiplier() * streakMult)
     this._enemy.takeDamage(dmg)
     for (const fn of this.onAttack) fn(dmg)
   }

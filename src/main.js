@@ -98,8 +98,10 @@ initMapPanel()
 newItemPanel.onKept.push(item => itemBox.add(item))
 gameManager.onEssenceChanged.push(() => { itemBox.clearAll(); newItemPanel.dismiss(); autoForge.reset() })
 
-// on boss wipe: enter farm mode, spawn pre-boss wave enemy
+// on boss wipe: enter farm mode, spawn pre-boss wave enemy; always reset streak
 hero.onDeath.push(() => {
+  gameManager.killStreak = 0
+  gameManager._emit(gameManager.onStreakChanged, 0)
   if (enemy.isBoss) {
     gameManager.enterFarmMode(gameManager.wave)
     enemy.isBoss = false
