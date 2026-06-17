@@ -107,6 +107,7 @@ class Enemy {
       gameManager.fireEnemyKilled(reward)
       const spawnChest = Math.random() < 0.15
       gameManager.addScraps(reward)
+      if (Math.random() < 0.05) gameManager.addLockpicks(1)
       hero.restore()
       if (spawnChest) {
         this.spawnChest(gameManager.wave)

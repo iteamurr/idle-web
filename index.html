@@ -534,6 +534,8 @@ body {
   100% { box-shadow: none; }
 }
 .equip-flash { animation: equip-flash 0.6s ease-out forwards; }
+.box-slot { cursor: pointer; opacity: 0.85; }
+.box-slot:hover { opacity: 1; border-color: var(--gold) !important; }
 
 /* ─── SLOT LOCK ─── */
 .slot-locked {
@@ -881,13 +883,59 @@ body {
 .btn-reforge:disabled { opacity: 0.35; cursor: default; }
 .reforge-cost { font-size: 9px; opacity: 0.7; }
 
-/* ─── LOCKPICK PANEL ─── */
-.lp-panel {
-  display: none;
+/* ─── LOCKPICK SIDEBAR (HUD + minigame panel) ─── */
+.lp-sidebar {
   position: absolute;
   right: calc(100% + 12px);
   top: 0;
   width: 204px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 200;
+}
+.lp-hud {
+  background: rgba(20, 10, 5, 0.92);
+  border: 1px solid var(--brown-mid);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lp-hud-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.lp-hud-label {
+  letter-spacing: 1px;
+  opacity: 0.55;
+  font-size: 9px;
+  text-transform: uppercase;
+  flex: 1;
+  color: var(--cream);
+}
+.lp-count { font-size: 14px; font-weight: bold; color: var(--gold); }
+.lp-auto-btn {
+  width: 100%;
+  padding: 7px 0;
+  background: rgba(255,255,255,0.05);
+  border: 2px solid rgba(255,255,255,0.18);
+  border-radius: 6px;
+  color: var(--cream);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 0.15s, border-color 0.15s, color 0.15s, background 0.15s;
+}
+.lp-auto-btn:hover { opacity: 1; border-color: rgba(255,255,255,0.4); }
+.lp-auto-btn.active { background: rgba(240,192,64,0.15); border-color: var(--gold); color: var(--gold); opacity: 1; }
+.lp-panel {
+  display: none;
   background: rgba(20, 10, 5, 0.95);
   border: 1px solid var(--brown-mid);
   border-radius: 10px;
@@ -895,7 +943,6 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  z-index: 200;
 }
 .lp-panel.show { display: flex; }
 .lp-title {
@@ -1125,6 +1172,14 @@ body {
   </div>
 
   <div>
+    <div class="admin-section-label">Lockpicks</div>
+    <div class="admin-scraps-row">
+      <input class="admin-scraps-input" id="adminLpInput" type="number" min="1" max="10" placeholder="0" />
+      <button class="admin-scraps-set" id="adminLpAdd">Add</button>
+    </div>
+  </div>
+
+  <div>
     <div class="admin-section-label">Spawn</div>
     <button class="admin-btn" id="adminSpawnChest">📦 Chest</button>
   </div>
@@ -1209,6 +1264,10 @@ body {
       <div class="gear-group">
         <div class="gear-group-label">Travel</div>
         <div class="gear-row" id="gear-travel" style="max-width:160px;"></div>
+      </div>
+      <div class="gear-group box-group" id="box-group" style="display:none">
+        <div class="gear-group-label">📦 Box</div>
+        <div class="gear-row box-row" id="gear-box"></div>
       </div>
     </div>
   </div>
@@ -1315,13 +1374,23 @@ body {
   </div>
 </div>
 
-<!-- LOCKPICK PANEL -->
-<div class="lp-panel" id="lpPanel">
-  <div class="lp-title">🔒 Treasure Chest</div>
-  <canvas id="lpCanvas" width="180" height="180"></canvas>
-  <div class="lp-picks" id="lpPicks"></div>
-  <button class="lp-turn-btn" id="lpTurnBtn">Turn Lock</button>
-  <div class="lp-hint" id="lpHint">Click the lock to position your pick</div>
+<!-- LOCKPICK SIDEBAR -->
+<div class="lp-sidebar">
+  <div class="lp-hud" id="lpHud">
+    <div class="lp-hud-row">
+      <span style="font-size:16px">📌</span>
+      <span class="lp-hud-label">Lockpicks</span>
+      <span class="lp-count" id="lpTopCount">3</span>
+    </div>
+    <button class="lp-auto-btn" id="lpAutoBtn">⚡ AUTO-OPEN</button>
+  </div>
+  <div class="lp-panel" id="lpPanel">
+    <div class="lp-title">🔒 Treasure Chest</div>
+    <canvas id="lpCanvas" width="180" height="180"></canvas>
+    <div class="lp-picks" id="lpPicks"></div>
+    <button class="lp-turn-btn" id="lpTurnBtn">Turn Lock</button>
+    <div class="lp-hint" id="lpHint">Click the lock to position your pick</div>
+  </div>
 </div>
 
 </div><!-- end game-wrap -->

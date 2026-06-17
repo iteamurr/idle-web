@@ -19,6 +19,8 @@ class GameManager {
     this.onEquipChanged = []
     this.onFarmModeChanged = []
     this.onChestKilled = []
+    this.lockpicks = 3
+    this.onLockpicksChanged = []
   }
 
   get maxScraps() {
@@ -85,15 +87,29 @@ class GameManager {
     this._emit(this.onChestKilled, wave)
   }
 
+  addLockpicks(n) {
+    this.lockpicks = Math.min(10, this.lockpicks + n)
+    this._emit(this.onLockpicksChanged, this.lockpicks)
+  }
+
+  spendLockpick() {
+    if (this.lockpicks <= 0) return false
+    this.lockpicks--
+    this._emit(this.onLockpicksChanged, this.lockpicks)
+    return true
+  }
+
   prestige() {
     this.exitFarmMode()
     this.essence++
     this.wave = 1 + upgradeManager.getEffect('startWave')
     this.scraps = upgradeManager.getEffect('startScraps')
+    this.lockpicks = 0
     equipmentManager.clearAll()
     this._emit(this.onEssenceChanged, this.essence)
     this._emit(this.onWaveChanged, this.wave)
     this._emit(this.onScrapsChanged, this.scraps)
+    this._emit(this.onLockpicksChanged, this.lockpicks)
     this._emit(this.onEquipChanged)
   }
 

@@ -3,6 +3,7 @@ import { questManager } from '../quests/questManager.js'
 function rewardLabel(reward) {
   if (reward.type === 'scraps') return `⚙ +${reward.value}`
   if (reward.type === 'guaranteedTier') return `⭐ ${reward.value}-tier item`
+  if (reward.type === 'lockpicks') return `📌 +${reward.value}`
   return ''
 }
 

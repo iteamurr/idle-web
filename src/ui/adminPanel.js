@@ -42,6 +42,15 @@ export function initAdminPanel() {
     if (scrapsInput) scrapsInput.value = ''
   })
 
+  // ── Lockpicks ──
+  const lpInput = document.getElementById('adminLpInput')
+  document.getElementById('adminLpAdd')?.addEventListener('click', () => {
+    const val = parseInt(lpInput?.value ?? '', 10)
+    if (isNaN(val) || val <= 0) return
+    gameManager.addLockpicks(val)
+    if (lpInput) lpInput.value = ''
+  })
+
   // ── Spawn Chest ──
   document.getElementById('adminSpawnChest')?.addEventListener('click', () => {
     if (!enemy.isChest) enemy.spawnChest(gameManager.wave)

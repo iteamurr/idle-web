@@ -1,5 +1,6 @@
 import { gameManager } from '../core/gameManager.js'
 import { equipmentManager } from '../items/equipmentManager.js'
+import { itemBox } from '../items/itemBox.js'
 import { itemIcons } from '../items/itemIconLibrary.js'
 import { forgeState } from './forgeState.js'
 import { newItemPanel } from './newItemPanel.js'
@@ -62,6 +63,51 @@ function attachLockListeners(containerId) {
   })
 }
 
+function renderBoxSlot(item) {
+  const icon = itemIcons[item.type]
+  const label = SLOT_LABELS[item.type]
+  return `
+    <div class="gear-slot box-slot filled" data-box-type="${item.type}" title="${item.name}">
+      <span class="tier-badge tier-${item.tier.toLowerCase()}">${item.tier}</span>
+      <span class="slot-icon">${icon}</span>
+      <div class="slot-type">${label}</div>
+      <div class="slot-name">${item.name}</div>
+    </div>`
+}
+
+function renderBox() {
+  const group = document.getElementById('box-group')
+  const row   = document.getElementById('gear-box')
+  if (!group || !row) return
+  const items = itemBox.getAll()
+  group.style.display = items.length ? '' : 'none'
+  row.innerHTML = items.map(renderBoxSlot).join('')
+}
+
+function openBoxItem(type) {
+  const item = itemBox.get(type)
+  if (!item) return
+
+  let done = false
+  function cleanup() {
+    if (done) return
+    done = true
+    const ci = newItemPanel.onClosed.indexOf(onClose)
+    if (ci !== -1) newItemPanel.onClosed.splice(ci, 1)
+    const ki = newItemPanel.onKept.indexOf(onKeep)
+    if (ki !== -1) newItemPanel.onKept.splice(ki, 1)
+  }
+
+  // equip or drop — both close the panel → remove from box
+  function onClose() { itemBox.remove(type); cleanup() }
+  // ✕ / keep — leave in box, just clean up our handlers
+  function onKeep() { cleanup() }
+
+  newItemPanel.onClosed.push(onClose)
+  newItemPanel.onKept.push(onKeep)
+  newItemPanel.show(item)
+}
+
 export function initGearPanel() {
   function render() {
     renderGroup('gear-weapons', WEAPON_SLOTS)
@@ -71,9 +117,9 @@ export function initGearPanel() {
 
   gameManager.onEquipChanged.push(render)
   forgeState.onLockChanged.push(render)
+  itemBox.onChanged.push(renderBox)
 
   newItemPanel.onItemEquipped.push(type => {
-    // render first so the slot exists, then flash it
     const slot = document.querySelector(`.gear-slot[data-type="${type}"]`)
     if (slot) {
       slot.classList.add('equip-flash')
@@ -81,9 +127,15 @@ export function initGearPanel() {
     }
   })
 
+  document.getElementById('gear-box')?.addEventListener('click', e => {
+    const slot = e.target.closest('.box-slot')
+    if (slot) openBoxItem(slot.dataset.boxType)
+  })
+
   attachLockListeners('gear-weapons')
   attachLockListeners('gear-armor')
   attachLockListeners('gear-travel')
 
   render()
+  renderBox()
 }

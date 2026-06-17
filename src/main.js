@@ -19,6 +19,9 @@ import { initTutorial } from './ui/tutorialOverlay.js'
 import { initBossChallengeButton } from './ui/bossChallengeButton.js'
 import { initAdminPanel } from './ui/adminPanel.js'
 import { initLockpickPanel } from './ui/lockpickPanel.js'
+import { initLockpicksDisplay } from './ui/lockpicksDisplay.js'
+import { itemBox } from './items/itemBox.js'
+import { newItemPanel } from './ui/newItemPanel.js'
 
 // hero stats panel update — wired here since it reads equipmentManager directly
 import { gameManager } from './core/gameManager.js'
@@ -68,6 +71,7 @@ heroAutoAttack.setEnemy(enemy)
 const tabs = initTabs()
 initCombatDisplay()
 initScrapsDisplay()
+initLockpicksDisplay()
 initWaveDisplay()
 initGearPanel()
 initAnvilButton()
@@ -80,6 +84,10 @@ initUpgradeShop()
 initBossChallengeButton()
 initAdminPanel()
 initLockpickPanel()
+
+// items closed without decision go to box; clear box on prestige
+newItemPanel.onKept.push(item => itemBox.add(item))
+gameManager.onEssenceChanged.push(() => itemBox.clearAll())
 
 // on boss wipe: enter farm mode, spawn pre-boss wave enemy
 hero.onDeath.push(() => {

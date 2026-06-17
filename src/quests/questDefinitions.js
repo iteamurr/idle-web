@@ -27,7 +27,7 @@ export const QUEST_CHAINS = [
     icon: '⚔',
     steps: [
       { name: 'Kill 30 Enemies',  condition: { type: 'kills', target: 30  }, reward: { type: 'scraps', value: 3 } },
-      { name: 'Kill 75 Enemies',  condition: { type: 'kills', target: 75  }, reward: { type: 'scraps', value: 6 } },
+      { name: 'Kill 75 Enemies',  condition: { type: 'kills', target: 75  }, reward: { type: 'lockpicks', value: 3 } },
       { name: 'Kill 150 Enemies', condition: { type: 'kills', target: 150 }, reward: { type: 'scraps', value: 10 } },
     ],
   },

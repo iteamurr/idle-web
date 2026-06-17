@@ -78,6 +78,8 @@ class QuestManager {
       const item = generateRandom(step.reward.value)
       // fire through newItemPanel — imported dynamically to avoid circular dep
       import('../ui/newItemPanel.js').then(m => m.newItemPanel.show(item))
+    } else if (step.reward.type === 'lockpicks') {
+      gameManager.addLockpicks(step.reward.value)
     }
 
     this._stepIndex[chainIdx]++

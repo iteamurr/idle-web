@@ -2,6 +2,8 @@ import { gameManager } from '../core/gameManager.js'
 import { enemy } from '../combat/enemy.js'
 import { newItemPanel } from './newItemPanel.js'
 import { getTierForWave, generateRandom } from '../items/itemData.js'
+import { isAutoOpen } from './lockpicksDisplay.js'
+import { itemBox } from '../items/itemBox.js'
 
 const TIERS = ['D', 'C', 'B', 'A', 'S']
 const MAX_PICKS = 3
@@ -18,8 +20,9 @@ class LockpickPanel {
 
     this._pickAngle = -Math.PI / 2
     this._sweetSpot = 0
-    this._sweetSpotHalf = 20 // degrees
+    this._sweetSpotHalf = 20
     this._picksLeft = MAX_PICKS
+    this._initialPicks = MAX_PICKS
     this._wave = 1
     this._locked = false
   }
@@ -35,15 +38,27 @@ class LockpickPanel {
     this._canvas.addEventListener('click', e => this._onCanvasClick(e))
     this._turnBtn.addEventListener('click', () => this._tryTurn())
 
-    gameManager.onChestKilled.push(wave => this._show(wave))
+    gameManager.onChestKilled.push(wave => {
+      if (gameManager.lockpicks === 0) {
+        gameManager.addScraps(3)
+        gameManager.nextWave()
+        enemy.spawnNext()
+        return
+      }
+      if (isAutoOpen()) {
+        this._autoOpen(wave)
+      } else {
+        this._show(wave)
+      }
+    })
   }
 
   _show(wave) {
     this._wave = wave
-    this._picksLeft = MAX_PICKS
+    this._initialPicks = Math.min(gameManager.lockpicks, MAX_PICKS)
+    this._picksLeft = this._initialPicks
     this._locked = false
     this._sweetSpot = Math.random() * 2 * Math.PI
-    // sweet spot narrows from 20° at wave 1 to 10° at wave 50+
     this._sweetSpotHalf = Math.max(10, 22 - Math.floor(wave / 5))
     this._pickAngle = -Math.PI / 2
 
@@ -55,6 +70,36 @@ class LockpickPanel {
 
   _hide() {
     this._panel.classList.remove('show')
+  }
+
+  _autoOpen(wave) {
+    this._sweetSpot = Math.random() * 2 * Math.PI
+    this._sweetSpotHalf = Math.max(10, 22 - Math.floor(wave / 5))
+    const attempts = Math.min(gameManager.lockpicks, MAX_PICKS)
+    this._wave = wave
+
+    const tryAttempt = (remaining) => {
+      if (remaining <= 0) {
+        gameManager.addScraps(3)
+        gameManager.nextWave()
+        enemy.spawnNext()
+        return
+      }
+      this._pickAngle = Math.random() * 2 * Math.PI
+      gameManager.spendLockpick()
+
+      let diff = Math.abs(this._pickAngle - this._sweetSpot)
+      if (diff > Math.PI) diff = 2 * Math.PI - diff
+      const halfRad = this._sweetSpotHalf * Math.PI / 180
+
+      if (diff <= halfRad) {
+        this._resolveSuccess(true)
+      } else {
+        setTimeout(() => tryAttempt(remaining - 1), 200)
+      }
+    }
+
+    tryAttempt(attempts)
   }
 
   _onCanvasClick(e) {
@@ -75,6 +120,7 @@ class LockpickPanel {
     const halfRad = this._sweetSpotHalf * Math.PI / 180
 
     if (diff <= halfRad) {
+      gameManager.spendLockpick()
       this._onSuccess()
     } else {
       this._onPickBreak()
@@ -85,18 +131,27 @@ class LockpickPanel {
     this._locked = true
     this._renderSuccess()
     this._setHint('🔓 CLICK — Chest opened!')
-
     setTimeout(() => {
       this._hide()
-      gameManager.nextWave()
-      enemy.spawnNext()
-      const tierIdx = TIERS.indexOf(getTierForWave(this._wave))
-      const rewardTier = TIERS[Math.min(tierIdx + 1, TIERS.length - 1)]
-      newItemPanel.show(generateRandom(rewardTier))
+      this._resolveSuccess()
     }, 900)
   }
 
+  _resolveSuccess(toBox = false) {
+    gameManager.nextWave()
+    enemy.spawnNext()
+    const tierIdx = TIERS.indexOf(getTierForWave(this._wave))
+    const rewardTier = TIERS[Math.min(tierIdx + 1, TIERS.length - 1)]
+    const item = generateRandom(rewardTier)
+    if (toBox) {
+      itemBox.add(item)
+    } else {
+      newItemPanel.show(item)
+    }
+  }
+
   _onPickBreak() {
+    gameManager.spendLockpick()
     this._picksLeft--
     this._locked = true
     this._renderFail()
@@ -123,7 +178,7 @@ class LockpickPanel {
   _updatePicks() {
     if (!this._picksEl) return
     this._picksEl.innerHTML = ''
-    for (let i = 0; i < MAX_PICKS; i++) {
+    for (let i = 0; i < this._initialPicks; i++) {
       const span = document.createElement('span')
       span.className = 'lp-pick' + (i >= this._picksLeft ? ' broken' : '')
       span.textContent = i < this._picksLeft ? '📌' : '✗'
@@ -139,7 +194,6 @@ class LockpickPanel {
     const ctx = this._ctx
     ctx.clearRect(0, 0, 180, 180)
 
-    // outer ring
     ctx.beginPath()
     ctx.arc(CX, CY, R_OUTER, 0, Math.PI * 2)
     ctx.fillStyle = '#2a1505'
@@ -148,20 +202,16 @@ class LockpickPanel {
     ctx.lineWidth = 3
     ctx.stroke()
 
-    // decorative tick marks on outer ring
     for (let i = 0; i < 12; i++) {
       const a = (i / 12) * Math.PI * 2
-      const r0 = R_OUTER - 6
-      const r1 = R_OUTER - 1
       ctx.beginPath()
-      ctx.moveTo(CX + Math.cos(a) * r0, CY + Math.sin(a) * r0)
-      ctx.lineTo(CX + Math.cos(a) * r1, CY + Math.sin(a) * r1)
+      ctx.moveTo(CX + Math.cos(a) * (R_OUTER - 6), CY + Math.sin(a) * (R_OUTER - 6))
+      ctx.lineTo(CX + Math.cos(a) * (R_OUTER - 1), CY + Math.sin(a) * (R_OUTER - 1))
       ctx.strokeStyle = '#6B4F10'
       ctx.lineWidth = 1
       ctx.stroke()
     }
 
-    // inner lock face
     ctx.beginPath()
     ctx.arc(CX, CY, R_INNER, 0, Math.PI * 2)
     ctx.fillStyle = flashColor || '#1a0c03'
@@ -170,7 +220,6 @@ class LockpickPanel {
     ctx.lineWidth = 2
     ctx.stroke()
 
-    // keyhole circle
     ctx.beginPath()
     ctx.arc(CX, CY - 8, R_KEYHOLE, 0, Math.PI * 2)
     ctx.fillStyle = '#080401'
@@ -179,7 +228,6 @@ class LockpickPanel {
     ctx.lineWidth = 1.5
     ctx.stroke()
 
-    // keyhole stem
     ctx.beginPath()
     ctx.moveTo(CX - 7, CY - 4)
     ctx.lineTo(CX - 7, CY + 16)
@@ -191,7 +239,6 @@ class LockpickPanel {
     ctx.lineWidth = 1.5
     ctx.stroke()
 
-    // pick needle
     const needleLen = 48
     const nx = CX + Math.cos(this._pickAngle) * needleLen
     const ny = CY + Math.sin(this._pickAngle) * needleLen
@@ -203,13 +250,11 @@ class LockpickPanel {
     ctx.lineCap = 'round'
     ctx.stroke()
 
-    // pick tip
     ctx.beginPath()
     ctx.arc(nx, ny, 4, 0, Math.PI * 2)
     ctx.fillStyle = '#F5C842'
     ctx.fill()
 
-    // center pivot
     ctx.beginPath()
     ctx.arc(CX, CY, 4, 0, Math.PI * 2)
     ctx.fillStyle = '#8B6914'
@@ -236,7 +281,6 @@ class LockpickPanel {
     ctx.lineWidth = 2
     ctx.stroke()
 
-    // reveal sweet spot arc
     const halfRad = this._sweetSpotHalf * Math.PI / 180
     ctx.beginPath()
     ctx.moveTo(CX, CY)
