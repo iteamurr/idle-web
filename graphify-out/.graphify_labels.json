@@ -2,14 +2,17 @@
   "0": "Enemy Affix & Boss System",
   "1": "Item Enchantment & Slot System",
   "2": "Game State & Prestige Core",
+  "3": "Community 3",
   "4": "Save & Persistence",
   "5": "Hero Combat & Stats",
   "6": "Token Upgrade Tree",
+  "7": "Community 7",
   "8": "Forge & Lockpick Automation",
   "9": "Essence Upgrade System",
   "10": "AutoForge Engine",
   "11": "Enemy Spawn & Scaling",
   "12": "Hero Entity",
+  "13": "Community 13",
   "14": "Right Sidebar CSS",
   "15": "UI Layout & Tier Styling",
   "16": "Scrap Multiplier Chain",
@@ -30,6 +33,7 @@
   "31": "Community 31",
   "32": "Community 32",
   "33": "Community 33",
+  "34": "Community 34",
   "35": "Community 35",
   "36": "Community 36",
   "37": "Community 37",
@@ -37,5 +41,6 @@
   "39": "Community 39",
   "40": "Community 40",
   "41": "Community 41",
-  "42": "Community 42"
+  "42": "Community 42",
+  "43": "Community 43"
 }
