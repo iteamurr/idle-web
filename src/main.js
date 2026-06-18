@@ -14,6 +14,7 @@ import { initAnvilButton } from './ui/anvilButton.js'
 import { initAutoForge, autoForge } from './ui/autoForge.js'
 import { initAutoForgeSettings } from './ui/autoForgeSettings.js'
 import { initAscendButton } from './ui/ascendButton.js'
+import { initHeroLevelPanel } from './ui/heroLevelPanel.js'
 import { initQuestsPanel } from './ui/questsPanel.js'
 import { initTokenTreePanel } from './ui/tokenTreePanel.js'
 import { initEssencePanel } from './ui/essencePanel.js'
@@ -53,6 +54,7 @@ initAutoForge()
 initAutoForgeSettings()
 initAscendButton()
 initHeroStats()
+initHeroLevelPanel()
 initQuestsPanel(tabs)
 initTokenTreePanel()
 initEssencePanel()
@@ -83,6 +85,12 @@ upgradeManager.onUpgradesChanged.push(() => {
 
 // token tree purchases that affect live systems
 tokenTreeManager.onTreeChanged.push(() => {
+  hero.recalculateMaxHp()
+  heroAutoAttack.start()
+})
+
+// stat allocation affects live systems
+gameManager.onHeroLevelChanged.push(() => {
   hero.recalculateMaxHp()
   heroAutoAttack.start()
 })

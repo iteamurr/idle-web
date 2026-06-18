@@ -2,6 +2,7 @@ import { equipmentManager } from '../items/equipmentManager.js'
 import { upgradeManager } from '../core/upgradeManager.js'
 import { tokenTreeManager } from '../core/tokenTreeManager.js'
 import { speedManager } from '../core/speedManager.js'
+import { heroLevelManager } from '../core/heroLevelManager.js'
 
 const BASE_MAX_HP = 60
 
@@ -15,7 +16,10 @@ class Hero {
   }
 
   recalculateMaxHp() {
-    this.maxHp = BASE_MAX_HP + upgradeManager.getEffect('heroHp') + tokenTreeManager.getHpBonus()
+    this.maxHp = BASE_MAX_HP
+      + upgradeManager.getEffect('heroHp')
+      + tokenTreeManager.getHpBonus()
+      + heroLevelManager.getHpBonus()
     this.hp = Math.min(this.hp, this.maxHp)
     this._emit(this.onHpChanged, this.hp, this.maxHp)
   }

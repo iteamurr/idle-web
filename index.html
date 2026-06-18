@@ -233,31 +233,40 @@ body {
   gap: 8px;
 }
 
-.scraps-display {
+.level-display {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   flex: 1;
 }
-.scraps-icon { font-size: 16px; }
-.scraps-info { flex: 1; }
-.scraps-label { font-size: 9px; color: var(--brown-pale); letter-spacing: 1px; text-transform: uppercase; }
-.scraps-bar-wrap {
+.level-badge {
+  font-size: 11px;
+  font-weight: bold;
+  color: var(--gold);
+  white-space: nowrap;
+  min-width: 34px;
+  text-align: center;
+  background: rgba(0,0,0,0.25);
+  border-radius: 4px;
+  padding: 2px 4px;
+  border: 1px solid rgba(240,192,64,0.3);
+}
+.level-info { flex: 1; }
+.level-bar-wrap {
   background: rgba(0,0,0,0.4);
   border-radius: 3px;
-  height: 8px;
-  margin-top: 2px;
+  height: 7px;
   overflow: hidden;
   border: 1px solid rgba(0,0,0,0.3);
 }
-.scraps-bar-fill {
+.level-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+  background: linear-gradient(90deg, #8844cc, #cc66ff);
   border-radius: 3px;
   width: 0%;
-  transition: width 0.3s ease;
+  transition: width 0.4s ease;
 }
-.scraps-count { font-size: 10px; color: var(--cream); margin-top: 1px; }
+.level-xp-count { font-size: 9px; color: var(--brown-pale); margin-top: 2px; }
 
 .ascend-btn {
   background: var(--brown-mid);
@@ -567,25 +576,113 @@ body {
   padding-left: 5px;
 }
 .stat-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: 22px 1fr 72px 60px;
   align-items: center;
   padding: 5px 8px;
   background: var(--brown-dark);
   border-radius: 6px;
   margin-bottom: 4px;
-  gap: 8px;
+  gap: 6px;
 }
-.stat-icon { font-size: 14px; width: 20px; text-align: center; }
-.stat-name { font-size: 10px; color: var(--brown-pale); flex: 1; }
-.stat-val { font-size: 12px; color: var(--cream); font-weight: bold; }
+.stat-icon { font-size: 13px; text-align: center; }
+.stat-name { font-size: 10px; color: var(--brown-pale); }
+.stat-val {
+  font-size: 11px;
+  color: var(--cream);
+  font-weight: bold;
+  text-align: right;
+  line-height: 1.3;
+}
 .stat-bar-wrap {
-  width: 60px;
   background: rgba(0,0,0,0.4);
   border-radius: 3px;
-  height: 4px;
+  height: 5px;
   overflow: hidden;
 }
 .stat-bar-fill { height: 100%; border-radius: 3px; background: var(--gold); }
+.stat-bonus { font-size: 9px; font-weight: normal; }
+.stat-bonus.equip { color: var(--green); }
+.stat-bonus.lvl   { color: #cc66ff; }
+
+/* ─── LEVEL (hero tab inline) ─── */
+.level-hero-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.level-hero-badge {
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--gold);
+  white-space: nowrap;
+  min-width: 36px;
+  background: rgba(0,0,0,0.25);
+  border: 1px solid rgba(240,192,64,0.3);
+  border-radius: 5px;
+  padding: 3px 5px;
+  text-align: center;
+}
+.level-hero-xp { flex: 1; }
+.level-panel-xp-bar {
+  background: rgba(0,0,0,0.4);
+  border-radius: 4px;
+  height: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.level-panel-xp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #8844cc, #cc66ff);
+  border-radius: 4px;
+  width: 0%;
+  transition: width 0.4s ease;
+}
+.level-panel-xp-text { font-size: 10px; color: var(--brown-pale); margin-top: 4px; }
+.stat-points-header {
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 5px;
+}
+.stat-alloc-list { }
+.stat-alloc-row {
+  display: grid;
+  grid-template-columns: 22px 1fr 24px 30px;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 6px;
+  background: var(--brown-dark);
+  border-radius: 6px;
+  margin-bottom: 4px;
+}
+.stat-alloc-icon { font-size: 13px; text-align: center; }
+.stat-alloc-info { display: flex; flex-direction: column; gap: 1px; }
+.stat-alloc-name { font-size: 10px; color: var(--cream); font-weight: bold; }
+.stat-alloc-effect { font-size: 9px; color: var(--brown-pale); }
+.stat-alloc-val {
+  font-size: 14px;
+  font-weight: bold;
+  color: #cc66ff;
+  text-align: center;
+}
+.stat-alloc-btn {
+  background: linear-gradient(135deg, #6633aa, #9955dd);
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+  height: 28px;
+  line-height: 1;
+  transition: opacity 0.15s;
+}
+.stat-alloc-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.stat-alloc-btn:not(:disabled):hover { opacity: 0.85; }
 
 .essence-box {
   background: linear-gradient(135deg, var(--brown-dark), #4a2e10);
@@ -1716,12 +1813,11 @@ body {
 
   <!-- ACTION BAR -->
   <div class="action-bar">
-    <div class="scraps-display">
-      <span class="scraps-icon">⚙</span>
-      <div class="scraps-info">
-        <div class="scraps-label">Scraps</div>
-        <div class="scraps-bar-wrap"><div class="scraps-bar-fill" id="scrapsBar"></div></div>
-        <div class="scraps-count" id="scrapsCount">0 / 10</div>
+    <div class="level-display">
+      <span class="level-badge">Lv <span id="heroLevelNum">1</span></span>
+      <div class="level-info">
+        <div class="level-bar-wrap"><div class="level-bar-fill" id="levelBarFill"></div></div>
+        <div class="level-xp-count" id="levelXpCount">0 / 20 XP</div>
       </div>
     </div>
     <button class="boss-challenge-btn" id="bossChallengeBtn" style="display:none">⚔ Challenge Boss!</button>
@@ -1776,25 +1872,39 @@ body {
   <!-- HERO TAB -->
   <div class="tab-panel" id="tab-hero">
     <div class="panel-scroll">
+
+      <div class="hero-section">
+        <div class="hero-section-label">Level</div>
+        <div class="level-hero-row">
+          <span class="level-hero-badge">Lv <span id="levelPanelNum">1</span></span>
+          <div class="level-hero-xp">
+            <div class="level-panel-xp-bar"><div class="level-panel-xp-fill" id="levelPanelFill"></div></div>
+            <div class="level-panel-xp-text" id="levelPanelXpText">0 / 20 XP</div>
+          </div>
+        </div>
+        <div class="stat-points-header">STAT POINTS: <span id="statPointsAvail">0</span></div>
+        <div class="stat-alloc-list" id="statAllocList"></div>
+      </div>
+
       <div class="hero-section">
         <div class="hero-section-label">Combat Stats</div>
         <div class="stat-row">
           <span class="stat-icon">❤</span>
           <span class="stat-name">Health</span>
-          <div class="stat-bar-wrap"><div class="stat-bar-fill" id="statBarHp" style="background:#5dc040;width:100%"></div></div>
+          <div class="stat-bar-wrap"><div class="stat-bar-fill" id="statBarHp" style="background:var(--green);width:100%"></div></div>
           <span class="stat-val" id="statHp">60</span>
         </div>
         <div class="stat-row">
           <span class="stat-icon">⚔</span>
           <span class="stat-name">Attack</span>
-          <div class="stat-bar-wrap"><div class="stat-bar-fill" id="statBarAtk" style="width:5%"></div></div>
+          <div class="stat-bar-wrap"><div class="stat-bar-fill" id="statBarAtk" style="width:4%"></div></div>
           <span class="stat-val" id="statAtk">5</span>
         </div>
         <div class="stat-row">
           <span class="stat-icon">⚡</span>
           <span class="stat-name">Atk Speed</span>
-          <div class="stat-bar-wrap"><div class="stat-bar-fill" style="width:55%"></div></div>
-          <span class="stat-val">1.5s</span>
+          <div class="stat-bar-wrap"><div class="stat-bar-fill" id="statBarSpd" style="background:var(--gold);width:0%"></div></div>
+          <span class="stat-val" id="statAtkSpeed">1.50s</span>
         </div>
         <div class="stat-row">
           <span class="stat-icon">🛡</span>
@@ -1805,7 +1915,7 @@ body {
         <div class="stat-row">
           <span class="stat-icon">💚</span>
           <span class="stat-name">HP Regen</span>
-          <div class="stat-bar-wrap"><div class="stat-bar-fill" id="statBarRegen" style="background:#5dc040;width:0%"></div></div>
+          <div class="stat-bar-wrap"><div class="stat-bar-fill" id="statBarRegen" style="background:var(--green);width:0%"></div></div>
           <span class="stat-val" id="statRegen">0 /s</span>
         </div>
       </div>

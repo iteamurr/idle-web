@@ -1,6 +1,7 @@
 import { gameManager } from '../core/gameManager.js'
 import { hero } from './hero.js'
 import { speedManager } from '../core/speedManager.js'
+import { heroLevelManager } from '../core/heroLevelManager.js'
 
 const ATTACK_INTERVAL_MS = 2000
 
@@ -132,6 +133,7 @@ class Enemy {
       gameManager.exitFarmMode()
       const reward = (1 + Math.floor((gameManager.wave - 1) / 5)) * 3
       gameManager.fireEnemyKilled(reward)
+      heroLevelManager.addXp(reward)
       gameManager.nextWave()
       gameManager.addScrapsFromKill(reward)
       hero.restore()
@@ -145,6 +147,7 @@ class Enemy {
       const farmWave = gameManager.farmMode.bossWave - 1
       const reward = 1 + Math.floor((farmWave - 1) / 5)
       gameManager.fireEnemyKilled(reward)
+      heroLevelManager.addXp(reward)
       gameManager.addScrapsFromKill(reward)
       if (Math.random() < 0.05) gameManager.addLockpicks(1)
       hero.restore()
@@ -154,6 +157,7 @@ class Enemy {
       const eliteBonus = this.affix ? Math.ceil(baseReward * 0.5) : 0
       const reward = baseReward + eliteBonus
       gameManager.fireEnemyKilled(reward)
+      heroLevelManager.addXp(reward)
       const spawnChest = Math.random() < 0.15
       gameManager.addScrapsFromKill(reward)
       if (Math.random() < 0.05) gameManager.addLockpicks(1)

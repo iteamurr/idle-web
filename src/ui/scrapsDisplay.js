@@ -7,9 +7,9 @@ export function initScrapsDisplay() {
 
   function update(scraps) {
     const max = gameManager.maxScraps
-    bar.style.width = (scraps / max * 100) + '%'
-    count.textContent = `${scraps} / ${max}`
-    if (topCount) topCount.textContent = scraps
+    if (bar)   bar.style.width    = (scraps / max * 100) + '%'
+    if (count) count.textContent  = `${scraps} / ${max}`
+    if (topCount) topCount.textContent = `${scraps}/${max}`
   }
 
   gameManager.onScrapsChanged.push(update)

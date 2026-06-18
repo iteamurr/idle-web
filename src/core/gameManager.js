@@ -29,6 +29,7 @@ class GameManager {
     this.onTokensChanged = []
     this.killStreak = 0
     this.onStreakChanged = []
+    this.onHeroLevelChanged = []
   }
 
   get maxScraps() {
