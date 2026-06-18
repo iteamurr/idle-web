@@ -13,6 +13,16 @@ export const ItemType = {
   ring:      'ring',
 }
 
+export const ARMOR_SLOTS = ['helmet', 'bodyArmor', 'boots', 'coat']
+
+export const CLASS_ARMOR_TYPE = {
+  warrior:     'heavy',
+  rogue:       'light',
+  deathknight: 'death',
+}
+
+const ARMOR_TYPES = ['heavy', 'light', 'death']
+
 // weapon, armor, or travel — derived, never stored
 export function getItemGroup(type) {
   switch (type) {
@@ -64,6 +74,9 @@ export function generate(type, tier) {
   const statKey = getStatKey(type)
   const [min, max] = STAT_RANGES[statKey][tier]
   const value = randInt(min, max)
+  const armorType = ARMOR_SLOTS.includes(type)
+    ? ARMOR_TYPES[Math.floor(Math.random() * ARMOR_TYPES.length)]
+    : null
   return {
     type,
     tier,
@@ -72,6 +85,7 @@ export function generate(type, tier) {
     value,
     baseValue: value,
     icon: getIcon(type),
+    armorType,
   }
 }
 

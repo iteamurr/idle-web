@@ -32,6 +32,8 @@ import { initGearInfoPanel } from './ui/gearInfoPanel.js'
 import { initEnemyInfoPanel } from './ui/enemyInfoPanel.js'
 import { gameManager } from './core/gameManager.js'
 import { classManager } from './core/classManager.js'
+import { equipmentManager } from './items/equipmentManager.js'
+import { CLASS_ARMOR_TYPE } from './items/itemData.js'
 import { initClassesPanel, initAbilityBar } from './ui/classesPanel.js'
 import { initCombatEffects } from './ui/combatEffects.js'
 
@@ -41,6 +43,9 @@ saveManager.load()
 // inject enemy refs to break circular imports
 heroAutoAttack.setEnemy(enemy)
 classManager.setEnemy(enemy)
+
+// inject classManager into equipmentManager (avoids circular import)
+equipmentManager.setClassManager(classManager)
 
 // wire classManager event subscriptions (raise dead on kill, skeleton clear on prestige)
 classManager.init(gameManager)
@@ -88,10 +93,22 @@ hero.onDeath.push(() => {
   }
 })
 
-// class selection affects live systems
+// class selection affects live systems; recalc bonuses first so setHpBonus is current
 classManager.onClassChanged.push(() => {
+  equipmentManager.recalculateBonuses()
+  gameManager.fireEquipChanged()
   hero.recalculateMaxHp()
   heroAutoAttack.start()
+})
+
+// equipment change → recalc hero max HP (setHpBonus may change)
+gameManager.onEquipChanged.push(() => hero.recalculateMaxHp())
+
+// equipment change → auto-deselect class if its set is no longer complete
+gameManager.onEquipChanged.push(() => {
+  const cls = classManager.selectedClass
+  if (!cls) return
+  if (!equipmentManager.isSetComplete(CLASS_ARMOR_TYPE[cls])) classManager.forceDeselect()
 })
 
 // react to upgrade purchases that affect live systems

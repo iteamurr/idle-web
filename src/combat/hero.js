@@ -22,6 +22,7 @@ class Hero {
       + tokenTreeManager.getHpBonus()
       + heroLevelManager.getHpBonus()
       + classManager.getHpBonus()
+      + equipmentManager.setHpBonus
     this.maxHp = Math.max(1, this.maxHp)
     this.hp = Math.min(this.hp, this.maxHp)
     this._emit(this.onHpChanged, this.hp, this.maxHp)

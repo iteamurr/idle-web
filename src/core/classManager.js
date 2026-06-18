@@ -1,6 +1,7 @@
 import { equipmentManager } from '../items/equipmentManager.js'
 import { tokenTreeManager } from './tokenTreeManager.js'
 import { heroLevelManager } from './heroLevelManager.js'
+import { CLASS_ARMOR_TYPE } from '../items/itemData.js'
 
 const BASE_DAMAGE = 5
 const SKELETON_ATTACK_INTERVAL = 2000
@@ -98,8 +99,16 @@ class ClassManager {
 
   selectClass(id) {
     if (id !== null && !CLASS_DEFS[id]) return
+    if (id !== null && !equipmentManager.isSetComplete(CLASS_ARMOR_TYPE[id])) return
     this._reset()
     this.selectedClass = id
+    this._emit(this.onClassChanged)
+  }
+
+  forceDeselect() {
+    if (this.selectedClass === null) return
+    this._reset()
+    this.selectedClass = null
     this._emit(this.onClassChanged)
   }
 
@@ -227,8 +236,10 @@ class ClassManager {
 
   loadState(data) {
     if (!data) return
-    if (data.selectedClass === null || (typeof data.selectedClass === 'string' && CLASS_DEFS[data.selectedClass])) {
-      this.selectedClass = data.selectedClass
+    const saved = data.selectedClass
+    if (saved === null || (typeof saved === 'string' && CLASS_DEFS[saved])) {
+      const valid = saved === null || equipmentManager.isSetComplete(CLASS_ARMOR_TYPE[saved])
+      this.selectedClass = valid ? saved : null
     }
   }
 

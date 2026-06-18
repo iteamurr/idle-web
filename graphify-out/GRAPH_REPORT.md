@@ -1,48 +1,42 @@
-# Graph Report - idle-web  (2026-06-19)
+# Graph Report - .  (2026-06-19)
 
 ## Corpus Check
-- 62 files · ~32,916 words
-- Verdict: corpus is large enough that graph structure adds value.
+- Corpus is ~33,608 words - fits in a single context window. You may not need a graph.
 
 ## Summary
-- 528 nodes · 969 edges · 43 communities (24 shown, 19 thin omitted)
-- Extraction: 96% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 33 edges (avg confidence: 0.85)
+- 530 nodes · 1005 edges · 58 communities (22 shown, 36 thin omitted)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 10 edges (avg confidence: 0.6)
 - Token cost: 0 input · 0 output
 
-## Graph Freshness
-- Built from commit: `76147388`
-- Run `git rev-parse HEAD` and compare to check if the graph is stale.
-- Run `graphify update .` after code changes (no API cost).
-
 ## Community Hubs (Navigation)
-- [[_COMMUNITY_Enemy Affix & Boss System|Enemy Affix & Boss System]]
-- [[_COMMUNITY_Item Enchantment & Slot System|Item Enchantment & Slot System]]
-- [[_COMMUNITY_Game State & Prestige Core|Game State & Prestige Core]]
-- [[_COMMUNITY_Community 3|Community 3]]
-- [[_COMMUNITY_Save & Persistence|Save & Persistence]]
-- [[_COMMUNITY_Hero Combat & Stats|Hero Combat & Stats]]
-- [[_COMMUNITY_Token Upgrade Tree|Token Upgrade Tree]]
-- [[_COMMUNITY_Community 7|Community 7]]
-- [[_COMMUNITY_Forge & Lockpick Automation|Forge & Lockpick Automation]]
-- [[_COMMUNITY_Essence Upgrade System|Essence Upgrade System]]
-- [[_COMMUNITY_AutoForge Engine|AutoForge Engine]]
-- [[_COMMUNITY_Enemy Spawn & Scaling|Enemy Spawn & Scaling]]
+- [[_COMMUNITY_Forge & Ascend UI|Forge & Ascend UI]]
+- [[_COMMUNITY_Class & Item System|Class & Item System]]
+- [[_COMMUNITY_Item Box & Slot Locking|Item Box & Slot Locking]]
+- [[_COMMUNITY_Game Manager Core|Game Manager Core]]
+- [[_COMMUNITY_Enchantment & Icons|Enchantment & Icons]]
+- [[_COMMUNITY_Class Manager & Abilities|Class Manager & Abilities]]
+- [[_COMMUNITY_Token Tree|Token Tree]]
+- [[_COMMUNITY_App Entry & UI Init|App Entry & UI Init]]
+- [[_COMMUNITY_Enemy Combat|Enemy Combat]]
+- [[_COMMUNITY_Quest System|Quest System]]
+- [[_COMMUNITY_Lockpick Panel|Lockpick Panel]]
+- [[_COMMUNITY_Enemy Data|Enemy Data]]
 - [[_COMMUNITY_Community 12|Community 12]]
 - [[_COMMUNITY_Community 13|Community 13]]
-- [[_COMMUNITY_Right Sidebar CSS|Right Sidebar CSS]]
-- [[_COMMUNITY_UI Layout & Tier Styling|UI Layout & Tier Styling]]
-- [[_COMMUNITY_Scrap Multiplier Chain|Scrap Multiplier Chain]]
-- [[_COMMUNITY_Forge Bar UI|Forge Bar UI]]
-- [[_COMMUNITY_App Entry Point|App Entry Point]]
-- [[_COMMUNITY_Upgrade Purchase|Upgrade Purchase]]
-- [[_COMMUNITY_Admin Panel|Admin Panel]]
-- [[_COMMUNITY_Combat Area DOM|Combat Area DOM]]
-- [[_COMMUNITY_Lockpick Sidebar DOM|Lockpick Sidebar DOM]]
-- [[_COMMUNITY_Tab Bar DOM|Tab Bar DOM]]
-- [[_COMMUNITY_Equipment Equip|Equipment Equip]]
-- [[_COMMUNITY_Item Icon Map|Item Icon Map]]
-- [[_COMMUNITY_Hero Stats Init|Hero Stats Init]]
-- [[_COMMUNITY_Quest Progress|Quest Progress]]
+- [[_COMMUNITY_Community 14|Community 14]]
+- [[_COMMUNITY_Community 15|Community 15]]
+- [[_COMMUNITY_Community 16|Community 16]]
+- [[_COMMUNITY_Community 17|Community 17]]
+- [[_COMMUNITY_Community 18|Community 18]]
+- [[_COMMUNITY_Community 19|Community 19]]
+- [[_COMMUNITY_Community 20|Community 20]]
+- [[_COMMUNITY_Community 21|Community 21]]
+- [[_COMMUNITY_Community 22|Community 22]]
+- [[_COMMUNITY_Community 23|Community 23]]
+- [[_COMMUNITY_Community 24|Community 24]]
+- [[_COMMUNITY_Community 25|Community 25]]
+- [[_COMMUNITY_Community 26|Community 26]]
+- [[_COMMUNITY_Community 27|Community 27]]
 - [[_COMMUNITY_Community 28|Community 28]]
 - [[_COMMUNITY_Community 29|Community 29]]
 - [[_COMMUNITY_Community 30|Community 30]]
@@ -55,168 +49,141 @@
 - [[_COMMUNITY_Community 37|Community 37]]
 - [[_COMMUNITY_Community 38|Community 38]]
 - [[_COMMUNITY_Community 39|Community 39]]
-- [[_COMMUNITY_Community 40|Community 40]]
-- [[_COMMUNITY_Community 41|Community 41]]
 - [[_COMMUNITY_Community 42|Community 42]]
+- [[_COMMUNITY_Community 43|Community 43]]
+- [[_COMMUNITY_Community 45|Community 45]]
+- [[_COMMUNITY_Community 46|Community 46]]
+- [[_COMMUNITY_Community 47|Community 47]]
+- [[_COMMUNITY_Community 48|Community 48]]
+- [[_COMMUNITY_Community 49|Community 49]]
+- [[_COMMUNITY_Community 50|Community 50]]
+- [[_COMMUNITY_Community 51|Community 51]]
+- [[_COMMUNITY_Community 54|Community 54]]
+- [[_COMMUNITY_Community 55|Community 55]]
+- [[_COMMUNITY_Community 56|Community 56]]
+- [[_COMMUNITY_Community 57|Community 57]]
 
 ## God Nodes (most connected - your core abstractions)
-1. `GameManager` - 66 edges
-2. `ClassManager` - 32 edges
-3. `Enemy` - 27 edges
-4. `TokenTreeManager` - 27 edges
+1. `GameManager` - 61 edges
+2. `ClassManager` - 33 edges
+3. `Enemy` - 26 edges
+4. `TokenTreeManager` - 24 edges
 5. `EquipmentManager` - 23 edges
-6. `UpgradeManager` - 22 edges
-7. `AutoForge` - 20 edges
-8. `QuestManager` - 18 edges
-9. `LockpickPanel` - 18 edges
-10. `HeroLevelManager` - 17 edges
+6. `UpgradeManager` - 19 edges
+7. `HeroLevelManager` - 17 edges
+8. `Hero` - 16 edges
+9. `AutoForge` - 16 edges
+10. `LockpickPanel` - 16 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `initWaveDisplay()` --shares_data_with--> `Boss Wave CSS Animations`  [INFERRED]
-  src/ui/waveDisplay.js → index.html
-- `initUpgradeShop()` --shares_data_with--> `Upgrade Shop CSS`  [INFERRED]
-  src/ui/upgradeShop.js → index.html
-- `initWaveDisplay()` --references--> `Farm Mode Banner DOM element`  [EXTRACTED]
-  src/ui/waveDisplay.js → index.html
-- `initWaveDisplay()` --references--> `Wave Chip DOM element`  [EXTRACTED]
-  src/ui/waveDisplay.js → index.html
-- `UpgradeManager` --semantically_similar_to--> `TokenTreeManager`  [INFERRED] [semantically similar]
-  src/core/upgradeManager.js → src/core/tokenTreeManager.js
+- `TokenTreeManager.buy` --calls--> `GameManager`  [EXTRACTED]
+  /Users/iteamurr/projects/idle-web/src/core/tokenTreeManager.js → src/core/gameManager.js
+- `forgeState` --implements--> `Slot Lock Pattern`  [INFERRED]
+  src/ui/forgeState.js → /Users/iteamurr/projects/idle-web/src/ui/forgeState.js
+- `initMapPanel()` --calls--> `travel (mapPanel)`  [EXTRACTED]
+  src/ui/mapPanel.js → /Users/iteamurr/projects/idle-web/src/ui/mapPanel.js
+- `render (tokenTreePanel)` --calls--> `buildSVGLines()`  [EXTRACTED]
+  /Users/iteamurr/projects/idle-web/src/ui/tokenTreePanel.js → src/ui/tokenTreePanel.js
+- `initTokenTreePanel()` --calls--> `render (tokenTreePanel)`  [EXTRACTED]
+  src/ui/tokenTreePanel.js → /Users/iteamurr/projects/idle-web/src/ui/tokenTreePanel.js
 
 ## Import Cycles
-- 3-file cycle: `src/core/gameManager.js -> src/items/equipmentManager.js -> src/items/itemData.js -> src/core/gameManager.js`
+- None detected.
 
 ## Hyperedges (group relationships)
-- **Core Combat Loop: Hero attacks Enemy, Enemy attacks Hero, die triggers rewards** — combat_heroautoattack_tick, combat_enemy_start_attack_loop, combat_enemy_die, combat_hero_die, core_gamemanager_fire_enemy_killed [INFERRED 0.95]
-- **Persistence System: SaveManager snapshots all manager states** — core_savemanager_savemanager, core_gamemanager_gamemanager, items_equipmentmanager_equipmentmanager, quests_questmanager_questmanager, core_upgrademanager_upgrademanager, core_tokentreemanager_tokentreemanager [EXTRACTED 1.00]
-- **Upgrade Effects: UpgradeManager and TokenTreeManager both feed HeroAutoAttack and Hero stats** — core_upgrademanager_upgrademanager, core_tokentreemanager_tokentreemanager, combat_heroautoattack_tick, combat_hero_recalculate_max_hp, core_gamemanager_max_scraps [INFERRED 0.95]
-- **Forge Flow: AnvilButton → NewItemPanel → GearPanel/EquipmentManager** — ui_anvilbutton_initanvilbutton, ui_newitempanel_newitempanel, ui_gearpanel_initgearpanel, ui_forgestate_forgestate [EXTRACTED 0.95]
-- **AutoForge Pipeline: AutoForge → Settings → NewItemPanel → Queue** — ui_autoforge_autoforge, ui_autoforgesettings_autoforgesettings, ui_newitempanel_newitempanel, ui_autoforge_reviewnext [EXTRACTED 0.95]
-- **Chest Resolution: LockpickPanel → isAutoOpen → itemBox/NewItemPanel** — ui_lockpickpanel_lockpickpanel, ui_lockpicksdisplay_isautoopen, ui_lockpickpanel_resolvesuccess, ui_newitempanel_show [EXTRACTED 0.90]
-- **Event-Subscriber UI Pattern** — ui_upgradeshop_initupgradeshop, ui_wavedisplay_initwavedisplay, index_html_wave_chip [INFERRED 0.85]
-- **HTML DOM Structure as UI Skeleton** — index_html_top_bar, index_html_combat_area, index_html_forge_bar, index_html_tab_bar, index_html_overlay [EXTRACTED 0.95]
+- **Graphify Reference Sub-documents** — graphify_query_flow, graphify_update_flow, graphify_extraction_spec, graphify_exports, graphify_add_watch, graphify_hooks, graphify_github_merge, graphify_transcribe [EXTRACTED 1.00]
+- **Phone Frame UI Components** — index_html_combat_area, index_html_tab_system, index_html_forge_bar, index_html_ability_bar, index_html_lp_sidebar [EXTRACTED 1.00]
+- **Core Game Design Decisions** — claude_md_prestige_system, claude_md_max_wave_decoupling, claude_md_currency_persistence, claude_md_balance_table, claude_md_singleton_pattern [EXTRACTED 1.00]
 
-## Communities (43 total, 19 thin omitted)
+## Communities (58 total, 36 thin omitted)
 
-### Community 0 - "Enemy Affix & Boss System"
-Cohesion: 0.15
-Nodes (7): initAscendButton(), update (ascendButton), updateEssence, _equip (NewItemPanel), NewItemPanel, initTutorial(), STEPS
-
-### Community 1 - "Item Enchantment & Slot System"
-Cohesion: 0.09
-Nodes (28): Event Callback UI Pattern, Slot Lock Pattern, applyEnchantment(), ENCHANTMENTS, itemIcons, initAnvilButton(), updateState (anvilButton), applyBossVisuals (+20 more)
-
-### Community 2 - "Game State & Prestige Core"
-Cohesion: 0.09
-Nodes (8): maxWave Decouples Forge Quality from Area, Module Singleton Pattern, GameManager.addScraps, GameManager, TokenTreeManager.buy, generateRandom, getTierForWave, QuestManager.claim
-
-### Community 3 - "Community 3"
-Cohesion: 0.13
-Nodes (9): load(), applyEnchantment, EquipmentManager.recalculateBonuses, getItemGroup, QuestManager, initQuestsPanel(), renderCard(), rewardLabel() (+1 more)
-
-### Community 4 - "Save & Persistence"
-Cohesion: 0.07
-Nodes (29): AFFIXES, BOSS_NAMES, BOSS_SPRITES, ENEMY_NAMES, ENEMY_SPRITES, CLASS_DEFS, HeroLevelManager, saveManager (+21 more)
-
-### Community 5 - "Hero Combat & Stats"
+### Community 0 - "Forge & Ascend UI"
 Cohesion: 0.06
-Nodes (26): Hero.recalculateMaxHp, Hero.startRegenTick, HeroAutoAttack, HeroAutoAttack.setEnemy, HeroAutoAttack.start, HeroAutoAttack._tick, Enemy Ref Injected to Break Circular Import, Event-Driven UI Pattern (+18 more)
+Nodes (58): AscendButton.update, AscendButton.updateEssence, AutoForge, AutoForge._forge, autoForgeSettings, AutoForge._shouldDiscard, CombatDisplay.applyBossVisuals, CombatDisplay.updateEnemyLabel (+50 more)
 
-### Community 6 - "Token Upgrade Tree"
-Cohesion: 0.09
-Nodes (11): save(), snapshot(), TOKEN_TREE, TokenTreeManager, buildSVGLines(), initTokenTreePanel(), nodeCenter(), nodeState() (+3 more)
+### Community 1 - "Class & Item System"
+Cohesion: 0.07
+Nodes (47): initAdminPanel(), AFFIXES (enemy modifiers), initAnvilButton(), CLASS_ARMOR_TYPE, CLASS_DEFS (warrior/rogue/deathknight), ClassManager, ClassManager._raiseSkeleton(), classManager (singleton) (+39 more)
 
-### Community 7 - "Community 7"
+### Community 2 - "Item Box & Slot Locking"
+Cohesion: 0.07
+Nodes (21): Slot Lock Pattern, ItemBox, ARMOR_SLOTS, ARMOR_TYPES, generate(), generateRandom(), getItemGroup(), getStatKey() (+13 more)
+
+### Community 4 - "Enchantment & Icons"
+Cohesion: 0.11
+Nodes (19): applyEnchantment(), ENCHANTMENTS, getIcon(), itemIcons, enchEffect(), initGearInfoPanel(), openGearInfoPopup(), render() (+11 more)
+
+### Community 6 - "Token Tree"
 Cohesion: 0.10
-Nodes (18): ItemBox, generate(), generateRandom(), getItemGroup(), getStatKey(), getTierForWave(), ITEM_NAMES, ItemTier (+10 more)
+Nodes (9): TOKEN_TREE, TokenTreeManager, buildSVGLines(), initTokenTreePanel(), nodeCenter(), nodeState(), render (tokenTreePanel), renderNode() (+1 more)
 
-### Community 9 - "Essence Upgrade System"
-Cohesion: 0.12
-Nodes (12): UpgradeManager, UPGRADES, Boss Wave CSS Animations, Farm Mode Banner DOM element, Upgrade Shop CSS, Wave Chip DOM element, initEssencePanel(), render() (+4 more)
-
-### Community 10 - "AutoForge Engine"
+### Community 7 - "App Entry & UI Init"
 Cohesion: 0.13
-Nodes (10): AutoForge Discard Queue Pattern, AutoForge, _forge (AutoForge), _reviewNext (AutoForge), _shouldDiscard (AutoForge), _autoOpen (LockpickPanel), _resolveSuccess (LockpickPanel), _tryTurn (LockpickPanel) (+2 more)
+Nodes (15): tabs, initAdminPanel(), initAnvilButton(), initAscendButton(), initAutoForge(), autoForgeSettings, initAutoForgeSettings(), initBossChallengeButton() (+7 more)
+
+### Community 9 - "Quest System"
+Cohesion: 0.16
+Nodes (5): QuestManager, initQuestsPanel(), renderCard(), rewardLabel(), initTabs()
+
+### Community 11 - "Enemy Data"
+Cohesion: 0.24
+Nodes (6): AFFIXES, BOSS_NAMES, BOSS_SPRITES, ENEMY_NAMES, ENEMY_SPRITES, SpeedManager
+
+### Community 12 - "Community 12"
+Cohesion: 0.16
+Nodes (3): HeroLevelManager, initHeroLevelPanel(), STAT_DEFS
 
 ### Community 13 - "Community 13"
-Cohesion: 0.10
-Nodes (21): Enemy Affix System, Enemy._die, Enemy.retryWave, Enemy.spawnBoss, Enemy.spawnChest, Enemy.spawnForWave, Enemy._spawnNext, Enemy._startAttackLoop (+13 more)
+Cohesion: 0.23
+Nodes (3): UPGRADES, initEssencePanel(), initHeroStats()
 
-### Community 14 - "Right Sidebar CSS"
-Cohesion: 0.67
-Nodes (3): Essence Panel CSS, Right Sidebar (HTML), Token Tree CSS
+### Community 14 - "Community 14"
+Cohesion: 0.17
+Nodes (12): Graphify Add URL / Watch Folder, AST Structural Extraction, Graphify Export Options, Extraction Subagent Spec, Graphify GitHub Clone & Merge, Graphify Git Hook Integration, Graphify Build Pipeline, Graphify Query / Path / Explain (+4 more)
 
-### Community 15 - "UI Layout & Tier Styling"
-Cohesion: 0.67
-Nodes (3): New Item Overlay (HTML), Tier CSS Variables, Top Bar (HTML)
+### Community 15 - "Community 15"
+Cohesion: 0.18
+Nodes (12): index.html (Main Game Entry), Ability Bar UI, Admin Panel UI, Class Visual Sprites (Warrior/Rogue/DK), Combat Area DOM, Forge Bar UI, Lockpick Sidebar UI, src/main.js Module Entry (+4 more)
 
-### Community 28 - "Community 28"
+### Community 19 - "Community 19"
+Cohesion: 0.24
+Nodes (5): CLASS_DEFS, CLASS_ARMOR_TYPE, initAbilityBar(), initClassesPanel(), initCombatEffects()
+
+### Community 20 - "Community 20"
 Cohesion: 0.22
-Nodes (8): Architectural Patterns, Balance, Core Loop, Currency Persistence (prestige boundary), Design Decisions, graphify, graphify, Idle Clicker — Design Records
+Nodes (9): _buildStats, CLASS_ARMOR_TYPE, CLASS_DEFS, classManager, ClassesPanel.render, CombatEffects.syncShield, CombatEffects.syncSkeletons, initAbilityBar (+1 more)
 
-### Community 29 - "Community 29"
-Cohesion: 0.08
-Nodes (23): For /graphify add and --watch, For /graphify query, For the commit hook and native CLAUDE.md integration, For --update and --cluster-only, /graphify, Honesty Rules, Interpreter guard for subcommands, Part A - Structural extraction for code files (+15 more)
-
-### Community 30 - "Community 30"
-Cohesion: 0.22
-Nodes (8): graphify reference: extra exports and benchmark, Step 6b - Wiki (only if --wiki flag), Step 7 - Neo4j export (only if --neo4j or --neo4j-push flag), Step 7a - FalkorDB export (only if --falkordb or --falkordb-push flag), Step 7b - SVG export (only if --svg flag), Step 7c - GraphML export (only if --graphml flag), Step 7d - MCP server (only if --mcp flag), Step 8 - Token reduction benchmark (only if total_words > 5000)
-
-### Community 31 - "Community 31"
+### Community 22 - "Community 22"
 Cohesion: 0.29
-Nodes (6): Available singletons, Canonical UI module pattern, Event arrays on gameManager, Rules, Scaffold Module — Idle Web, Wiring a new module
+Nodes (3): save(), saveManager, snapshot()
 
-### Community 32 - "Community 32"
-Cohesion: 0.33
-Nodes (5): For /graphify explain, For /graphify path, graphify reference: query, path, explain, Step 0 — Constrained query expansion (REQUIRED before traversal), Step 1 — Traversal
-
-### Community 33 - "Community 33"
+### Community 24 - "Community 24"
 Cohesion: 0.40
-Nodes (4): Balance Check — Idle Web, Core formulas, Example usage, When to use
+Nodes (5): Balance Scaling Formulas, Core Game Loop, Currency Persistence Rules, maxWave Decoupling Design, Prestige System
 
-### Community 35 - "Community 35"
+### Community 25 - "Community 25"
 Cohesion: 0.50
-Nodes (3): For /graphify add, For --watch, graphify reference: add a URL and watch a folder
-
-### Community 36 - "Community 36"
-Cohesion: 0.50
-Nodes (3): For git commit hook, For native CLAUDE.md integration, graphify reference: commit hook and native CLAUDE.md integration
-
-### Community 37 - "Community 37"
-Cohesion: 0.50
-Nodes (3): For --cluster-only, For --update (incremental re-extraction), graphify reference: incremental update and cluster-only
-
-### Community 38 - "Community 38"
-Cohesion: 0.50
-Nodes (3): Run — Idle Web, Steps, Stopping the server
-
-### Community 39 - "Community 39"
-Cohesion: 0.50
-Nodes (3): Verify — Idle Web, What NOT to do, What to do
-
-## Ambiguous Edges - Review These
-- `_resolveSuccess (LockpickPanel)` → `AutoForge Discard Queue Pattern`  [AMBIGUOUS]
-  src/ui/lockpickPanel.js · relation: semantically_similar_to
+Nodes (3): AREAS, initMapPanel(), travel (mapPanel)
 
 ## Knowledge Gaps
-- **138 isolated node(s):** `ENEMY_SPRITES`, `ENEMY_NAMES`, `BOSS_SPRITES`, `BOSS_NAMES`, `AFFIXES` (+133 more)
+- **35 isolated node(s):** `ENEMY_SPRITES`, `ENEMY_NAMES`, `BOSS_SPRITES`, `BOSS_NAMES`, `AFFIXES` (+30 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **19 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **36 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **What is the exact relationship between `_resolveSuccess (LockpickPanel)` and `AutoForge Discard Queue Pattern`?**
-  _Edge tagged AMBIGUOUS (relation: semantically_similar_to) - confidence is low._
-- **Why does `GameManager` connect `Game State & Prestige Core` to `Item Enchantment & Slot System`, `Community 3`, `Save & Persistence`, `Token Upgrade Tree`, `Community 7`, `Essence Upgrade System`?**
-  _High betweenness centrality (0.135) - this node is a cross-community bridge._
-- **Why does `ClassManager` connect `Community 12` to `Save & Persistence`?**
-  _High betweenness centrality (0.073) - this node is a cross-community bridge._
-- **Why does `main.js entry point` connect `Hero Combat & Stats` to `Save & Persistence`, `Community 13`, `Community 7`?**
-  _High betweenness centrality (0.053) - this node is a cross-community bridge._
+- **Why does `GameManager` connect `Game Manager Core` to `Item Box & Slot Locking`, `Enchantment & Icons`, `Token Tree`, `App Entry & UI Init`, `Enemy Data`, `Community 12`, `Community 13`, `Community 19`, `Community 22`, `Community 25`, `Community 26`?**
+  _High betweenness centrality (0.084) - this node is a cross-community bridge._
+- **Why does `ClassManager` connect `Class Manager & Abilities` to `Community 19`, `Enemy Data`, `Community 22`, `App Entry & UI Init`?**
+  _High betweenness centrality (0.063) - this node is a cross-community bridge._
+- **Why does `Enemy` connect `Enemy Combat` to `Item Box & Slot Locking`, `App Entry & UI Init`, `Enemy Data`, `Community 25`, `Community 26`?**
+  _High betweenness centrality (0.039) - this node is a cross-community bridge._
 - **What connects `ENEMY_SPRITES`, `ENEMY_NAMES`, `BOSS_SPRITES` to the rest of the system?**
-  _144 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `Item Enchantment & Slot System` be split into smaller, more focused modules?**
-  _Cohesion score 0.08558558558558559 - nodes in this community are weakly interconnected._
-- **Should `Game State & Prestige Core` be split into smaller, more focused modules?**
-  _Cohesion score 0.08677098150782361 - nodes in this community are weakly interconnected._
+  _37 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `Forge & Ascend UI` be split into smaller, more focused modules?**
+  _Cohesion score 0.056866303690260134 - nodes in this community are weakly interconnected._
+- **Should `Class & Item System` be split into smaller, more focused modules?**
+  _Cohesion score 0.07482993197278912 - nodes in this community are weakly interconnected._
+- **Should `Item Box & Slot Locking` be split into smaller, more focused modules?**
+  _Cohesion score 0.07493061979648474 - nodes in this community are weakly interconnected._

@@ -43,6 +43,9 @@ function render() {
   const enchRow = ench
     ? `<div class="gi-ench"><span style="color:${ench.color}">${ench.icon} ${ench.label}</span> <span class="gi-ench-desc">(${enchEffect(item)})</span></div>`
     : ''
+  const armorRow = (item.armorType ?? null)
+    ? `<div class="gi-armor-type"><span class="armor-type-badge armor-${item.armorType}" style="position:static">${item.armorType[0].toUpperCase()}</span> <span class="gi-ench-desc armor-${item.armorType}">${item.armorType} armor</span></div>`
+    : ''
 
   el.innerHTML = `
     <div class="gi-header">${icon} ${label}</div>
@@ -50,6 +53,7 @@ function render() {
       <div class="gi-info">
         <div class="gi-name">${enchPrefix}${item.name}</div>
         <div class="gi-stat">${item.value} ${STAT_LABEL[type]}</div>
+        ${armorRow}
         ${enchRow}
       </div>
     </div>`

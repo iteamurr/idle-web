@@ -53,6 +53,16 @@ class NewItemPanel {
 
     this._itemName.textContent = `${item.icon} [${item.tier}] ${item.name}`
     this._itemName.style.color = `var(--tier-${item.tier.toLowerCase()})`
+    const armorBadgeEl = document.getElementById('itemArmorType')
+    if (armorBadgeEl) {
+      if (item.armorType ?? null) {
+        armorBadgeEl.textContent = item.armorType
+        armorBadgeEl.className = `item-armor-type-badge armor-${item.armorType}`
+        armorBadgeEl.style.display = 'inline-block'
+      } else {
+        armorBadgeEl.style.display = 'none'
+      }
+    }
     this._itemIcon.textContent = item.icon
     this._itemStatVal.textContent = `+${item.value}`
     this._itemStatLbl.textContent = lbl

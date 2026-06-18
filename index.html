@@ -409,6 +409,42 @@ body {
 .tier-a { color: var(--tier-a); }
 .tier-s { color: var(--tier-s); }
 
+/* ─── ARMOR TYPES & SETS ─── */
+.armor-heavy { color: #b0c0e0; }
+.armor-light { color: #a0e0a0; }
+.armor-death { color: #c070e0; }
+
+.slot-bottom-left {
+  position: absolute; bottom: 3px; left: 3px;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+
+.armor-type-badge {
+  font-size: 7px; font-weight: bold; padding: 1px 3px;
+  border-radius: 3px; background: rgba(0,0,0,0.55);
+  text-transform: uppercase; letter-spacing: 0.5px;
+}
+
+.set-tint-heavy { background: rgba(80,120,200,0.08); border-radius: 7px; }
+.set-tint-light { background: rgba(80,200,80,0.08);  border-radius: 7px; }
+.set-tint-death { background: rgba(180,60,220,0.08); border-radius: 7px; }
+
+.set-partial { font-size: 8px; font-weight: bold; margin-left: 4px; opacity: 0.85; }
+.set-complete-badge {
+  font-size: 8px; font-weight: bold; padding: 1px 4px;
+  border-radius: 3px; margin-left: 4px; background: rgba(0,0,0,0.3);
+}
+.set-progress-badge { font-size: 8px; color: rgba(212,169,106,0.6); margin-left: auto; }
+
+.class-card.locked { opacity: 0.6; }
+.class-card.locked .class-select-btn { cursor: not-allowed; }
+
+.item-armor-type-badge {
+  display: inline-block; font-size: 9px; font-weight: bold;
+  padding: 1px 5px; border-radius: 3px; background: rgba(0,0,0,0.3);
+  margin-top: 3px; text-transform: uppercase; letter-spacing: 0.5px;
+}
+
 /* ─── QUESTS TAB ─── */
 .quests-header {
   display: flex;
@@ -785,16 +821,13 @@ body {
   text-overflow: ellipsis;
 }
 .slot-enchant-btn {
-  position: absolute;
-  bottom: 2px;
-  left: 2px;
   background: none;
   border: none;
   font-size: 9px;
   color: var(--gold);
   opacity: 0.3;
   cursor: pointer;
-  padding: 1px;
+  padding: 0;
   line-height: 1;
   transition: opacity 0.15s;
 }
@@ -1348,6 +1381,13 @@ body {
   color: var(--cream);
   opacity: 0.7;
   font-weight: normal;
+}
+.gi-armor-type {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 9px;
+  margin-top: 2px;
 }
 
 /* clickable top-bar chip */
@@ -2255,6 +2295,7 @@ body {
     <div class="item-panel-header">
       <div class="item-new-label">New Item Found!</div>
       <div class="item-name" id="itemName"></div>
+      <span id="itemArmorType" style="display:none"></span>
     </div>
     <span class="item-icon-big" id="itemIcon"></span>
     <div class="item-stats-row">

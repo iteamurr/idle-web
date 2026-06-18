@@ -53,6 +53,9 @@ function renderSlot(type) {
     const enchPrefix = item.enchantment
       ? `<span style="color:${item.enchantment.color}">(${item.enchantment.icon})</span> `
       : ''
+    const armorBadge = (item.armorType ?? null)
+      ? `<span class="armor-type-badge armor-${item.armorType}">${item.armorType[0].toUpperCase()}</span>`
+      : ''
     return `
       <div class="gear-slot filled${lockedClass}" data-type="${type}">
         <span class="tier-badge tier-${item.tier.toLowerCase()}">${item.tier}</span>
@@ -60,7 +63,10 @@ function renderSlot(type) {
         <div class="slot-type">${label}</div>
         <div class="slot-name">${enchPrefix}${item.name}</div>
         <button class="slot-info-btn" data-info-type="${type}" title="Item info">ⓘ</button>
-        <button class="slot-enchant-btn" data-enchant-type="${type}">✦</button>
+        <div class="slot-bottom-left">
+          <button class="slot-enchant-btn" data-enchant-type="${type}">✦</button>
+          ${armorBadge}
+        </div>
         <span class="slot-lock-btn">🔒</span>
       </div>`
   }
@@ -76,6 +82,41 @@ function renderSlot(type) {
 function renderGroup(containerId, slots) {
   const el = document.getElementById(containerId)
   if (el) el.innerHTML = slots.map(renderSlot).join('')
+}
+
+function renderArmorGroup() {
+  const el = document.getElementById('gear-armor')
+  if (!el) return
+
+  // count pieces per armor type
+  const counts = { heavy: 0, light: 0, death: 0 }
+  for (const type of ARMOR_SLOTS) {
+    const t = equipmentManager.getSlot(type)?.armorType ?? null
+    if (t) counts[t]++
+  }
+
+  // find dominant type (highest count, min 1)
+  const dominant = Object.entries(counts).sort(([, a], [, b]) => b - a).find(([, n]) => n > 0)
+
+  // update label
+  const group = el.closest('.gear-group')
+  const labelEl = group?.querySelector('.gear-group-label')
+  if (labelEl) {
+    const complete = Object.keys(counts).find(t => counts[t] === 4)
+    if (complete) {
+      labelEl.innerHTML = `Armor <span class="set-complete-badge armor-${complete}">✓ ${complete}</span>`
+    } else if (dominant && dominant[1] >= 2) {
+      labelEl.innerHTML = `Armor <span class="set-partial armor-${dominant[0]}">${dominant[1]}/4 ${dominant[0]}</span>`
+    } else {
+      labelEl.textContent = 'Armor'
+    }
+  }
+
+  // tint the grid based on dominant type (≥2 pieces)
+  el.classList.remove('set-tint-heavy', 'set-tint-light', 'set-tint-death')
+  if (dominant && dominant[1] >= 2) el.classList.add(`set-tint-${dominant[0]}`)
+
+  el.innerHTML = ARMOR_SLOTS.map(renderSlot).join('')
 }
 
 function attachLockListeners(containerId) {
@@ -133,7 +174,7 @@ function reviewNext(types, index) {
 export function initGearPanel() {
   function render() {
     renderGroup('gear-weapons', WEAPON_SLOTS)
-    renderGroup('gear-armor', ARMOR_SLOTS)
+    renderArmorGroup()
     renderGroup('gear-travel', TRAVEL_SLOTS)
   }
 

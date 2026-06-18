@@ -1,5 +1,8 @@
 import { classManager, CLASS_DEFS } from '../core/classManager.js'
 import { hero } from '../combat/hero.js'
+import { equipmentManager } from '../items/equipmentManager.js'
+import { CLASS_ARMOR_TYPE } from '../items/itemData.js'
+import { gameManager } from '../core/gameManager.js'
 
 export function initClassesPanel() {
   const container = document.getElementById('classesPanel')
@@ -11,14 +14,25 @@ export function initClassesPanel() {
     grid.className = 'class-grid'
 
     for (const [id, def] of Object.entries(CLASS_DEFS)) {
-      const selected = classManager.selectedClass === id
+      const selected  = classManager.selectedClass === id
+      const armorType = CLASS_ARMOR_TYPE[id]
+      const count     = equipmentManager.countArmorType(armorType)
+      const unlocked  = equipmentManager.isSetComplete(armorType)
+
       const card = document.createElement('div')
-      card.className = 'class-card' + (selected ? ' selected' : '')
+      card.className = 'class-card'
+        + (selected  ? ' selected' : '')
+        + (unlocked  ? '' : ' locked')
+
+      const lockBadge = unlocked
+        ? `<span class="set-complete-badge armor-${armorType}">✓ ${armorType}</span>`
+        : `<span class="set-progress-badge">${count}/4 ${armorType}</span>`
 
       card.innerHTML = `
         <div class="class-card-header">
           <div class="class-icon">${def.icon}</div>
           <div class="class-name">${def.name}</div>
+          ${lockBadge}
         </div>
         <div class="class-stat-list">${_buildStats(def)}</div>
         <div class="class-passive"><b>Passive:</b> ${def.passive}</div>
@@ -27,8 +41,8 @@ export function initClassesPanel() {
 
       const btn = document.createElement('button')
       btn.className = 'class-select-btn'
-      btn.textContent = selected ? 'Active' : 'Select'
-      btn.disabled = selected
+      btn.textContent = selected ? 'Active' : (unlocked ? 'Select' : 'Locked')
+      btn.disabled = selected || !unlocked
       btn.addEventListener('click', () => {
         classManager.selectClass(id)
         hero.recalculateMaxHp()
@@ -41,6 +55,7 @@ export function initClassesPanel() {
   }
 
   classManager.onClassChanged.push(render)
+  gameManager.onEquipChanged.push(render)
   render()
 }
 
