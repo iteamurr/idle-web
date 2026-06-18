@@ -2246,7 +2246,7 @@
       "label": "showGearHelp()",
       "file_type": "code",
       "source_file": "src/ui/gearPanel.js",
-      "source_location": "L15",
+      "source_location": "L17",
       "_origin": "ast",
       "id": "ui_gearpanel_showgearhelp",
       "community": 1,
@@ -2256,7 +2256,7 @@
       "label": "hideGearHelp()",
       "file_type": "code",
       "source_file": "src/ui/gearPanel.js",
-      "source_location": "L24",
+      "source_location": "L29",
       "_origin": "ast",
       "id": "ui_gearpanel_hidegearhelp",
       "community": 1,
@@ -2266,7 +2266,7 @@
       "label": "SLOT_LABELS",
       "file_type": "code",
       "source_file": "src/ui/gearPanel.js",
-      "source_location": "L28",
+      "source_location": "L35",
       "_origin": "ast",
       "id": "ui_gearpanel_slot_labels",
       "community": 1,
@@ -2276,7 +2276,7 @@
       "label": "WEAPON_SLOTS",
       "file_type": "code",
       "source_file": "src/ui/gearPanel.js",
-      "source_location": "L34",
+      "source_location": "L41",
       "_origin": "ast",
       "id": "ui_gearpanel_weapon_slots",
       "community": 1,
@@ -2286,7 +2286,7 @@
       "label": "ARMOR_SLOTS",
       "file_type": "code",
       "source_file": "src/ui/gearPanel.js",
-      "source_location": "L35",
+      "source_location": "L42",
       "_origin": "ast",
       "id": "ui_gearpanel_armor_slots",
       "community": 1,
@@ -2296,7 +2296,7 @@
       "label": "TRAVEL_SLOTS",
       "file_type": "code",
       "source_file": "src/ui/gearPanel.js",
-      "source_location": "L36",
+      "source_location": "L43",
       "_origin": "ast",
       "id": "ui_gearpanel_travel_slots",
       "community": 1,
@@ -2306,7 +2306,7 @@
       "label": "renderSlot()",
       "file_type": "code",
       "source_file": "src/ui/gearPanel.js",
-      "source_location": "L38",
+      "source_location": "L45",
       "_origin": "ast",
       "id": "ui_gearpanel_renderslot",
       "community": 1,
@@ -2316,7 +2316,7 @@
       "label": "renderGroup()",
       "file_type": "code",
       "source_file": "src/ui/gearPanel.js",
-      "source_location": "L69",
+      "source_location": "L76",
       "_origin": "ast",
       "id": "ui_gearpanel_rendergroup",
       "community": 1,
@@ -2326,7 +2326,7 @@
       "label": "attachLockListeners()",
       "file_type": "code",
       "source_file": "src/ui/gearPanel.js",
-      "source_location": "L74",
+      "source_location": "L81",
       "_origin": "ast",
       "id": "ui_gearpanel_attachlocklisteners",
       "community": 1,
@@ -2336,7 +2336,7 @@
       "label": "startBoxReview()",
       "file_type": "code",
       "source_file": "src/ui/gearPanel.js",
-      "source_location": "L93",
+      "source_location": "L100",
       "_origin": "ast",
       "id": "ui_gearpanel_startboxreview",
       "community": 1,
@@ -2346,7 +2346,7 @@
       "label": "reviewNext()",
       "file_type": "code",
       "source_file": "src/ui/gearPanel.js",
-      "source_location": "L99",
+      "source_location": "L106",
       "_origin": "ast",
       "id": "ui_gearpanel_reviewnext",
       "community": 1,
@@ -2356,7 +2356,7 @@
       "label": "initGearPanel()",
       "file_type": "code",
       "source_file": "src/ui/gearPanel.js",
-      "source_location": "L126",
+      "source_location": "L133",
       "_origin": "ast",
       "id": "ui_gearpanel_initgearpanel",
       "community": 1,
@@ -5589,9 +5589,9 @@
       "source_file": "src/ui/enemyInfoPanel.js",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_enemyinfopanel",
-      "target": "combat_enemy",
-      "confidence_score": 1.0
+      "target": "combat_enemy"
     },
     {
       "relation": "imports_from",
@@ -5869,9 +5869,9 @@
       "source_file": "src/ui/enemyInfoPanel.js",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_enemyinfopanel",
-      "target": "combat_enemy_enemy",
-      "confidence_score": 1.0
+      "target": "combat_enemy_enemy"
     },
     {
       "relation": "imports",
@@ -6983,9 +6983,9 @@
       "source_file": "src/ui/enemyInfoPanel.js",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_enemyinfopanel",
-      "target": "core_gamemanager",
-      "confidence_score": 1.0
+      "target": "core_gamemanager"
     },
     {
       "relation": "imports_from",
@@ -7005,9 +7005,9 @@
       "source_file": "src/ui/gearInfoPanel.js",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_gearinfopanel",
-      "target": "core_gamemanager",
-      "confidence_score": 1.0
+      "target": "core_gamemanager"
     },
     {
       "relation": "imports_from",
@@ -7608,9 +7608,9 @@
       "source_file": "src/ui/enemyInfoPanel.js",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_enemyinfopanel",
-      "target": "core_gamemanager_gamemanager",
-      "confidence_score": 1.0
+      "target": "core_gamemanager_gamemanager"
     },
     {
       "relation": "imports",
@@ -7630,9 +7630,9 @@
       "source_file": "src/ui/gearInfoPanel.js",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_gearinfopanel",
-      "target": "core_gamemanager_gamemanager",
-      "confidence_score": 1.0
+      "target": "core_gamemanager_gamemanager"
     },
     {
       "relation": "imports",
@@ -8943,9 +8943,9 @@
       "source_file": "src/ui/gearInfoPanel.js",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_gearinfopanel",
-      "target": "items_enchantmentdata",
-      "confidence_score": 1.0
+      "target": "items_enchantmentdata"
     },
     {
       "relation": "imports_from",
@@ -8975,9 +8975,9 @@
       "source_file": "src/ui/gearInfoPanel.js",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_gearinfopanel",
-      "target": "items_enchantmentdata_enchantments",
-      "confidence_score": 1.0
+      "target": "items_enchantmentdata_enchantments"
     },
     {
       "relation": "imports",
@@ -9062,9 +9062,9 @@
       "source_file": "src/ui/gearInfoPanel.js",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_gearinfopanel",
-      "target": "items_equipmentmanager",
-      "confidence_score": 1.0
+      "target": "items_equipmentmanager"
     },
     {
       "relation": "imports_from",
@@ -9228,9 +9228,9 @@
       "source_file": "src/ui/gearInfoPanel.js",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_gearinfopanel",
-      "target": "items_equipmentmanager_equipmentmanager",
-      "confidence_score": 1.0
+      "target": "items_equipmentmanager_equipmentmanager"
     },
     {
       "relation": "imports",
@@ -9326,9 +9326,9 @@
       "source_file": "src/quests/questManager.js",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "quests_questmanager",
-      "target": "items_itembox",
-      "confidence_score": 1.0
+      "target": "items_itembox"
     },
     {
       "relation": "imports_from",
@@ -9348,9 +9348,9 @@
       "source_file": "src/ui/anvilButton.js",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_anvilbutton",
-      "target": "items_itembox",
-      "confidence_score": 1.0
+      "target": "items_itembox"
     },
     {
       "relation": "imports_from",
@@ -9359,9 +9359,9 @@
       "source_file": "src/ui/autoForge.js",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_autoforge",
-      "target": "items_itembox",
-      "confidence_score": 1.0
+      "target": "items_itembox"
     },
     {
       "relation": "imports_from",
@@ -9472,9 +9472,9 @@
       "source_file": "src/quests/questManager.js",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "quests_questmanager",
-      "target": "items_itembox_itembox",
-      "confidence_score": 1.0
+      "target": "items_itembox_itembox"
     },
     {
       "relation": "imports",
@@ -9494,9 +9494,9 @@
       "source_file": "src/ui/anvilButton.js",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_anvilbutton",
-      "target": "items_itembox_itembox",
-      "confidence_score": 1.0
+      "target": "items_itembox_itembox"
     },
     {
       "relation": "imports",
@@ -9505,9 +9505,9 @@
       "source_file": "src/ui/autoForge.js",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_autoforge",
-      "target": "items_itembox_itembox",
-      "confidence_score": 1.0
+      "target": "items_itembox_itembox"
     },
     {
       "relation": "imports",
@@ -10063,9 +10063,9 @@
       "source_file": "src/ui/gearInfoPanel.js",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_gearinfopanel",
-      "target": "items_itemiconlibrary",
-      "confidence_score": 1.0
+      "target": "items_itemiconlibrary"
     },
     {
       "relation": "imports_from",
@@ -10085,9 +10085,9 @@
       "source_file": "src/ui/gearInfoPanel.js",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_gearinfopanel",
-      "target": "items_itemiconlibrary_itemicons",
-      "confidence_score": 1.0
+      "target": "items_itemiconlibrary_itemicons"
     },
     {
       "relation": "imports",
@@ -10304,9 +10304,9 @@
       "source_file": "src/main.js",
       "source_location": "L31",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_main",
-      "target": "ui_enemyinfopanel",
-      "confidence_score": 1.0
+      "target": "ui_enemyinfopanel"
     },
     {
       "relation": "imports",
@@ -10315,9 +10315,9 @@
       "source_file": "src/main.js",
       "source_location": "L31",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_main",
-      "target": "ui_enemyinfopanel_initenemyinfopanel",
-      "confidence_score": 1.0
+      "target": "ui_enemyinfopanel_initenemyinfopanel"
     },
     {
       "relation": "imports_from",
@@ -10348,9 +10348,9 @@
       "source_file": "src/main.js",
       "source_location": "L30",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_main",
-      "target": "ui_gearinfopanel",
-      "confidence_score": 1.0
+      "target": "ui_gearinfopanel"
     },
     {
       "relation": "imports",
@@ -10359,9 +10359,9 @@
       "source_file": "src/main.js",
       "source_location": "L30",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_main",
-      "target": "ui_gearinfopanel_initgearinfopanel",
-      "confidence_score": 1.0
+      "target": "ui_gearinfopanel_initgearinfopanel"
     },
     {
       "relation": "imports_from",
@@ -11567,9 +11567,9 @@
       "source_file": "src/ui/enemyInfoPanel.js",
       "source_location": "L33",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_enemyinfopanel",
-      "target": "ui_enemyinfopanel_initenemyinfopanel",
-      "confidence_score": 1.0
+      "target": "ui_enemyinfopanel_initenemyinfopanel"
     },
     {
       "relation": "contains",
@@ -11577,9 +11577,9 @@
       "source_file": "src/ui/enemyInfoPanel.js",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_enemyinfopanel",
-      "target": "ui_enemyinfopanel_render",
-      "confidence_score": 1.0
+      "target": "ui_enemyinfopanel_render"
     },
     {
       "relation": "calls",
@@ -11588,9 +11588,9 @@
       "source_file": "src/ui/enemyInfoPanel.js",
       "source_location": "L36",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_enemyinfopanel_initenemyinfopanel",
-      "target": "ui_enemyinfopanel_render",
-      "confidence_score": 1.0
+      "target": "ui_enemyinfopanel_render"
     },
     {
       "relation": "contains",
@@ -11700,9 +11700,9 @@
       "source_file": "src/ui/gearInfoPanel.js",
       "source_location": "L17",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_gearinfopanel",
-      "target": "ui_gearinfopanel_encheffect",
-      "confidence_score": 1.0
+      "target": "ui_gearinfopanel_encheffect"
     },
     {
       "relation": "contains",
@@ -11710,9 +11710,9 @@
       "source_file": "src/ui/gearInfoPanel.js",
       "source_location": "L71",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_gearinfopanel",
-      "target": "ui_gearinfopanel_initgearinfopanel",
-      "confidence_score": 1.0
+      "target": "ui_gearinfopanel_initgearinfopanel"
     },
     {
       "relation": "contains",
@@ -11720,9 +11720,9 @@
       "source_file": "src/ui/gearInfoPanel.js",
       "source_location": "L58",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_gearinfopanel",
-      "target": "ui_gearinfopanel_opengearinfopopup",
-      "confidence_score": 1.0
+      "target": "ui_gearinfopanel_opengearinfopopup"
     },
     {
       "relation": "contains",
@@ -11730,9 +11730,9 @@
       "source_file": "src/ui/gearInfoPanel.js",
       "source_location": "L26",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_gearinfopanel",
-      "target": "ui_gearinfopanel_render",
-      "confidence_score": 1.0
+      "target": "ui_gearinfopanel_render"
     },
     {
       "relation": "contains",
@@ -11740,9 +11740,9 @@
       "source_file": "src/ui/gearInfoPanel.js",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_gearinfopanel",
-      "target": "ui_gearinfopanel_slot_labels",
-      "confidence_score": 1.0
+      "target": "ui_gearinfopanel_slot_labels"
     },
     {
       "relation": "contains",
@@ -11750,9 +11750,9 @@
       "source_file": "src/ui/gearInfoPanel.js",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_gearinfopanel",
-      "target": "ui_gearinfopanel_stat_label",
-      "confidence_score": 1.0
+      "target": "ui_gearinfopanel_stat_label"
     },
     {
       "relation": "imports_from",
@@ -11761,9 +11761,9 @@
       "source_file": "src/ui/gearPanel.js",
       "source_location": "L8",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_gearpanel",
-      "target": "ui_gearinfopanel",
-      "confidence_score": 1.0
+      "target": "ui_gearinfopanel"
     },
     {
       "relation": "calls",
@@ -11772,9 +11772,9 @@
       "source_file": "src/ui/gearInfoPanel.js",
       "source_location": "L44",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_gearinfopanel_render",
-      "target": "ui_gearinfopanel_encheffect",
-      "confidence_score": 1.0
+      "target": "ui_gearinfopanel_encheffect"
     },
     {
       "relation": "calls",
@@ -11783,9 +11783,9 @@
       "source_file": "src/ui/gearInfoPanel.js",
       "source_location": "L68",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_gearinfopanel_opengearinfopopup",
-      "target": "ui_gearinfopanel_render",
-      "confidence_score": 1.0
+      "target": "ui_gearinfopanel_render"
     },
     {
       "relation": "calls",
@@ -11805,9 +11805,9 @@
       "source_file": "src/ui/gearPanel.js",
       "source_location": "L8",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_gearpanel",
-      "target": "ui_gearinfopanel_opengearinfopopup",
-      "confidence_score": 1.0
+      "target": "ui_gearinfopanel_opengearinfopopup"
     },
     {
       "relation": "contains",
@@ -11835,9 +11835,9 @@
       "source_file": "src/ui/gearPanel.js",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_gearpanel",
-      "target": "ui_gearpanel_help_content",
-      "confidence_score": 1.0
+      "target": "ui_gearpanel_help_content"
     },
     {
       "relation": "contains",
@@ -11845,9 +11845,9 @@
       "source_file": "src/ui/gearPanel.js",
       "source_location": "L24",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_gearpanel",
-      "target": "ui_gearpanel_hidegearhelp",
-      "confidence_score": 1.0
+      "target": "ui_gearpanel_hidegearhelp"
     },
     {
       "relation": "contains",
@@ -11885,9 +11885,9 @@
       "source_file": "src/ui/gearPanel.js",
       "source_location": "L99",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_gearpanel",
-      "target": "ui_gearpanel_reviewnext",
-      "confidence_score": 1.0
+      "target": "ui_gearpanel_reviewnext"
     },
     {
       "relation": "contains",
@@ -11895,9 +11895,9 @@
       "source_file": "src/ui/gearPanel.js",
       "source_location": "L15",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_gearpanel",
-      "target": "ui_gearpanel_showgearhelp",
-      "confidence_score": 1.0
+      "target": "ui_gearpanel_showgearhelp"
     },
     {
       "relation": "contains",
@@ -11915,9 +11915,9 @@
       "source_file": "src/ui/gearPanel.js",
       "source_location": "L93",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_gearpanel",
-      "target": "ui_gearpanel_startboxreview",
-      "confidence_score": 1.0
+      "target": "ui_gearpanel_startboxreview"
     },
     {
       "relation": "contains",
@@ -11979,9 +11979,9 @@
       "source_file": "src/ui/gearPanel.js",
       "source_location": "L96",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_gearpanel_startboxreview",
-      "target": "ui_gearpanel_reviewnext",
-      "confidence_score": 1.0
+      "target": "ui_gearpanel_reviewnext"
     },
     {
       "relation": "references",
@@ -14677,5 +14677,5 @@
       "source_file": "index.html"
     }
   ],
-  "built_at_commit": "cba587493e8821c352fb2d720619ad0ada50b9ba"
+  "built_at_commit": "b1efb6bc0aeb52cbe80c36e3865f3a5c43c72b25"
 }

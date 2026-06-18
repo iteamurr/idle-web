@@ -135,8 +135,8 @@
     "semantic_hash": "5c248347f04d424656a3e2c28a198c14"
   },
   "src/ui/gearPanel.js": {
-    "mtime": 1781805456.340686,
-    "ast_hash": "4461d414be435edf41756318351a53ac",
+    "mtime": 1781805960.0394495,
+    "ast_hash": "28d085e8ccc36ecfb137a2ea2556148f",
     "semantic_hash": ""
   },
   "src/ui/lockpickPanel.js": {
@@ -265,8 +265,8 @@
     "semantic_hash": "79f6c06d1b86fee792c909837f6fc9ee"
   },
   "index.html": {
-    "mtime": 1781805469.5733514,
-    "ast_hash": "386dec7e9c5a4398074b4afdbb40a816",
+    "mtime": 1781805834.85607,
+    "ast_hash": "5dc92705040556d3e8a70cf3c6780e07",
     "semantic_hash": ""
   },
   "prototype_full_ui.html": {
