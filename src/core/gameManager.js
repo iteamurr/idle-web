@@ -44,7 +44,7 @@ class GameManager {
   }
 
   get canPrestige() {
-    return this.maxWave >= this.prestigeThreshold
+    return this.wave >= this.prestigeThreshold
   }
 
   get scrapMultiplier() {
