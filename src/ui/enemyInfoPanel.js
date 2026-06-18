@@ -31,7 +31,6 @@ function render() {
 }
 
 export function initEnemyInfoPanel() {
-  gameManager.onWaveChanged.push(render)
-  gameManager.onEnemyKilled.push(render)
+  gameManager.onEnemySpawned.push(render)
   render()
 }

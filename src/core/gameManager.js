@@ -23,6 +23,7 @@ class GameManager {
     this.onEquipChanged = []
     this.onFarmModeChanged = []
     this.onChestKilled = []
+    this.onEnemySpawned = []
     this.lockpicks = 3
     this.onLockpicksChanged = []
     this.onTokensChanged = []
@@ -103,6 +104,10 @@ class GameManager {
     this.killStreak++
     this._emit(this.onStreakChanged, this.killStreak)
     this._emit(this.onEnemyKilled, this.wave, scrapsEarned)
+  }
+
+  fireEnemySpawned() {
+    this._emit(this.onEnemySpawned)
   }
 
   fireItemForged() {

@@ -57,6 +57,7 @@ class Enemy {
     this._emit(this.onHpChanged, this.hp, this.maxHp)
     this._startAttackLoop()
     this._startRegenTick()
+    gameManager.fireEnemySpawned()
   }
 
   spawnChest(wave) {
@@ -69,6 +70,7 @@ class Enemy {
     this.attack = 0
     this.hp = this.maxHp
     this._emit(this.onHpChanged, this.hp, this.maxHp)
+    gameManager.fireEnemySpawned()
   }
 
   spawnBoss(wave) {
@@ -81,6 +83,7 @@ class Enemy {
     this.attack = Math.round(baseAtk * 1.5)
     this.hp = this.maxHp
     this._emit(this.onHpChanged, this.hp, this.maxHp)
+    gameManager.fireEnemySpawned()
     this._startAttackLoop()
   }
 
