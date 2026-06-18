@@ -129,7 +129,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "combat_enemy",
-      "community": 0,
+      "community": 12,
       "norm_label": "enemy.js"
     },
     {
@@ -139,7 +139,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "combat_enemy_enemy_sprites",
-      "community": 0,
+      "community": 12,
       "norm_label": "enemy_sprites"
     },
     {
@@ -149,7 +149,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "combat_enemy_enemy_names",
-      "community": 0,
+      "community": 12,
       "norm_label": "enemy_names"
     },
     {
@@ -159,7 +159,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "combat_enemy_boss_sprites",
-      "community": 0,
+      "community": 12,
       "norm_label": "boss_sprites"
     },
     {
@@ -169,7 +169,7 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "combat_enemy_boss_names",
-      "community": 0,
+      "community": 12,
       "norm_label": "boss_names"
     },
     {
@@ -179,7 +179,7 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "combat_enemy_affixes",
-      "community": 0,
+      "community": 12,
       "norm_label": "affixes"
     },
     {
@@ -216,7 +216,7 @@
       "label": ".spawnForWave()",
       "file_type": "code",
       "source_file": "src/combat/enemy.js",
-      "source_location": "L40",
+      "source_location": "L41",
       "_origin": "ast",
       "id": "combat_enemy_enemy_spawnforwave",
       "community": 11,
@@ -226,7 +226,7 @@
       "label": ".spawnChest()",
       "file_type": "code",
       "source_file": "src/combat/enemy.js",
-      "source_location": "L61",
+      "source_location": "L62",
       "_origin": "ast",
       "id": "combat_enemy_enemy_spawnchest",
       "community": 11,
@@ -236,7 +236,7 @@
       "label": ".spawnBoss()",
       "file_type": "code",
       "source_file": "src/combat/enemy.js",
-      "source_location": "L73",
+      "source_location": "L74",
       "_origin": "ast",
       "id": "combat_enemy_enemy_spawnboss",
       "community": 11,
@@ -246,7 +246,7 @@
       "label": ".retryWave()",
       "file_type": "code",
       "source_file": "src/combat/enemy.js",
-      "source_location": "L86",
+      "source_location": "L87",
       "_origin": "ast",
       "id": "combat_enemy_enemy_retrywave",
       "community": 11,
@@ -256,7 +256,7 @@
       "label": ".travelToWave()",
       "file_type": "code",
       "source_file": "src/combat/enemy.js",
-      "source_location": "L90",
+      "source_location": "L91",
       "_origin": "ast",
       "id": "combat_enemy_enemy_traveltowave",
       "community": 11,
@@ -266,7 +266,7 @@
       "label": ".takeDamage()",
       "file_type": "code",
       "source_file": "src/combat/enemy.js",
-      "source_location": "L99",
+      "source_location": "L100",
       "_origin": "ast",
       "id": "combat_enemy_enemy_takedamage",
       "community": 11,
@@ -276,7 +276,7 @@
       "label": ".sprite()",
       "file_type": "code",
       "source_file": "src/combat/enemy.js",
-      "source_location": "L106",
+      "source_location": "L107",
       "_origin": "ast",
       "id": "combat_enemy_enemy_sprite",
       "community": 11,
@@ -286,7 +286,7 @@
       "label": ".name()",
       "file_type": "code",
       "source_file": "src/combat/enemy.js",
-      "source_location": "L115",
+      "source_location": "L116",
       "_origin": "ast",
       "id": "combat_enemy_enemy_name",
       "community": 11,
@@ -296,7 +296,7 @@
       "label": "._die()",
       "file_type": "code",
       "source_file": "src/combat/enemy.js",
-      "source_location": "L124",
+      "source_location": "L125",
       "_origin": "ast",
       "id": "combat_enemy_enemy_die",
       "community": 11,
@@ -306,7 +306,7 @@
       "label": ".spawnNext()",
       "file_type": "code",
       "source_file": "src/combat/enemy.js",
-      "source_location": "L166",
+      "source_location": "L167",
       "_origin": "ast",
       "id": "combat_enemy_enemy_spawnnext",
       "community": 11,
@@ -316,7 +316,7 @@
       "label": "._startAttackLoop()",
       "file_type": "code",
       "source_file": "src/combat/enemy.js",
-      "source_location": "L178",
+      "source_location": "L179",
       "_origin": "ast",
       "id": "combat_enemy_enemy_startattackloop",
       "community": 11,
@@ -326,7 +326,7 @@
       "label": "._stopAttackLoop()",
       "file_type": "code",
       "source_file": "src/combat/enemy.js",
-      "source_location": "L189",
+      "source_location": "L190",
       "_origin": "ast",
       "id": "combat_enemy_enemy_stopattackloop",
       "community": 11,
@@ -336,7 +336,7 @@
       "label": "._startRegenTick()",
       "file_type": "code",
       "source_file": "src/combat/enemy.js",
-      "source_location": "L196",
+      "source_location": "L197",
       "_origin": "ast",
       "id": "combat_enemy_enemy_startregentick",
       "community": 11,
@@ -346,7 +346,7 @@
       "label": "._stopRegenTick()",
       "file_type": "code",
       "source_file": "src/combat/enemy.js",
-      "source_location": "L208",
+      "source_location": "L209",
       "_origin": "ast",
       "id": "combat_enemy_enemy_stopregentick",
       "community": 11,
@@ -356,7 +356,7 @@
       "label": "._emit()",
       "file_type": "code",
       "source_file": "src/combat/enemy.js",
-      "source_location": "L215",
+      "source_location": "L216",
       "_origin": "ast",
       "id": "combat_enemy_enemy_emit",
       "community": 11,
@@ -369,7 +369,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "combat_hero",
-      "community": 0,
+      "community": 12,
       "norm_label": "hero.js"
     },
     {
@@ -469,7 +469,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "combat_heroautoattack",
-      "community": 0,
+      "community": 12,
       "norm_label": "heroautoattack.js"
     },
     {
@@ -479,7 +479,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "combat_heroautoattack_heroautoattack",
-      "community": 13,
+      "community": 12,
       "norm_label": "heroautoattack"
     },
     {
@@ -489,7 +489,7 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "combat_heroautoattack_heroautoattack_constructor",
-      "community": 13,
+      "community": 12,
       "norm_label": ".constructor()"
     },
     {
@@ -499,7 +499,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "combat_heroautoattack_heroautoattack_setenemy",
-      "community": 13,
+      "community": 12,
       "norm_label": ".setenemy()"
     },
     {
@@ -509,7 +509,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "combat_heroautoattack_heroautoattack_interval",
-      "community": 13,
+      "community": 12,
       "norm_label": "._interval()"
     },
     {
@@ -519,7 +519,7 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "combat_heroautoattack_heroautoattack_start",
-      "community": 13,
+      "community": 12,
       "norm_label": ".start()"
     },
     {
@@ -529,7 +529,7 @@
       "source_location": "L34",
       "_origin": "ast",
       "id": "combat_heroautoattack_heroautoattack_tick",
-      "community": 13,
+      "community": 12,
       "norm_label": "._tick()"
     },
     {
@@ -849,7 +849,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "core_savemanager",
-      "community": 9,
+      "community": 6,
       "norm_label": "savemanager.js"
     },
     {
@@ -859,7 +859,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "core_savemanager_snapshot",
-      "community": 9,
+      "community": 6,
       "norm_label": "snapshot()"
     },
     {
@@ -869,7 +869,7 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "core_savemanager_save",
-      "community": 9,
+      "community": 6,
       "norm_label": "save()"
     },
     {
@@ -879,7 +879,7 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "core_savemanager_schedulesave",
-      "community": 9,
+      "community": 6,
       "norm_label": "schedulesave()"
     },
     {
@@ -889,7 +889,7 @@
       "source_location": "L40",
       "_origin": "ast",
       "id": "core_savemanager_load",
-      "community": 9,
+      "community": 6,
       "norm_label": "load()"
     },
     {
@@ -899,7 +899,7 @@
       "source_location": "L81",
       "_origin": "ast",
       "id": "core_savemanager_startautosave",
-      "community": 9,
+      "community": 6,
       "norm_label": "startautosave()"
     },
     {
@@ -909,7 +909,7 @@
       "source_location": "L92",
       "_origin": "ast",
       "id": "core_savemanager_clear",
-      "community": 9,
+      "community": 6,
       "norm_label": "clear()"
     },
     {
@@ -929,7 +929,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "core_speedmanager",
-      "community": 0,
+      "community": 12,
       "norm_label": "speedmanager.js"
     },
     {
@@ -939,7 +939,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "core_speedmanager_speedmanager",
-      "community": 0,
+      "community": 12,
       "norm_label": "speedmanager"
     },
     {
@@ -949,7 +949,7 @@
       "source_location": "L2",
       "_origin": "ast",
       "id": "core_speedmanager_speedmanager_constructor",
-      "community": 0,
+      "community": 12,
       "norm_label": ".constructor()"
     },
     {
@@ -1379,7 +1379,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "items_itembox",
-      "community": 5,
+      "community": 0,
       "norm_label": "itembox.js"
     },
     {
@@ -1389,7 +1389,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "items_itembox_itembox",
-      "community": 5,
+      "community": 0,
       "norm_label": "itembox"
     },
     {
@@ -1399,7 +1399,7 @@
       "source_location": "L2",
       "_origin": "ast",
       "id": "items_itembox_itembox_constructor",
-      "community": 5,
+      "community": 0,
       "norm_label": ".constructor()"
     },
     {
@@ -1409,7 +1409,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "items_itembox_itembox_add",
-      "community": 5,
+      "community": 0,
       "norm_label": ".add()"
     },
     {
@@ -1419,7 +1419,7 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "items_itembox_itembox_get",
-      "community": 5,
+      "community": 0,
       "norm_label": ".get()"
     },
     {
@@ -1429,7 +1429,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "items_itembox_itembox_remove",
-      "community": 5,
+      "community": 0,
       "norm_label": ".remove()"
     },
     {
@@ -1439,7 +1439,7 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "items_itembox_itembox_getall",
-      "community": 5,
+      "community": 0,
       "norm_label": ".getall()"
     },
     {
@@ -1449,7 +1449,7 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "items_itembox_itembox_clearall",
-      "community": 5,
+      "community": 0,
       "norm_label": ".clearall()"
     },
     {
@@ -1459,7 +1459,7 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "items_itembox_itembox_emit",
-      "community": 5,
+      "community": 0,
       "norm_label": "._emit()"
     },
     {
@@ -1469,7 +1469,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "items_itemdata",
-      "community": 1,
+      "community": 0,
       "norm_label": "itemdata.js"
     },
     {
@@ -1479,7 +1479,7 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "items_itemdata_itemtier",
-      "community": 1,
+      "community": 0,
       "norm_label": "itemtier"
     },
     {
@@ -1489,7 +1489,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "items_itemdata_itemtype",
-      "community": 1,
+      "community": 0,
       "norm_label": "itemtype"
     },
     {
@@ -1499,7 +1499,7 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "items_itemdata_getitemgroup",
-      "community": 1,
+      "community": 0,
       "norm_label": "getitemgroup()"
     },
     {
@@ -1509,7 +1509,7 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "items_itemdata_stat_ranges",
-      "community": 1,
+      "community": 0,
       "norm_label": "stat_ranges"
     },
     {
@@ -1519,7 +1519,7 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "items_itemdata_item_names",
-      "community": 1,
+      "community": 0,
       "norm_label": "item_names"
     },
     {
@@ -1529,7 +1529,7 @@
       "source_location": "L43",
       "_origin": "ast",
       "id": "items_itemdata_gettierforwave",
-      "community": 10,
+      "community": 0,
       "norm_label": "gettierforwave()"
     },
     {
@@ -1539,7 +1539,7 @@
       "source_location": "L51",
       "_origin": "ast",
       "id": "items_itemdata_randint",
-      "community": 1,
+      "community": 0,
       "norm_label": "randint()"
     },
     {
@@ -1549,7 +1549,7 @@
       "source_location": "L55",
       "_origin": "ast",
       "id": "items_itemdata_getstatkey",
-      "community": 1,
+      "community": 0,
       "norm_label": "getstatkey()"
     },
     {
@@ -1559,7 +1559,7 @@
       "source_location": "L63",
       "_origin": "ast",
       "id": "items_itemdata_generate",
-      "community": 1,
+      "community": 0,
       "norm_label": "generate()"
     },
     {
@@ -1569,7 +1569,7 @@
       "source_location": "L78",
       "_origin": "ast",
       "id": "items_itemdata_generaterandom",
-      "community": 10,
+      "community": 0,
       "norm_label": "generaterandom()"
     },
     {
@@ -1609,17 +1609,17 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main",
-      "community": 0,
+      "community": 4,
       "norm_label": "main.js"
     },
     {
       "label": "tabs",
       "file_type": "code",
       "source_file": "src/main.js",
-      "source_location": "L43",
+      "source_location": "L45",
       "_origin": "ast",
       "id": "src_main_tabs",
-      "community": 0,
+      "community": 4,
       "norm_label": "tabs"
     },
     {
@@ -1629,7 +1629,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "quests_questdefinitions",
-      "community": 1,
+      "community": 0,
       "norm_label": "questdefinitions.js"
     },
     {
@@ -1639,7 +1639,7 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "quests_questdefinitions_quest_chains",
-      "community": 1,
+      "community": 0,
       "norm_label": "quest_chains"
     },
     {
@@ -1649,127 +1649,127 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "quests_questmanager",
-      "community": 1,
+      "community": 0,
       "norm_label": "questmanager.js"
     },
     {
       "label": "QuestManager",
       "file_type": "code",
       "source_file": "src/quests/questManager.js",
-      "source_location": "L6",
+      "source_location": "L7",
       "_origin": "ast",
       "id": "quests_questmanager_questmanager",
-      "community": 4,
+      "community": 6,
       "norm_label": "questmanager"
     },
     {
       "label": ".constructor()",
       "file_type": "code",
       "source_file": "src/quests/questManager.js",
-      "source_location": "L7",
+      "source_location": "L8",
       "_origin": "ast",
       "id": "quests_questmanager_questmanager_constructor",
-      "community": 4,
+      "community": 6,
       "norm_label": ".constructor()"
     },
     {
       "label": ".init()",
       "file_type": "code",
       "source_file": "src/quests/questManager.js",
-      "source_location": "L15",
+      "source_location": "L16",
       "_origin": "ast",
       "id": "quests_questmanager_questmanager_init",
-      "community": 4,
+      "community": 6,
       "norm_label": ".init()"
     },
     {
       "label": "._resolveStep()",
       "file_type": "code",
       "source_file": "src/quests/questManager.js",
-      "source_location": "L36",
+      "source_location": "L37",
       "_origin": "ast",
       "id": "quests_questmanager_questmanager_resolvestep",
-      "community": 4,
+      "community": 6,
       "norm_label": "._resolvestep()"
     },
     {
       "label": "._computeInfiniteStep()",
       "file_type": "code",
       "source_file": "src/quests/questManager.js",
-      "source_location": "L42",
+      "source_location": "L43",
       "_origin": "ast",
       "id": "quests_questmanager_questmanager_computeinfinitestep",
-      "community": 4,
+      "community": 6,
       "norm_label": "._computeinfinitestep()"
     },
     {
       "label": ".getActiveQuests()",
       "file_type": "code",
       "source_file": "src/quests/questManager.js",
-      "source_location": "L59",
+      "source_location": "L60",
       "_origin": "ast",
       "id": "quests_questmanager_questmanager_getactivequests",
-      "community": 4,
+      "community": 6,
       "norm_label": ".getactivequests()"
     },
     {
       "label": ".claim()",
       "file_type": "code",
       "source_file": "src/quests/questManager.js",
-      "source_location": "L80",
+      "source_location": "L81",
       "_origin": "ast",
       "id": "quests_questmanager_questmanager_claim",
-      "community": 4,
+      "community": 6,
       "norm_label": ".claim()"
     },
     {
       "label": ".getSerializableState()",
       "file_type": "code",
       "source_file": "src/quests/questManager.js",
-      "source_location": "L101",
+      "source_location": "L102",
       "_origin": "ast",
       "id": "quests_questmanager_questmanager_getserializablestate",
-      "community": 4,
+      "community": 6,
       "norm_label": ".getserializablestate()"
     },
     {
       "label": ".loadState()",
       "file_type": "code",
       "source_file": "src/quests/questManager.js",
-      "source_location": "L109",
+      "source_location": "L110",
       "_origin": "ast",
       "id": "quests_questmanager_questmanager_loadstate",
-      "community": 4,
+      "community": 6,
       "norm_label": ".loadstate()"
     },
     {
       "label": "._getProgress()",
       "file_type": "code",
       "source_file": "src/quests/questManager.js",
-      "source_location": "L118",
+      "source_location": "L119",
       "_origin": "ast",
       "id": "quests_questmanager_questmanager_getprogress",
-      "community": 4,
+      "community": 6,
       "norm_label": "._getprogress()"
     },
     {
       "label": "._checkProgress()",
       "file_type": "code",
       "source_file": "src/quests/questManager.js",
-      "source_location": "L126",
+      "source_location": "L127",
       "_origin": "ast",
       "id": "quests_questmanager_questmanager_checkprogress",
-      "community": 4,
+      "community": 6,
       "norm_label": "._checkprogress()"
     },
     {
       "label": "._emit()",
       "file_type": "code",
       "source_file": "src/quests/questManager.js",
-      "source_location": "L128",
+      "source_location": "L129",
       "_origin": "ast",
       "id": "quests_questmanager_questmanager_emit",
-      "community": 4,
+      "community": 6,
       "norm_label": "._emit()"
     },
     {
@@ -1779,7 +1779,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "ui_adminpanel",
-      "community": 0,
+      "community": 12,
       "norm_label": "adminpanel.js"
     },
     {
@@ -1789,7 +1789,7 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "ui_adminpanel_applyspeed",
-      "community": 0,
+      "community": 12,
       "norm_label": "applyspeed()"
     },
     {
@@ -1799,7 +1799,7 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "ui_adminpanel_initadminpanel",
-      "community": 0,
+      "community": 12,
       "norm_label": "initadminpanel()"
     },
     {
@@ -1809,14 +1809,14 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "ui_anvilbutton",
-      "community": 1,
+      "community": 0,
       "norm_label": "anvilbutton.js"
     },
     {
       "label": "initAnvilButton()",
       "file_type": "code",
       "source_file": "src/ui/anvilButton.js",
-      "source_location": "L6",
+      "source_location": "L7",
       "_origin": "ast",
       "id": "ui_anvilbutton_initanvilbutton",
       "community": 1,
@@ -1829,7 +1829,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "ui_ascendbutton",
-      "community": 0,
+      "community": 4,
       "norm_label": "ascendbutton.js"
     },
     {
@@ -1839,7 +1839,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "ui_ascendbutton_initascendbutton",
-      "community": 0,
+      "community": 4,
       "norm_label": "initascendbutton()"
     },
     {
@@ -1856,7 +1856,7 @@
       "label": "AutoForge",
       "file_type": "code",
       "source_file": "src/ui/autoForge.js",
-      "source_location": "L10",
+      "source_location": "L11",
       "_origin": "ast",
       "id": "ui_autoforge_autoforge",
       "community": 10,
@@ -1866,7 +1866,7 @@
       "label": ".constructor()",
       "file_type": "code",
       "source_file": "src/ui/autoForge.js",
-      "source_location": "L11",
+      "source_location": "L12",
       "_origin": "ast",
       "id": "ui_autoforge_autoforge_constructor",
       "community": 10,
@@ -1876,7 +1876,7 @@
       "label": ".enabled()",
       "file_type": "code",
       "source_file": "src/ui/autoForge.js",
-      "source_location": "L23",
+      "source_location": "L22",
       "_origin": "ast",
       "id": "ui_autoforge_autoforge_enabled",
       "community": 10,
@@ -1886,7 +1886,7 @@
       "label": "._overlayOpen()",
       "file_type": "code",
       "source_file": "src/ui/autoForge.js",
-      "source_location": "L25",
+      "source_location": "L24",
       "_origin": "ast",
       "id": "ui_autoforge_autoforge_overlayopen",
       "community": 10,
@@ -1896,27 +1896,17 @@
       "label": "._shouldDiscard()",
       "file_type": "code",
       "source_file": "src/ui/autoForge.js",
-      "source_location": "L30",
+      "source_location": "L29",
       "_origin": "ast",
       "id": "ui_autoforge_autoforge_shoulddiscard",
       "community": 10,
       "norm_label": "._shoulddiscard()"
     },
     {
-      "label": "._addToQueue()",
-      "file_type": "code",
-      "source_file": "src/ui/autoForge.js",
-      "source_location": "L38",
-      "_origin": "ast",
-      "id": "ui_autoforge_autoforge_addtoqueue",
-      "community": 10,
-      "norm_label": "._addtoqueue()"
-    },
-    {
       "label": "._updateReviewBtn()",
       "file_type": "code",
       "source_file": "src/ui/autoForge.js",
-      "source_location": "L46",
+      "source_location": "L37",
       "_origin": "ast",
       "id": "ui_autoforge_autoforge_updatereviewbtn",
       "community": 10,
@@ -1926,7 +1916,7 @@
       "label": "._startTimer()",
       "file_type": "code",
       "source_file": "src/ui/autoForge.js",
-      "source_location": "L54",
+      "source_location": "L45",
       "_origin": "ast",
       "id": "ui_autoforge_autoforge_starttimer",
       "community": 10,
@@ -1936,7 +1926,7 @@
       "label": "._cancelTimer()",
       "file_type": "code",
       "source_file": "src/ui/autoForge.js",
-      "source_location": "L68",
+      "source_location": "L59",
       "_origin": "ast",
       "id": "ui_autoforge_autoforge_canceltimer",
       "community": 10,
@@ -1946,7 +1936,7 @@
       "label": "._forge()",
       "file_type": "code",
       "source_file": "src/ui/autoForge.js",
-      "source_location": "L75",
+      "source_location": "L66",
       "_origin": "ast",
       "id": "ui_autoforge_autoforge_forge",
       "community": 10,
@@ -1956,7 +1946,7 @@
       "label": "._tryForge()",
       "file_type": "code",
       "source_file": "src/ui/autoForge.js",
-      "source_location": "L83",
+      "source_location": "L74",
       "_origin": "ast",
       "id": "ui_autoforge_autoforge_tryforge",
       "community": 10,
@@ -1966,37 +1956,17 @@
       "label": "._disable()",
       "file_type": "code",
       "source_file": "src/ui/autoForge.js",
-      "source_location": "L92",
+      "source_location": "L83",
       "_origin": "ast",
       "id": "ui_autoforge_autoforge_disable",
       "community": 10,
       "norm_label": "._disable()"
     },
     {
-      "label": "._startReview()",
-      "file_type": "code",
-      "source_file": "src/ui/autoForge.js",
-      "source_location": "L99",
-      "_origin": "ast",
-      "id": "ui_autoforge_autoforge_startreview",
-      "community": 10,
-      "norm_label": "._startreview()"
-    },
-    {
-      "label": "._reviewNext()",
-      "file_type": "code",
-      "source_file": "src/ui/autoForge.js",
-      "source_location": "L107",
-      "_origin": "ast",
-      "id": "ui_autoforge_autoforge_reviewnext",
-      "community": 10,
-      "norm_label": "._reviewnext()"
-    },
-    {
       "label": ".reset()",
       "file_type": "code",
       "source_file": "src/ui/autoForge.js",
-      "source_location": "L130",
+      "source_location": "L90",
       "_origin": "ast",
       "id": "ui_autoforge_autoforge_reset",
       "community": 10,
@@ -2006,7 +1976,7 @@
       "label": ".restartIfRunning()",
       "file_type": "code",
       "source_file": "src/ui/autoForge.js",
-      "source_location": "L137",
+      "source_location": "L95",
       "_origin": "ast",
       "id": "ui_autoforge_autoforge_restartifrunning",
       "community": 10,
@@ -2016,7 +1986,7 @@
       "label": ".init()",
       "file_type": "code",
       "source_file": "src/ui/autoForge.js",
-      "source_location": "L143",
+      "source_location": "L101",
       "_origin": "ast",
       "id": "ui_autoforge_autoforge_init",
       "community": 10,
@@ -2026,10 +1996,10 @@
       "label": "initAutoForge()",
       "file_type": "code",
       "source_file": "src/ui/autoForge.js",
-      "source_location": "L171",
+      "source_location": "L128",
       "_origin": "ast",
       "id": "ui_autoforge_initautoforge",
-      "community": 0,
+      "community": 10,
       "norm_label": "initautoforge()"
     },
     {
@@ -2039,7 +2009,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "ui_autoforgesettings",
-      "community": 0,
+      "community": 4,
       "norm_label": "autoforgesettings.js"
     },
     {
@@ -2049,7 +2019,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "ui_autoforgesettings_autoforgesettings",
-      "community": 0,
+      "community": 10,
       "norm_label": "autoforgesettings"
     },
     {
@@ -2059,7 +2029,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "ui_autoforgesettings_initautoforgesettings",
-      "community": 0,
+      "community": 4,
       "norm_label": "initautoforgesettings()"
     },
     {
@@ -2069,7 +2039,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "ui_bosschallengebutton",
-      "community": 0,
+      "community": 4,
       "norm_label": "bosschallengebutton.js"
     },
     {
@@ -2079,7 +2049,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "ui_bosschallengebutton_initbosschallengebutton",
-      "community": 0,
+      "community": 4,
       "norm_label": "initbosschallengebutton()"
     },
     {
@@ -2089,7 +2059,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "ui_combatdisplay",
-      "community": 0,
+      "community": 12,
       "norm_label": "combatdisplay.js"
     },
     {
@@ -2099,8 +2069,38 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "ui_combatdisplay_initcombatdisplay",
-      "community": 34,
+      "community": 4,
       "norm_label": "initcombatdisplay()"
+    },
+    {
+      "label": "enemyInfoPanel.js",
+      "file_type": "code",
+      "source_file": "src/ui/enemyInfoPanel.js",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "ui_enemyinfopanel",
+      "community": 4,
+      "norm_label": "enemyinfopanel.js"
+    },
+    {
+      "label": "render()",
+      "file_type": "code",
+      "source_file": "src/ui/enemyInfoPanel.js",
+      "source_location": "L4",
+      "_origin": "ast",
+      "id": "ui_enemyinfopanel_render",
+      "community": 4,
+      "norm_label": "render()"
+    },
+    {
+      "label": "initEnemyInfoPanel()",
+      "file_type": "code",
+      "source_file": "src/ui/enemyInfoPanel.js",
+      "source_location": "L33",
+      "_origin": "ast",
+      "id": "ui_enemyinfopanel_initenemyinfopanel",
+      "community": 4,
+      "norm_label": "initenemyinfopanel()"
     },
     {
       "label": "essencePanel.js",
@@ -2153,6 +2153,76 @@
       "norm_label": "forgestate"
     },
     {
+      "label": "gearInfoPanel.js",
+      "file_type": "code",
+      "source_file": "src/ui/gearInfoPanel.js",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "ui_gearinfopanel",
+      "community": 1,
+      "norm_label": "gearinfopanel.js"
+    },
+    {
+      "label": "SLOT_LABELS",
+      "file_type": "code",
+      "source_file": "src/ui/gearInfoPanel.js",
+      "source_location": "L6",
+      "_origin": "ast",
+      "id": "ui_gearinfopanel_slot_labels",
+      "community": 1,
+      "norm_label": "slot_labels"
+    },
+    {
+      "label": "STAT_LABEL",
+      "file_type": "code",
+      "source_file": "src/ui/gearInfoPanel.js",
+      "source_location": "L11",
+      "_origin": "ast",
+      "id": "ui_gearinfopanel_stat_label",
+      "community": 1,
+      "norm_label": "stat_label"
+    },
+    {
+      "label": "enchEffect()",
+      "file_type": "code",
+      "source_file": "src/ui/gearInfoPanel.js",
+      "source_location": "L17",
+      "_origin": "ast",
+      "id": "ui_gearinfopanel_encheffect",
+      "community": 1,
+      "norm_label": "encheffect()"
+    },
+    {
+      "label": "render()",
+      "file_type": "code",
+      "source_file": "src/ui/gearInfoPanel.js",
+      "source_location": "L26",
+      "_origin": "ast",
+      "id": "ui_gearinfopanel_render",
+      "community": 1,
+      "norm_label": "render()"
+    },
+    {
+      "label": "openGearInfoPopup()",
+      "file_type": "code",
+      "source_file": "src/ui/gearInfoPanel.js",
+      "source_location": "L58",
+      "_origin": "ast",
+      "id": "ui_gearinfopanel_opengearinfopopup",
+      "community": 1,
+      "norm_label": "opengearinfopopup()"
+    },
+    {
+      "label": "initGearInfoPanel()",
+      "file_type": "code",
+      "source_file": "src/ui/gearInfoPanel.js",
+      "source_location": "L71",
+      "_origin": "ast",
+      "id": "ui_gearinfopanel_initgearinfopanel",
+      "community": 1,
+      "norm_label": "initgearinfopanel()"
+    },
+    {
       "label": "gearPanel.js",
       "file_type": "code",
       "source_file": "src/ui/gearPanel.js",
@@ -2163,10 +2233,40 @@
       "norm_label": "gearpanel.js"
     },
     {
+      "label": "HELP_CONTENT",
+      "file_type": "code",
+      "source_file": "src/ui/gearPanel.js",
+      "source_location": "L10",
+      "_origin": "ast",
+      "id": "ui_gearpanel_help_content",
+      "community": 1,
+      "norm_label": "help_content"
+    },
+    {
+      "label": "showGearHelp()",
+      "file_type": "code",
+      "source_file": "src/ui/gearPanel.js",
+      "source_location": "L15",
+      "_origin": "ast",
+      "id": "ui_gearpanel_showgearhelp",
+      "community": 1,
+      "norm_label": "showgearhelp()"
+    },
+    {
+      "label": "hideGearHelp()",
+      "file_type": "code",
+      "source_file": "src/ui/gearPanel.js",
+      "source_location": "L24",
+      "_origin": "ast",
+      "id": "ui_gearpanel_hidegearhelp",
+      "community": 1,
+      "norm_label": "hidegearhelp()"
+    },
+    {
       "label": "SLOT_LABELS",
       "file_type": "code",
       "source_file": "src/ui/gearPanel.js",
-      "source_location": "L9",
+      "source_location": "L28",
       "_origin": "ast",
       "id": "ui_gearpanel_slot_labels",
       "community": 1,
@@ -2176,7 +2276,7 @@
       "label": "WEAPON_SLOTS",
       "file_type": "code",
       "source_file": "src/ui/gearPanel.js",
-      "source_location": "L15",
+      "source_location": "L34",
       "_origin": "ast",
       "id": "ui_gearpanel_weapon_slots",
       "community": 1,
@@ -2186,7 +2286,7 @@
       "label": "ARMOR_SLOTS",
       "file_type": "code",
       "source_file": "src/ui/gearPanel.js",
-      "source_location": "L16",
+      "source_location": "L35",
       "_origin": "ast",
       "id": "ui_gearpanel_armor_slots",
       "community": 1,
@@ -2196,7 +2296,7 @@
       "label": "TRAVEL_SLOTS",
       "file_type": "code",
       "source_file": "src/ui/gearPanel.js",
-      "source_location": "L17",
+      "source_location": "L36",
       "_origin": "ast",
       "id": "ui_gearpanel_travel_slots",
       "community": 1,
@@ -2206,7 +2306,7 @@
       "label": "renderSlot()",
       "file_type": "code",
       "source_file": "src/ui/gearPanel.js",
-      "source_location": "L19",
+      "source_location": "L38",
       "_origin": "ast",
       "id": "ui_gearpanel_renderslot",
       "community": 1,
@@ -2216,7 +2316,7 @@
       "label": "renderGroup()",
       "file_type": "code",
       "source_file": "src/ui/gearPanel.js",
-      "source_location": "L50",
+      "source_location": "L69",
       "_origin": "ast",
       "id": "ui_gearpanel_rendergroup",
       "community": 1,
@@ -2226,47 +2326,37 @@
       "label": "attachLockListeners()",
       "file_type": "code",
       "source_file": "src/ui/gearPanel.js",
-      "source_location": "L55",
+      "source_location": "L74",
       "_origin": "ast",
       "id": "ui_gearpanel_attachlocklisteners",
       "community": 1,
       "norm_label": "attachlocklisteners()"
     },
     {
-      "label": "renderBoxSlot()",
-      "file_type": "code",
-      "source_file": "src/ui/gearPanel.js",
-      "source_location": "L72",
-      "_origin": "ast",
-      "id": "ui_gearpanel_renderboxslot",
-      "community": 1,
-      "norm_label": "renderboxslot()"
-    },
-    {
-      "label": "renderBox()",
-      "file_type": "code",
-      "source_file": "src/ui/gearPanel.js",
-      "source_location": "L84",
-      "_origin": "ast",
-      "id": "ui_gearpanel_renderbox",
-      "community": 1,
-      "norm_label": "renderbox()"
-    },
-    {
-      "label": "openBoxItem()",
+      "label": "startBoxReview()",
       "file_type": "code",
       "source_file": "src/ui/gearPanel.js",
       "source_location": "L93",
       "_origin": "ast",
-      "id": "ui_gearpanel_openboxitem",
+      "id": "ui_gearpanel_startboxreview",
       "community": 1,
-      "norm_label": "openboxitem()"
+      "norm_label": "startboxreview()"
+    },
+    {
+      "label": "reviewNext()",
+      "file_type": "code",
+      "source_file": "src/ui/gearPanel.js",
+      "source_location": "L99",
+      "_origin": "ast",
+      "id": "ui_gearpanel_reviewnext",
+      "community": 1,
+      "norm_label": "reviewnext()"
     },
     {
       "label": "initGearPanel()",
       "file_type": "code",
       "source_file": "src/ui/gearPanel.js",
-      "source_location": "L117",
+      "source_location": "L126",
       "_origin": "ast",
       "id": "ui_gearpanel_initgearpanel",
       "community": 1,
@@ -2289,7 +2379,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "ui_herostats_initherostats",
-      "community": 0,
+      "community": 4,
       "norm_label": "initherostats()"
     },
     {
@@ -2339,7 +2429,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "ui_lockpickpanel_lockpickpanel_init",
-      "community": 0,
+      "community": 8,
       "norm_label": ".init()"
     },
     {
@@ -2409,7 +2499,7 @@
       "source_location": "L140",
       "_origin": "ast",
       "id": "ui_lockpickpanel_lockpickpanel_resolvesuccess",
-      "community": 10,
+      "community": 0,
       "norm_label": "._resolvesuccess()"
     },
     {
@@ -2479,7 +2569,7 @@
       "source_location": "L306",
       "_origin": "ast",
       "id": "ui_lockpickpanel_initlockpickpanel",
-      "community": 0,
+      "community": 8,
       "norm_label": "initlockpickpanel()"
     },
     {
@@ -2519,7 +2609,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "ui_mappanel",
-      "community": 0,
+      "community": 12,
       "norm_label": "mappanel.js"
     },
     {
@@ -2529,7 +2619,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "ui_mappanel_areas",
-      "community": 0,
+      "community": 12,
       "norm_label": "areas"
     },
     {
@@ -2539,7 +2629,7 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "ui_mappanel_initmappanel",
-      "community": 0,
+      "community": 12,
       "norm_label": "initmappanel()"
     },
     {
@@ -2569,7 +2659,7 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "ui_newitempanel_newitempanel",
-      "community": 3,
+      "community": 0,
       "norm_label": "newitempanel"
     },
     {
@@ -2579,67 +2669,67 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "ui_newitempanel_newitempanel_constructor",
-      "community": 3,
+      "community": 0,
       "norm_label": ".constructor()"
     },
     {
       "label": ".show()",
       "file_type": "code",
       "source_file": "src/ui/newItemPanel.js",
-      "source_location": "L36",
+      "source_location": "L37",
       "_origin": "ast",
       "id": "ui_newitempanel_newitempanel_show",
-      "community": 3,
+      "community": 0,
       "norm_label": ".show()"
     },
     {
       "label": "._reforge()",
       "file_type": "code",
       "source_file": "src/ui/newItemPanel.js",
-      "source_location": "L60",
+      "source_location": "L72",
       "_origin": "ast",
       "id": "ui_newitempanel_newitempanel_reforge",
-      "community": 3,
+      "community": 0,
       "norm_label": "._reforge()"
     },
     {
       "label": "._equip()",
       "file_type": "code",
       "source_file": "src/ui/newItemPanel.js",
-      "source_location": "L67",
+      "source_location": "L80",
       "_origin": "ast",
       "id": "ui_newitempanel_newitempanel_equip",
-      "community": 3,
+      "community": 0,
       "norm_label": "._equip()"
     },
     {
       "label": "._keep()",
       "file_type": "code",
       "source_file": "src/ui/newItemPanel.js",
-      "source_location": "L76",
+      "source_location": "L89",
       "_origin": "ast",
       "id": "ui_newitempanel_newitempanel_keep",
-      "community": 3,
+      "community": 0,
       "norm_label": "._keep()"
     },
     {
       "label": "._close()",
       "file_type": "code",
       "source_file": "src/ui/newItemPanel.js",
-      "source_location": "L85",
+      "source_location": "L103",
       "_origin": "ast",
       "id": "ui_newitempanel_newitempanel_close",
-      "community": 3,
+      "community": 0,
       "norm_label": "._close()"
     },
     {
       "label": ".dismiss()",
       "file_type": "code",
       "source_file": "src/ui/newItemPanel.js",
-      "source_location": "L91",
+      "source_location": "L112",
       "_origin": "ast",
       "id": "ui_newitempanel_newitempanel_dismiss",
-      "community": 3,
+      "community": 0,
       "norm_label": ".dismiss()"
     },
     {
@@ -2689,7 +2779,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "ui_scrapsdisplay",
-      "community": 0,
+      "community": 4,
       "norm_label": "scrapsdisplay.js"
     },
     {
@@ -2699,7 +2789,7 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "ui_scrapsdisplay_initscrapsdisplay",
-      "community": 0,
+      "community": 4,
       "norm_label": "initscrapsdisplay()"
     },
     {
@@ -2709,27 +2799,17 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "ui_sidebartoggle",
-      "community": 0,
+      "community": 4,
       "norm_label": "sidebartoggle.js"
-    },
-    {
-      "label": "togglePanel()",
-      "file_type": "code",
-      "source_file": "src/ui/sidebarToggle.js",
-      "source_location": "L3",
-      "_origin": "ast",
-      "id": "ui_sidebartoggle_togglepanel",
-      "community": 0,
-      "norm_label": "togglepanel()"
     },
     {
       "label": "initSidebarToggle()",
       "file_type": "code",
       "source_file": "src/ui/sidebarToggle.js",
-      "source_location": "L16",
+      "source_location": "L3",
       "_origin": "ast",
       "id": "ui_sidebartoggle_initsidebartoggle",
-      "community": 0,
+      "community": 4,
       "norm_label": "initsidebartoggle()"
     },
     {
@@ -2829,7 +2909,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "ui_tutorialoverlay",
-      "community": 0,
+      "community": 4,
       "norm_label": "tutorialoverlay.js"
     },
     {
@@ -2839,7 +2919,7 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "ui_tutorialoverlay_steps",
-      "community": 0,
+      "community": 4,
       "norm_label": "steps"
     },
     {
@@ -2849,7 +2929,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "ui_tutorialoverlay_inittutorial",
-      "community": 0,
+      "community": 4,
       "norm_label": "inittutorial()"
     },
     {
@@ -2889,7 +2969,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "ui_wavedisplay",
-      "community": 0,
+      "community": 4,
       "norm_label": "wavedisplay.js"
     },
     {
@@ -2899,7 +2979,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "ui_wavedisplay_initwavedisplay",
-      "community": 9,
+      "community": 4,
       "norm_label": "initwavedisplay()"
     },
     {
@@ -4017,7 +4097,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 7,
+      "community": 5,
       "norm_label": "enemy.spawnchest",
       "id": "combat_enemy_spawn_chest"
     },
@@ -4030,7 +4110,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 7,
+      "community": 5,
       "norm_label": "enemy._die",
       "id": "combat_enemy_die"
     },
@@ -4147,7 +4227,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 7,
+      "community": 5,
       "norm_label": "hero.restore",
       "id": "combat_hero_restore"
     },
@@ -4160,7 +4240,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 13,
+      "community": 5,
       "norm_label": "hero.recalculatemaxhp",
       "id": "combat_hero_recalculate_max_hp"
     },
@@ -4225,7 +4305,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 13,
+      "community": 5,
       "norm_label": "gamemanager.prestige",
       "id": "core_gamemanager_prestige"
     },
@@ -4238,7 +4318,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 7,
+      "community": 5,
       "norm_label": "gamemanager.nextwave",
       "id": "core_gamemanager_next_wave"
     },
@@ -4251,7 +4331,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 7,
+      "community": 5,
       "norm_label": "gamemanager.addscrapsfromkill",
       "id": "core_gamemanager_add_scraps_from_kill"
     },
@@ -4277,7 +4357,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 7,
+      "community": 5,
       "norm_label": "gamemanager.fireenemykilled",
       "id": "core_gamemanager_fire_enemy_killed"
     },
@@ -4290,7 +4370,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 7,
+      "community": 5,
       "norm_label": "gamemanager.firechestkilled",
       "id": "core_gamemanager_fire_chest_killed"
     },
@@ -4316,7 +4396,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 7,
+      "community": 5,
       "norm_label": "gamemanager.exitfarmmode",
       "id": "core_gamemanager_exit_farm_mode"
     },
@@ -4342,7 +4422,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 13,
+      "community": 5,
       "norm_label": "gamemanager.maxscraps (computed)",
       "id": "core_gamemanager_max_scraps"
     },
@@ -4368,7 +4448,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 7,
+      "community": 5,
       "norm_label": "gamemanager.killstreak",
       "id": "core_gamemanager_kill_streak"
     },
@@ -4446,7 +4526,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 13,
+      "community": 12,
       "norm_label": "tokentreemanager.getattackspeedbonus",
       "id": "core_tokentreemanager_get_attack_speed_bonus"
     },
@@ -4459,7 +4539,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 13,
+      "community": 5,
       "norm_label": "tokentreemanager.getscrapcapbonus",
       "id": "core_tokentreemanager_get_scrap_cap_bonus"
     },
@@ -4472,7 +4552,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 7,
+      "community": 5,
       "norm_label": "tokentreemanager.getsurplusbonus",
       "id": "core_tokentreemanager_get_surplus_bonus"
     },
@@ -4485,7 +4565,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 13,
+      "community": 5,
       "norm_label": "tokentreemanager.gethpbonus",
       "id": "core_tokentreemanager_get_hp_bonus"
     },
@@ -4511,7 +4591,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 13,
+      "community": 5,
       "norm_label": "upgrademanager.geteffect",
       "id": "core_upgrademanager_get_effect"
     },
@@ -4537,7 +4617,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 9,
+      "community": 6,
       "norm_label": "applyenchantment",
       "id": "items_enchantmentdata_apply_enchantment"
     },
@@ -4563,7 +4643,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 9,
+      "community": 6,
       "norm_label": "equipmentmanager.recalculatebonuses",
       "id": "items_equipmentmanager_recalculate_bonuses"
     },
@@ -4576,7 +4656,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 13,
+      "community": 5,
       "norm_label": "equipmentmanager.clearall",
       "id": "items_equipmentmanager_clear_all"
     },
@@ -4589,7 +4669,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 9,
+      "community": 6,
       "norm_label": "getitemgroup",
       "id": "items_itemdata_get_item_group"
     },
@@ -4641,7 +4721,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 1,
+      "community": 0,
       "norm_label": "geticon",
       "id": "items_itemiconlibrary_get_icon"
     },
@@ -4758,7 +4838,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 13,
+      "community": 5,
       "norm_label": "prestige / ascension system",
       "id": "concept_prestige_system"
     },
@@ -4823,7 +4903,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 4,
       "norm_label": "update (ascendbutton)",
       "id": "ui_ascendbutton_update"
     },
@@ -4836,7 +4916,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 4,
       "norm_label": "updateessence",
       "id": "ui_ascendbutton_updateessence"
     },
@@ -4849,7 +4929,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 1,
+      "community": 10,
       "norm_label": "_forge (autoforge)",
       "id": "ui_autoforge_forge"
     },
@@ -4862,7 +4942,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 1,
+      "community": 10,
       "norm_label": "_shoulddiscard (autoforge)",
       "id": "ui_autoforge_shoulddiscard"
     },
@@ -4875,7 +4955,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 1,
+      "community": 10,
       "norm_label": "_reviewnext (autoforge)",
       "id": "ui_autoforge_reviewnext"
     },
@@ -4888,7 +4968,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 34,
+      "community": 4,
       "norm_label": "updateenemylabel",
       "id": "ui_combatdisplay_updateenemylabel"
     },
@@ -4901,7 +4981,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 34,
+      "community": 4,
       "norm_label": "applybossvisuals",
       "id": "ui_combatdisplay_applybossvisuals"
     },
@@ -4914,7 +4994,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 34,
+      "community": 4,
       "norm_label": "updateenemyaffix",
       "id": "ui_combatdisplay_updateenemyaffix"
     },
@@ -4927,7 +5007,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 8,
+      "community": 10,
       "norm_label": "_resolvesuccess (lockpickpanel)",
       "id": "ui_lockpickpanel_resolvesuccess"
     },
@@ -4940,7 +5020,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 8,
+      "community": 10,
       "norm_label": "_autoopen (lockpickpanel)",
       "id": "ui_lockpickpanel_autoopen"
     },
@@ -4953,7 +5033,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 8,
+      "community": 10,
       "norm_label": "_tryturn (lockpickpanel)",
       "id": "ui_lockpickpanel_tryturn"
     },
@@ -4966,7 +5046,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 12,
       "norm_label": "travel (mappanel)",
       "id": "ui_mappanel_travel"
     },
@@ -4979,7 +5059,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 1,
+      "community": 10,
       "norm_label": "show (newitempanel)",
       "id": "ui_newitempanel_show"
     },
@@ -4992,7 +5072,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 3,
+      "community": 0,
       "norm_label": "_equip (newitempanel)",
       "id": "ui_newitempanel_equip"
     },
@@ -5005,7 +5085,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 1,
+      "community": 10,
       "norm_label": "_reforge (newitempanel)",
       "id": "ui_newitempanel_reforge"
     },
@@ -5044,7 +5124,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 8,
+      "community": 10,
       "norm_label": "autoforge discard queue pattern",
       "id": "concept_autoforge_discard_queue"
     },
@@ -5057,7 +5137,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 34,
+      "community": 4,
       "norm_label": "event callback ui pattern",
       "id": "concept_event_callback_ui"
     },
@@ -5070,7 +5150,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 9,
+      "community": 4,
       "norm_label": "farm mode display logic",
       "id": "ui_wavedisplay_farmmode"
     },
@@ -5240,7 +5320,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 9,
+      "community": 4,
       "norm_label": "boss wave css animations",
       "id": "index_html_boss_wave_css"
     },
@@ -5253,7 +5333,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 9,
+      "community": 4,
       "norm_label": "wave chip dom element",
       "id": "index_html_wave_chip"
     },
@@ -5266,7 +5346,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 9,
+      "community": 4,
       "norm_label": "farm mode banner dom element",
       "id": "index_html_farm_mode_banner"
     },
@@ -5501,6 +5581,17 @@
       "confidence_score": 1.0,
       "source": "ui_combatdisplay",
       "target": "combat_enemy"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/ui/enemyInfoPanel.js",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "ui_enemyinfopanel",
+      "target": "combat_enemy",
+      "confidence_score": 1.0
     },
     {
       "relation": "imports_from",
@@ -5770,6 +5861,17 @@
       "confidence_score": 1.0,
       "source": "ui_combatdisplay",
       "target": "combat_enemy_enemy"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/ui/enemyInfoPanel.js",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "ui_enemyinfopanel",
+      "target": "combat_enemy_enemy",
+      "confidence_score": 1.0
     },
     {
       "relation": "imports",
@@ -6878,12 +6980,34 @@
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
+      "source_file": "src/ui/enemyInfoPanel.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "ui_enemyinfopanel",
+      "target": "core_gamemanager",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
       "source_file": "src/ui/essencePanel.js",
       "source_location": "L1",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "ui_essencepanel",
       "target": "core_gamemanager"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/ui/gearInfoPanel.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "ui_gearinfopanel",
+      "target": "core_gamemanager",
+      "confidence_score": 1.0
     },
     {
       "relation": "imports_from",
@@ -6903,9 +7027,9 @@
       "source_file": "src/ui/heroStats.js",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_herostats",
-      "target": "core_gamemanager",
-      "confidence_score": 1.0
+      "target": "core_gamemanager"
     },
     {
       "relation": "imports_from",
@@ -6969,9 +7093,9 @@
       "source_file": "src/ui/sidebarToggle.js",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_sidebartoggle",
-      "target": "core_gamemanager",
-      "confidence_score": 1.0
+      "target": "core_gamemanager"
     },
     {
       "relation": "imports_from",
@@ -7082,9 +7206,9 @@
       "source_file": "src/core/gameManager.js",
       "source_location": "L134",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "core_gamemanager_gamemanager",
-      "target": "core_gamemanager_gamemanager_consumeluckyforge",
-      "confidence_score": 1.0
+      "target": "core_gamemanager_gamemanager_consumeluckyforge"
     },
     {
       "relation": "method",
@@ -7232,9 +7356,9 @@
       "source_file": "src/core/gameManager.js",
       "source_location": "L146",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "core_gamemanager_gamemanager",
-      "target": "core_gamemanager_gamemanager_resetstreak",
-      "confidence_score": 1.0
+      "target": "core_gamemanager_gamemanager_resetstreak"
     },
     {
       "relation": "method",
@@ -7252,9 +7376,9 @@
       "source_file": "src/core/gameManager.js",
       "source_location": "L151",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "core_gamemanager_gamemanager",
-      "target": "core_gamemanager_gamemanager_setscraps",
-      "confidence_score": 1.0
+      "target": "core_gamemanager_gamemanager_setscraps"
     },
     {
       "relation": "method",
@@ -7262,9 +7386,9 @@
       "source_file": "src/core/gameManager.js",
       "source_location": "L83",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "core_gamemanager_gamemanager",
-      "target": "core_gamemanager_gamemanager_setwave",
-      "confidence_score": 1.0
+      "target": "core_gamemanager_gamemanager_setwave"
     },
     {
       "relation": "method",
@@ -7272,9 +7396,9 @@
       "source_file": "src/core/gameManager.js",
       "source_location": "L141",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "core_gamemanager_gamemanager",
-      "target": "core_gamemanager_gamemanager_spendessence",
-      "confidence_score": 1.0
+      "target": "core_gamemanager_gamemanager_spendessence"
     },
     {
       "relation": "method",
@@ -7481,12 +7605,34 @@
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
+      "source_file": "src/ui/enemyInfoPanel.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "ui_enemyinfopanel",
+      "target": "core_gamemanager_gamemanager",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
       "source_file": "src/ui/essencePanel.js",
       "source_location": "L1",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "ui_essencepanel",
       "target": "core_gamemanager_gamemanager"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/ui/gearInfoPanel.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "ui_gearinfopanel",
+      "target": "core_gamemanager_gamemanager",
+      "confidence_score": 1.0
     },
     {
       "relation": "imports",
@@ -7506,9 +7652,9 @@
       "source_file": "src/ui/heroStats.js",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_herostats",
-      "target": "core_gamemanager_gamemanager",
-      "confidence_score": 1.0
+      "target": "core_gamemanager_gamemanager"
     },
     {
       "relation": "imports",
@@ -7572,9 +7718,9 @@
       "source_file": "src/ui/sidebarToggle.js",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_sidebartoggle",
-      "target": "core_gamemanager_gamemanager",
-      "confidence_score": 1.0
+      "target": "core_gamemanager_gamemanager"
     },
     {
       "relation": "imports",
@@ -7682,9 +7828,9 @@
       "source_file": "src/core/gameManager.js",
       "source_location": "L85",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "core_gamemanager_gamemanager_setwave",
-      "target": "core_gamemanager_gamemanager_emit",
-      "confidence_score": 1.0
+      "target": "core_gamemanager_gamemanager_emit"
     },
     {
       "relation": "calls",
@@ -7781,9 +7927,9 @@
       "source_file": "src/core/gameManager.js",
       "source_location": "L137",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "core_gamemanager_gamemanager_consumeluckyforge",
-      "target": "core_gamemanager_gamemanager_emit",
-      "confidence_score": 1.0
+      "target": "core_gamemanager_gamemanager_emit"
     },
     {
       "relation": "calls",
@@ -7792,9 +7938,9 @@
       "source_file": "src/core/gameManager.js",
       "source_location": "L143",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "core_gamemanager_gamemanager_spendessence",
-      "target": "core_gamemanager_gamemanager_emit",
-      "confidence_score": 1.0
+      "target": "core_gamemanager_gamemanager_emit"
     },
     {
       "relation": "calls",
@@ -7803,9 +7949,9 @@
       "source_file": "src/core/gameManager.js",
       "source_location": "L148",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "core_gamemanager_gamemanager_resetstreak",
-      "target": "core_gamemanager_gamemanager_emit",
-      "confidence_score": 1.0
+      "target": "core_gamemanager_gamemanager_emit"
     },
     {
       "relation": "calls",
@@ -7814,9 +7960,9 @@
       "source_file": "src/core/gameManager.js",
       "source_location": "L153",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "core_gamemanager_gamemanager_setscraps",
-      "target": "core_gamemanager_gamemanager_emit",
-      "confidence_score": 1.0
+      "target": "core_gamemanager_gamemanager_emit"
     },
     {
       "relation": "calls",
@@ -8794,6 +8940,17 @@
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
+      "source_file": "src/ui/gearInfoPanel.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "ui_gearinfopanel",
+      "target": "items_enchantmentdata",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
       "source_file": "src/ui/gearPanel.js",
       "source_location": "L7",
       "weight": 1.0,
@@ -8810,6 +8967,17 @@
       "weight": 0.65,
       "source": "combat_enemy_affix_system",
       "target": "items_enchantmentdata_enchantments"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/ui/gearInfoPanel.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "ui_gearinfopanel",
+      "target": "items_enchantmentdata_enchantments",
+      "confidence_score": 1.0
     },
     {
       "relation": "imports",
@@ -8891,6 +9059,17 @@
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
+      "source_file": "src/ui/gearInfoPanel.js",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "ui_gearinfopanel",
+      "target": "items_equipmentmanager",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
       "source_file": "src/ui/gearPanel.js",
       "source_location": "L2",
       "weight": 1.0,
@@ -8905,9 +9084,9 @@
       "source_file": "src/ui/heroStats.js",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_herostats",
-      "target": "items_equipmentmanager",
-      "confidence_score": 1.0
+      "target": "items_equipmentmanager"
     },
     {
       "relation": "imports_from",
@@ -8986,9 +9165,9 @@
       "source_file": "src/items/equipmentManager.js",
       "source_location": "L31",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "items_equipmentmanager_equipmentmanager",
-      "target": "items_equipmentmanager_equipmentmanager_getserializablestate",
-      "confidence_score": 1.0
+      "target": "items_equipmentmanager_equipmentmanager_getserializablestate"
     },
     {
       "relation": "method",
@@ -9006,9 +9185,9 @@
       "source_file": "src/items/equipmentManager.js",
       "source_location": "L35",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "items_equipmentmanager_equipmentmanager",
-      "target": "items_equipmentmanager_equipmentmanager_loadstate",
-      "confidence_score": 1.0
+      "target": "items_equipmentmanager_equipmentmanager_loadstate"
     },
     {
       "relation": "method",
@@ -9046,6 +9225,17 @@
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
+      "source_file": "src/ui/gearInfoPanel.js",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "ui_gearinfopanel",
+      "target": "items_equipmentmanager_equipmentmanager",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
       "source_file": "src/ui/gearPanel.js",
       "source_location": "L2",
       "weight": 1.0,
@@ -9060,9 +9250,9 @@
       "source_file": "src/ui/heroStats.js",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_herostats",
-      "target": "items_equipmentmanager_equipmentmanager",
-      "confidence_score": 1.0
+      "target": "items_equipmentmanager_equipmentmanager"
     },
     {
       "relation": "imports",
@@ -9104,9 +9294,9 @@
       "source_file": "src/items/equipmentManager.js",
       "source_location": "L40",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "items_equipmentmanager_equipmentmanager_loadstate",
-      "target": "items_equipmentmanager_equipmentmanager_recalculatebonuses",
-      "confidence_score": 1.0
+      "target": "items_equipmentmanager_equipmentmanager_recalculatebonuses"
     },
     {
       "relation": "calls",
@@ -9133,12 +9323,45 @@
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
+      "source_file": "src/quests/questManager.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "quests_questmanager",
+      "target": "items_itembox",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
       "source_file": "src/main.js",
       "source_location": "L26",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "src_main",
       "target": "items_itembox"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/ui/anvilButton.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "ui_anvilbutton",
+      "target": "items_itembox",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/ui/autoForge.js",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "ui_autoforge",
+      "target": "items_itembox",
+      "confidence_score": 1.0
     },
     {
       "relation": "imports_from",
@@ -9246,12 +9469,45 @@
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
+      "source_file": "src/quests/questManager.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "quests_questmanager",
+      "target": "items_itembox_itembox",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
       "source_file": "src/main.js",
       "source_location": "L26",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "src_main",
       "target": "items_itembox_itembox"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/ui/anvilButton.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "ui_anvilbutton",
+      "target": "items_itembox_itembox",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/ui/autoForge.js",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "ui_autoforge",
+      "target": "items_itembox_itembox",
+      "confidence_score": 1.0
     },
     {
       "relation": "imports",
@@ -9569,9 +9825,9 @@
       "source_file": "src/ui/autoForge.js",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_autoforge",
-      "target": "items_itemdata_gettierforwave",
-      "confidence_score": 1.0
+      "target": "items_itemdata_gettierforwave"
     },
     {
       "relation": "calls",
@@ -9804,12 +10060,34 @@
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
+      "source_file": "src/ui/gearInfoPanel.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "ui_gearinfopanel",
+      "target": "items_itemiconlibrary",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
       "source_file": "src/ui/gearPanel.js",
       "source_location": "L4",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "ui_gearpanel",
       "target": "items_itemiconlibrary"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/ui/gearInfoPanel.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "ui_gearinfopanel",
+      "target": "items_itemiconlibrary_itemicons",
+      "confidence_score": 1.0
     },
     {
       "relation": "imports",
@@ -10024,6 +10302,28 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/main.js",
+      "source_location": "L31",
+      "weight": 1.0,
+      "source": "src_main",
+      "target": "ui_enemyinfopanel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main.js",
+      "source_location": "L31",
+      "weight": 1.0,
+      "source": "src_main",
+      "target": "ui_enemyinfopanel_initenemyinfopanel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main.js",
       "source_location": "L19",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -10040,6 +10340,28 @@
       "confidence_score": 1.0,
       "source": "src_main",
       "target": "ui_essencepanel_initessencepanel"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main.js",
+      "source_location": "L30",
+      "weight": 1.0,
+      "source": "src_main",
+      "target": "ui_gearinfopanel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main.js",
+      "source_location": "L30",
+      "weight": 1.0,
+      "source": "src_main",
+      "target": "ui_gearinfopanel_initgearinfopanel",
+      "confidence_score": 1.0
     },
     {
       "relation": "imports_from",
@@ -10070,9 +10392,9 @@
       "source_file": "src/main.js",
       "source_location": "L28",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_main",
-      "target": "ui_herostats",
-      "confidence_score": 1.0
+      "target": "ui_herostats"
     },
     {
       "relation": "imports",
@@ -10081,9 +10403,9 @@
       "source_file": "src/main.js",
       "source_location": "L28",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_main",
-      "target": "ui_herostats_initherostats",
-      "confidence_score": 1.0
+      "target": "ui_herostats_initherostats"
     },
     {
       "relation": "imports_from",
@@ -10224,9 +10546,9 @@
       "source_file": "src/main.js",
       "source_location": "L29",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_main",
-      "target": "ui_sidebartoggle",
-      "confidence_score": 1.0
+      "target": "ui_sidebartoggle"
     },
     {
       "relation": "imports",
@@ -10235,9 +10557,9 @@
       "source_file": "src/main.js",
       "source_location": "L29",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_main",
-      "target": "ui_sidebartoggle_initsidebartoggle",
-      "confidence_score": 1.0
+      "target": "ui_sidebartoggle_initsidebartoggle"
     },
     {
       "relation": "imports_from",
@@ -10872,16 +11194,6 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "src/ui/autoForge.js",
-      "source_location": "L38",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "ui_autoforge_autoforge",
-      "target": "ui_autoforge_autoforge_addtoqueue"
-    },
-    {
-      "relation": "method",
-      "confidence": "EXTRACTED",
-      "source_file": "src/ui/autoForge.js",
       "source_location": "L68",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -10972,31 +11284,11 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "src/ui/autoForge.js",
-      "source_location": "L107",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "ui_autoforge_autoforge",
-      "target": "ui_autoforge_autoforge_reviewnext"
-    },
-    {
-      "relation": "method",
-      "confidence": "EXTRACTED",
-      "source_file": "src/ui/autoForge.js",
       "source_location": "L30",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "ui_autoforge_autoforge",
       "target": "ui_autoforge_autoforge_shoulddiscard"
-    },
-    {
-      "relation": "method",
-      "confidence": "EXTRACTED",
-      "source_file": "src/ui/autoForge.js",
-      "source_location": "L99",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "ui_autoforge_autoforge",
-      "target": "ui_autoforge_autoforge_startreview"
     },
     {
       "relation": "method",
@@ -11075,43 +11367,10 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/ui/autoForge.js",
-      "source_location": "L43",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "ui_autoforge_autoforge_addtoqueue",
-      "target": "ui_autoforge_autoforge_updatereviewbtn"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/ui/autoForge.js",
-      "source_location": "L79",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "ui_autoforge_autoforge_forge",
-      "target": "ui_autoforge_autoforge_addtoqueue"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/ui/autoForge.js",
       "source_location": "L134",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "ui_autoforge_autoforge_reset",
-      "target": "ui_autoforge_autoforge_updatereviewbtn"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/ui/autoForge.js",
-      "source_location": "L103",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "ui_autoforge_autoforge_startreview",
       "target": "ui_autoforge_autoforge_updatereviewbtn"
     },
     {
@@ -11174,17 +11433,6 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/ui/autoForge.js",
-      "source_location": "L111",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "ui_autoforge_autoforge_reviewnext",
-      "target": "ui_autoforge_autoforge_tryforge"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/ui/autoForge.js",
       "source_location": "L86",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -11201,17 +11449,6 @@
       "confidence_score": 1.0,
       "source": "ui_autoforge_autoforge_reset",
       "target": "ui_autoforge_autoforge_disable"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/ui/autoForge.js",
-      "source_location": "L104",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "ui_autoforge_autoforge_startreview",
-      "target": "ui_autoforge_autoforge_reviewnext"
     },
     {
       "relation": "calls",
@@ -11327,6 +11564,37 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "src/ui/enemyInfoPanel.js",
+      "source_location": "L33",
+      "weight": 1.0,
+      "source": "ui_enemyinfopanel",
+      "target": "ui_enemyinfopanel_initenemyinfopanel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/ui/enemyInfoPanel.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "ui_enemyinfopanel",
+      "target": "ui_enemyinfopanel_render",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/ui/enemyInfoPanel.js",
+      "source_location": "L36",
+      "weight": 1.0,
+      "source": "ui_enemyinfopanel_initenemyinfopanel",
+      "target": "ui_enemyinfopanel_render",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "src/ui/essencePanel.js",
       "source_location": "L69",
       "weight": 1.0,
@@ -11429,6 +11697,121 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "src/ui/gearInfoPanel.js",
+      "source_location": "L17",
+      "weight": 1.0,
+      "source": "ui_gearinfopanel",
+      "target": "ui_gearinfopanel_encheffect",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/ui/gearInfoPanel.js",
+      "source_location": "L71",
+      "weight": 1.0,
+      "source": "ui_gearinfopanel",
+      "target": "ui_gearinfopanel_initgearinfopanel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/ui/gearInfoPanel.js",
+      "source_location": "L58",
+      "weight": 1.0,
+      "source": "ui_gearinfopanel",
+      "target": "ui_gearinfopanel_opengearinfopopup",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/ui/gearInfoPanel.js",
+      "source_location": "L26",
+      "weight": 1.0,
+      "source": "ui_gearinfopanel",
+      "target": "ui_gearinfopanel_render",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/ui/gearInfoPanel.js",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "ui_gearinfopanel",
+      "target": "ui_gearinfopanel_slot_labels",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/ui/gearInfoPanel.js",
+      "source_location": "L11",
+      "weight": 1.0,
+      "source": "ui_gearinfopanel",
+      "target": "ui_gearinfopanel_stat_label",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/ui/gearPanel.js",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "ui_gearpanel",
+      "target": "ui_gearinfopanel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/ui/gearInfoPanel.js",
+      "source_location": "L44",
+      "weight": 1.0,
+      "source": "ui_gearinfopanel_render",
+      "target": "ui_gearinfopanel_encheffect",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/ui/gearInfoPanel.js",
+      "source_location": "L68",
+      "weight": 1.0,
+      "source": "ui_gearinfopanel_opengearinfopopup",
+      "target": "ui_gearinfopanel_render",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/ui/gearPanel.js",
+      "source_location": "L196",
+      "weight": 1.0,
+      "source": "ui_gearpanel_initgearpanel",
+      "target": "ui_gearinfopanel_render"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/ui/gearPanel.js",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "ui_gearpanel",
+      "target": "ui_gearinfopanel_opengearinfopopup",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "src/ui/gearPanel.js",
       "source_location": "L16",
       "weight": 1.0,
@@ -11450,41 +11833,31 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/ui/gearPanel.js",
+      "source_location": "L10",
+      "weight": 1.0,
+      "source": "ui_gearpanel",
+      "target": "ui_gearpanel_help_content",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/ui/gearPanel.js",
+      "source_location": "L24",
+      "weight": 1.0,
+      "source": "ui_gearpanel",
+      "target": "ui_gearpanel_hidegearhelp",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/ui/gearPanel.js",
       "source_location": "L117",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "ui_gearpanel",
       "target": "ui_gearpanel_initgearpanel"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/ui/gearPanel.js",
-      "source_location": "L93",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "ui_gearpanel",
-      "target": "ui_gearpanel_openboxitem"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/ui/gearPanel.js",
-      "source_location": "L84",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "ui_gearpanel",
-      "target": "ui_gearpanel_renderbox"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/ui/gearPanel.js",
-      "source_location": "L72",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "ui_gearpanel",
-      "target": "ui_gearpanel_renderboxslot"
     },
     {
       "relation": "contains",
@@ -11510,11 +11883,41 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/ui/gearPanel.js",
+      "source_location": "L99",
+      "weight": 1.0,
+      "source": "ui_gearpanel",
+      "target": "ui_gearpanel_reviewnext",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/ui/gearPanel.js",
+      "source_location": "L15",
+      "weight": 1.0,
+      "source": "ui_gearpanel",
+      "target": "ui_gearpanel_showgearhelp",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/ui/gearPanel.js",
       "source_location": "L9",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "ui_gearpanel",
       "target": "ui_gearpanel_slot_labels"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/ui/gearPanel.js",
+      "source_location": "L93",
+      "weight": 1.0,
+      "source": "ui_gearpanel",
+      "target": "ui_gearpanel_startboxreview",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -11574,31 +11977,11 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/ui/gearPanel.js",
-      "source_location": "L168",
+      "source_location": "L96",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "ui_gearpanel_initgearpanel",
-      "target": "ui_gearpanel_renderbox"
-    },
-    {
-      "relation": "semantically_similar_to",
-      "confidence": "INFERRED",
-      "confidence_score": 0.75,
-      "source_file": "src/ui/gearPanel.js",
-      "source_location": "93",
-      "weight": 1.0,
-      "source": "ui_gearpanel_openboxitem",
-      "target": "ui_autoforge_reviewnext"
-    },
-    {
-      "relation": "calls",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/ui/gearPanel.js",
-      "source_location": "114",
-      "weight": 1.0,
-      "source": "ui_gearpanel_openboxitem",
-      "target": "ui_newitempanel_show"
+      "source": "ui_gearpanel_startboxreview",
+      "target": "ui_gearpanel_reviewnext",
+      "confidence_score": 1.0
     },
     {
       "relation": "references",
@@ -11626,9 +12009,9 @@
       "source_file": "src/ui/heroStats.js",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_herostats",
-      "target": "ui_herostats_initherostats",
-      "confidence_score": 1.0
+      "target": "ui_herostats_initherostats"
     },
     {
       "relation": "contains",
@@ -12298,19 +12681,9 @@
       "source_file": "src/ui/sidebarToggle.js",
       "source_location": "L16",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_sidebartoggle",
-      "target": "ui_sidebartoggle_initsidebartoggle",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/ui/sidebarToggle.js",
-      "source_location": "L3",
-      "weight": 1.0,
-      "source": "ui_sidebartoggle",
-      "target": "ui_sidebartoggle_togglepanel",
-      "confidence_score": 1.0
+      "target": "ui_sidebartoggle_initsidebartoggle"
     },
     {
       "relation": "contains",
@@ -12561,9 +12934,9 @@
       "source_file": ".claude/CLAUDE.md",
       "source_location": "L348",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "claude_claude",
-      "target": "claude_claude_graphify_348",
-      "confidence_score": 1.0
+      "target": "claude_claude_graphify_348"
     },
     {
       "relation": "contains",
@@ -12571,9 +12944,9 @@
       "source_file": ".claude/CLAUDE.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "claude_claude",
-      "target": "claude_claude_idle_clicker_design_architecture_records",
-      "confidence_score": 1.0
+      "target": "claude_claude_idle_clicker_design_architecture_records"
     },
     {
       "relation": "contains",
@@ -12581,9 +12954,9 @@
       "source_file": ".claude/CLAUDE.md",
       "source_location": "L223",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "claude_claude_idle_clicker_design_architecture_records",
-      "target": "claude_claude_architectural_patterns",
-      "confidence_score": 1.0
+      "target": "claude_claude_architectural_patterns"
     },
     {
       "relation": "contains",
@@ -12591,9 +12964,9 @@
       "source_file": ".claude/CLAUDE.md",
       "source_location": "L239",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "claude_claude_idle_clicker_design_architecture_records",
-      "target": "claude_claude_balance_reference",
-      "confidence_score": 1.0
+      "target": "claude_claude_balance_reference"
     },
     {
       "relation": "contains",
@@ -12601,9 +12974,9 @@
       "source_file": ".claude/CLAUDE.md",
       "source_location": "L9",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "claude_claude_idle_clicker_design_architecture_records",
-      "target": "claude_claude_core_game_loop",
-      "confidence_score": 1.0
+      "target": "claude_claude_core_game_loop"
     },
     {
       "relation": "contains",
@@ -12611,9 +12984,9 @@
       "source_file": ".claude/CLAUDE.md",
       "source_location": "L287",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "claude_claude_idle_clicker_design_architecture_records",
-      "target": "claude_claude_file_map",
-      "confidence_score": 1.0
+      "target": "claude_claude_file_map"
     },
     {
       "relation": "contains",
@@ -12621,9 +12994,9 @@
       "source_file": ".claude/CLAUDE.md",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "claude_claude_idle_clicker_design_architecture_records",
-      "target": "claude_claude_game_overview",
-      "confidence_score": 1.0
+      "target": "claude_claude_game_overview"
     },
     {
       "relation": "contains",
@@ -12631,9 +13004,9 @@
       "source_file": ".claude/CLAUDE.md",
       "source_location": "L338",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "claude_claude_idle_clicker_design_architecture_records",
-      "target": "claude_claude_graphify",
-      "confidence_score": 1.0
+      "target": "claude_claude_graphify"
     },
     {
       "relation": "contains",
@@ -12641,9 +13014,9 @@
       "source_file": ".claude/CLAUDE.md",
       "source_location": "L27",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "claude_claude_idle_clicker_design_architecture_records",
-      "target": "claude_claude_systems",
-      "confidence_score": 1.0
+      "target": "claude_claude_systems"
     },
     {
       "relation": "contains",
@@ -12651,9 +13024,9 @@
       "source_file": ".claude/CLAUDE.md",
       "source_location": "L21",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "claude_claude_idle_clicker_design_architecture_records",
-      "target": "claude_claude_tech_stack",
-      "confidence_score": 1.0
+      "target": "claude_claude_tech_stack"
     },
     {
       "relation": "contains",
@@ -12661,9 +13034,9 @@
       "source_file": ".claude/CLAUDE.md",
       "source_location": "L269",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "claude_claude_idle_clicker_design_architecture_records",
-      "target": "claude_claude_ui_structure",
-      "confidence_score": 1.0
+      "target": "claude_claude_ui_structure"
     },
     {
       "relation": "contains",
@@ -12671,9 +13044,9 @@
       "source_file": ".claude/CLAUDE.md",
       "source_location": "L137",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "claude_claude_systems",
-      "target": "claude_claude_area_map",
-      "confidence_score": 1.0
+      "target": "claude_claude_area_map"
     },
     {
       "relation": "contains",
@@ -12681,9 +13054,9 @@
       "source_file": ".claude/CLAUDE.md",
       "source_location": "L29",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "claude_claude_systems",
-      "target": "claude_claude_combat",
-      "confidence_score": 1.0
+      "target": "claude_claude_combat"
     },
     {
       "relation": "contains",
@@ -12691,9 +13064,9 @@
       "source_file": ".claude/CLAUDE.md",
       "source_location": "L56",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "claude_claude_systems",
-      "target": "claude_claude_equipment",
-      "confidence_score": 1.0
+      "target": "claude_claude_equipment"
     },
     {
       "relation": "contains",
@@ -12701,9 +13074,9 @@
       "source_file": ".claude/CLAUDE.md",
       "source_location": "L171",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "claude_claude_systems",
-      "target": "claude_claude_essence_upgrades",
-      "confidence_score": 1.0
+      "target": "claude_claude_essence_upgrades"
     },
     {
       "relation": "contains",
@@ -12711,9 +13084,9 @@
       "source_file": ".claude/CLAUDE.md",
       "source_location": "L126",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "claude_claude_systems",
-      "target": "claude_claude_forging_anvil",
-      "confidence_score": 1.0
+      "target": "claude_claude_forging_anvil"
     },
     {
       "relation": "contains",
@@ -12721,9 +13094,9 @@
       "source_file": ".claude/CLAUDE.md",
       "source_location": "L73",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "claude_claude_systems",
-      "target": "claude_claude_item_generation",
-      "confidence_score": 1.0
+      "target": "claude_claude_item_generation"
     },
     {
       "relation": "contains",
@@ -12731,9 +13104,9 @@
       "source_file": ".claude/CLAUDE.md",
       "source_location": "L98",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "claude_claude_systems",
-      "target": "claude_claude_item_icons",
-      "confidence_score": 1.0
+      "target": "claude_claude_item_icons"
     },
     {
       "relation": "contains",
@@ -12741,9 +13114,9 @@
       "source_file": ".claude/CLAUDE.md",
       "source_location": "L113",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "claude_claude_systems",
-      "target": "claude_claude_prestige_ascension",
-      "confidence_score": 1.0
+      "target": "claude_claude_prestige_ascension"
     },
     {
       "relation": "contains",
@@ -12751,9 +13124,9 @@
       "source_file": ".claude/CLAUDE.md",
       "source_location": "L155",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "claude_claude_systems",
-      "target": "claude_claude_scraps",
-      "confidence_score": 1.0
+      "target": "claude_claude_scraps"
     },
     {
       "relation": "contains",
@@ -12761,9 +13134,9 @@
       "source_file": ".claude/CLAUDE.md",
       "source_location": "L185",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "claude_claude_systems",
-      "target": "claude_claude_token_upgrade_tree",
-      "confidence_score": 1.0
+      "target": "claude_claude_token_upgrade_tree"
     },
     {
       "relation": "contains",
@@ -12771,9 +13144,9 @@
       "source_file": ".claude/CLAUDE.md",
       "source_location": "L41",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "claude_claude_systems",
-      "target": "claude_claude_wave_progression",
-      "confidence_score": 1.0
+      "target": "claude_claude_wave_progression"
     },
     {
       "relation": "contains",
@@ -12781,9 +13154,9 @@
       "source_file": ".claude/CLAUDE.md",
       "source_location": "L228",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "claude_claude_architectural_patterns",
-      "target": "claude_claude_event_driven_ui",
-      "confidence_score": 1.0
+      "target": "claude_claude_event_driven_ui"
     },
     {
       "relation": "contains",
@@ -12791,9 +13164,9 @@
       "source_file": ".claude/CLAUDE.md",
       "source_location": "L234",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "claude_claude_architectural_patterns",
-      "target": "claude_claude_itemgroup",
-      "confidence_score": 1.0
+      "target": "claude_claude_itemgroup"
     },
     {
       "relation": "contains",
@@ -12801,9 +13174,9 @@
       "source_file": ".claude/CLAUDE.md",
       "source_location": "L225",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "claude_claude_architectural_patterns",
-      "target": "claude_claude_module_singletons",
-      "confidence_score": 1.0
+      "target": "claude_claude_module_singletons"
     },
     {
       "relation": "contains",
@@ -12811,9 +13184,9 @@
       "source_file": ".claude/CLAUDE.md",
       "source_location": "L231",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "claude_claude_architectural_patterns",
-      "target": "claude_claude_no_build_step",
-      "confidence_score": 1.0
+      "target": "claude_claude_no_build_step"
     },
     {
       "relation": "contains",
@@ -12821,9 +13194,9 @@
       "source_file": ".claude/CLAUDE.md",
       "source_location": "L253",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "claude_claude_balance_reference",
-      "target": "claude_claude_quest_system",
-      "confidence_score": 1.0
+      "target": "claude_claude_quest_system"
     },
     {
       "relation": "contains",
@@ -12831,9 +13204,9 @@
       "source_file": ".claude/CLAUDE.md",
       "source_location": "L326",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "claude_claude_file_map",
-      "target": "claude_claude_currency_persistence_summary",
-      "confidence_score": 1.0
+      "target": "claude_claude_currency_persistence_summary"
     },
     {
       "relation": "contains",
@@ -12841,9 +13214,9 @@
       "source_file": ".claude/skills/balance-check/SKILL.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "balance_check_skill",
-      "target": "balance_check_skill_balance_check_idle_web",
-      "confidence_score": 1.0
+      "target": "balance_check_skill_balance_check_idle_web"
     },
     {
       "relation": "contains",
@@ -12851,9 +13224,9 @@
       "source_file": ".claude/skills/balance-check/SKILL.md",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "balance_check_skill_balance_check_idle_web",
-      "target": "balance_check_skill_core_formulas",
-      "confidence_score": 1.0
+      "target": "balance_check_skill_core_formulas"
     },
     {
       "relation": "contains",
@@ -12861,9 +13234,9 @@
       "source_file": ".claude/skills/balance-check/SKILL.md",
       "source_location": "L55",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "balance_check_skill_balance_check_idle_web",
-      "target": "balance_check_skill_example_usage",
-      "confidence_score": 1.0
+      "target": "balance_check_skill_example_usage"
     },
     {
       "relation": "contains",
@@ -12871,9 +13244,9 @@
       "source_file": ".claude/skills/balance-check/SKILL.md",
       "source_location": "L98",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "balance_check_skill_balance_check_idle_web",
-      "target": "balance_check_skill_when_to_use",
-      "confidence_score": 1.0
+      "target": "balance_check_skill_when_to_use"
     },
     {
       "relation": "contains",
@@ -12881,9 +13254,9 @@
       "source_file": ".claude/skills/graphify/SKILL.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "graphify_skill",
-      "target": "graphify_skill_graphify",
-      "confidence_score": 1.0
+      "target": "graphify_skill_graphify"
     },
     {
       "relation": "contains",
@@ -12891,9 +13264,9 @@
       "source_file": ".claude/skills/graphify/SKILL.md",
       "source_location": "L599",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "graphify_skill_graphify",
-      "target": "graphify_skill_for_graphify_add_and_watch",
-      "confidence_score": 1.0
+      "target": "graphify_skill_for_graphify_add_and_watch"
     },
     {
       "relation": "contains",
@@ -12901,9 +13274,9 @@
       "source_file": ".claude/skills/graphify/SKILL.md",
       "source_location": "L587",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "graphify_skill_graphify",
-      "target": "graphify_skill_for_graphify_query",
-      "confidence_score": 1.0
+      "target": "graphify_skill_for_graphify_query"
     },
     {
       "relation": "contains",
@@ -12911,9 +13284,9 @@
       "source_file": ".claude/skills/graphify/SKILL.md",
       "source_location": "L605",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "graphify_skill_graphify",
-      "target": "graphify_skill_for_the_commit_hook_and_native_claude_md_integration",
-      "confidence_score": 1.0
+      "target": "graphify_skill_for_the_commit_hook_and_native_claude_md_integration"
     },
     {
       "relation": "contains",
@@ -12921,9 +13294,9 @@
       "source_file": ".claude/skills/graphify/SKILL.md",
       "source_location": "L581",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "graphify_skill_graphify",
-      "target": "graphify_skill_for_update_and_cluster_only",
-      "confidence_score": 1.0
+      "target": "graphify_skill_for_update_and_cluster_only"
     },
     {
       "relation": "contains",
@@ -12931,9 +13304,9 @@
       "source_file": ".claude/skills/graphify/SKILL.md",
       "source_location": "L611",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "graphify_skill_graphify",
-      "target": "graphify_skill_honesty_rules",
-      "confidence_score": 1.0
+      "target": "graphify_skill_honesty_rules"
     },
     {
       "relation": "contains",
@@ -12941,9 +13314,9 @@
       "source_file": ".claude/skills/graphify/SKILL.md",
       "source_location": "L563",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "graphify_skill_graphify",
-      "target": "graphify_skill_interpreter_guard_for_subcommands",
-      "confidence_score": 1.0
+      "target": "graphify_skill_interpreter_guard_for_subcommands"
     },
     {
       "relation": "contains",
@@ -12951,9 +13324,9 @@
       "source_file": ".claude/skills/graphify/SKILL.md",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "graphify_skill_graphify",
-      "target": "graphify_skill_usage",
-      "confidence_score": 1.0
+      "target": "graphify_skill_usage"
     },
     {
       "relation": "contains",
@@ -12961,9 +13334,9 @@
       "source_file": ".claude/skills/graphify/SKILL.md",
       "source_location": "L45",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "graphify_skill_graphify",
-      "target": "graphify_skill_what_graphify_is_for",
-      "confidence_score": 1.0
+      "target": "graphify_skill_what_graphify_is_for"
     },
     {
       "relation": "contains",
@@ -12971,9 +13344,9 @@
       "source_file": ".claude/skills/graphify/SKILL.md",
       "source_location": "L49",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "graphify_skill_graphify",
-      "target": "graphify_skill_what_you_must_do_when_invoked",
-      "confidence_score": 1.0
+      "target": "graphify_skill_what_you_must_do_when_invoked"
     },
     {
       "relation": "contains",
@@ -12981,9 +13354,9 @@
       "source_file": ".claude/skills/graphify/SKILL.md",
       "source_location": "L61",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "graphify_skill_what_you_must_do_when_invoked",
-      "target": "graphify_skill_step_0_github_repos_and_multi_path_merge_only_if_a_url_or_several_paths",
-      "confidence_score": 1.0
+      "target": "graphify_skill_step_0_github_repos_and_multi_path_merge_only_if_a_url_or_several_paths"
     },
     {
       "relation": "contains",
@@ -12991,9 +13364,9 @@
       "source_file": ".claude/skills/graphify/SKILL.md",
       "source_location": "L65",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "graphify_skill_what_you_must_do_when_invoked",
-      "target": "graphify_skill_step_1_ensure_graphify_is_installed",
-      "confidence_score": 1.0
+      "target": "graphify_skill_step_1_ensure_graphify_is_installed"
     },
     {
       "relation": "contains",
@@ -13001,9 +13374,9 @@
       "source_file": ".claude/skills/graphify/SKILL.md",
       "source_location": "L144",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "graphify_skill_what_you_must_do_when_invoked",
-      "target": "graphify_skill_step_2_5_video_and_audio_only_if_video_files_detected",
-      "confidence_score": 1.0
+      "target": "graphify_skill_step_2_5_video_and_audio_only_if_video_files_detected"
     },
     {
       "relation": "contains",
@@ -13011,9 +13384,9 @@
       "source_file": ".claude/skills/graphify/SKILL.md",
       "source_location": "L107",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "graphify_skill_what_you_must_do_when_invoked",
-      "target": "graphify_skill_step_2_detect_files",
-      "confidence_score": 1.0
+      "target": "graphify_skill_step_2_detect_files"
     },
     {
       "relation": "contains",
@@ -13021,9 +13394,9 @@
       "source_file": ".claude/skills/graphify/SKILL.md",
       "source_location": "L148",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "graphify_skill_what_you_must_do_when_invoked",
-      "target": "graphify_skill_step_3_extract_entities_and_relationships",
-      "confidence_score": 1.0
+      "target": "graphify_skill_step_3_extract_entities_and_relationships"
     },
     {
       "relation": "contains",
@@ -13031,9 +13404,9 @@
       "source_file": ".claude/skills/graphify/SKILL.md",
       "source_location": "L370",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "graphify_skill_what_you_must_do_when_invoked",
-      "target": "graphify_skill_step_4_build_graph_cluster_analyze_generate_outputs",
-      "confidence_score": 1.0
+      "target": "graphify_skill_step_4_build_graph_cluster_analyze_generate_outputs"
     },
     {
       "relation": "contains",
@@ -13041,9 +13414,9 @@
       "source_file": ".claude/skills/graphify/SKILL.md",
       "source_location": "L422",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "graphify_skill_what_you_must_do_when_invoked",
-      "target": "graphify_skill_step_5_label_communities",
-      "confidence_score": 1.0
+      "target": "graphify_skill_step_5_label_communities"
     },
     {
       "relation": "contains",
@@ -13051,9 +13424,9 @@
       "source_file": ".claude/skills/graphify/SKILL.md",
       "source_location": "L462",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "graphify_skill_what_you_must_do_when_invoked",
-      "target": "graphify_skill_step_6_generate_obsidian_vault_opt_in_html",
-      "confidence_score": 1.0
+      "target": "graphify_skill_step_6_generate_obsidian_vault_opt_in_html"
     },
     {
       "relation": "contains",
@@ -13061,9 +13434,9 @@
       "source_file": ".claude/skills/graphify/SKILL.md",
       "source_location": "L488",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "graphify_skill_what_you_must_do_when_invoked",
-      "target": "graphify_skill_step_9_save_manifest_update_cost_tracker_clean_up_and_report",
-      "confidence_score": 1.0
+      "target": "graphify_skill_step_9_save_manifest_update_cost_tracker_clean_up_and_report"
     },
     {
       "relation": "contains",
@@ -13071,9 +13444,9 @@
       "source_file": ".claude/skills/graphify/SKILL.md",
       "source_location": "L482",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "graphify_skill_what_you_must_do_when_invoked",
-      "target": "graphify_skill_steps_6b_8_wiki_neo4j_falkordb_svg_graphml_mcp_benchmark_only_on_their_flags",
-      "confidence_score": 1.0
+      "target": "graphify_skill_steps_6b_8_wiki_neo4j_falkordb_svg_graphml_mcp_benchmark_only_on_their_flags"
     },
     {
       "relation": "contains",
@@ -13081,9 +13454,9 @@
       "source_file": ".claude/skills/graphify/SKILL.md",
       "source_location": "L165",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "graphify_skill_step_3_extract_entities_and_relationships",
-      "target": "graphify_skill_part_a_structural_extraction_for_code_files",
-      "confidence_score": 1.0
+      "target": "graphify_skill_part_a_structural_extraction_for_code_files"
     },
     {
       "relation": "contains",
@@ -13091,9 +13464,9 @@
       "source_file": ".claude/skills/graphify/SKILL.md",
       "source_location": "L191",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "graphify_skill_step_3_extract_entities_and_relationships",
-      "target": "graphify_skill_part_b_semantic_extraction_parallel_subagents",
-      "confidence_score": 1.0
+      "target": "graphify_skill_part_b_semantic_extraction_parallel_subagents"
     },
     {
       "relation": "contains",
@@ -13101,9 +13474,9 @@
       "source_file": ".claude/skills/graphify/SKILL.md",
       "source_location": "L336",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "graphify_skill_step_3_extract_entities_and_relationships",
-      "target": "graphify_skill_part_c_merge_ast_semantic_into_final_extraction",
-      "confidence_score": 1.0
+      "target": "graphify_skill_part_c_merge_ast_semantic_into_final_extraction"
     },
     {
       "relation": "contains",
@@ -13111,9 +13484,9 @@
       "source_file": ".claude/skills/graphify/references/add-watch.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "references_add_watch",
-      "target": "references_add_watch_graphify_reference_add_a_url_and_watch_a_folder",
-      "confidence_score": 1.0
+      "target": "references_add_watch_graphify_reference_add_a_url_and_watch_a_folder"
     },
     {
       "relation": "contains",
@@ -13121,9 +13494,9 @@
       "source_file": ".claude/skills/graphify/references/add-watch.md",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "references_add_watch_graphify_reference_add_a_url_and_watch_a_folder",
-      "target": "references_add_watch_for_graphify_add",
-      "confidence_score": 1.0
+      "target": "references_add_watch_for_graphify_add"
     },
     {
       "relation": "contains",
@@ -13131,9 +13504,9 @@
       "source_file": ".claude/skills/graphify/references/add-watch.md",
       "source_location": "L39",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "references_add_watch_graphify_reference_add_a_url_and_watch_a_folder",
-      "target": "references_add_watch_for_watch",
-      "confidence_score": 1.0
+      "target": "references_add_watch_for_watch"
     },
     {
       "relation": "contains",
@@ -13141,9 +13514,9 @@
       "source_file": ".claude/skills/graphify/references/exports.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "references_exports",
-      "target": "references_exports_graphify_reference_extra_exports_and_benchmark",
-      "confidence_score": 1.0
+      "target": "references_exports_graphify_reference_extra_exports_and_benchmark"
     },
     {
       "relation": "contains",
@@ -13151,9 +13524,9 @@
       "source_file": ".claude/skills/graphify/references/exports.md",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "references_exports_graphify_reference_extra_exports_and_benchmark",
-      "target": "references_exports_step_6b_wiki_only_if_wiki_flag",
-      "confidence_score": 1.0
+      "target": "references_exports_step_6b_wiki_only_if_wiki_flag"
     },
     {
       "relation": "contains",
@@ -13161,9 +13534,9 @@
       "source_file": ".claude/skills/graphify/references/exports.md",
       "source_location": "L15",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "references_exports_graphify_reference_extra_exports_and_benchmark",
-      "target": "references_exports_step_7_neo4j_export_only_if_neo4j_or_neo4j_push_flag",
-      "confidence_score": 1.0
+      "target": "references_exports_step_7_neo4j_export_only_if_neo4j_or_neo4j_push_flag"
     },
     {
       "relation": "contains",
@@ -13171,9 +13544,9 @@
       "source_file": ".claude/skills/graphify/references/exports.md",
       "source_location": "L31",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "references_exports_graphify_reference_extra_exports_and_benchmark",
-      "target": "references_exports_step_7a_falkordb_export_only_if_falkordb_or_falkordb_push_flag",
-      "confidence_score": 1.0
+      "target": "references_exports_step_7a_falkordb_export_only_if_falkordb_or_falkordb_push_flag"
     },
     {
       "relation": "contains",
@@ -13181,9 +13554,9 @@
       "source_file": ".claude/skills/graphify/references/exports.md",
       "source_location": "L47",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "references_exports_graphify_reference_extra_exports_and_benchmark",
-      "target": "references_exports_step_7b_svg_export_only_if_svg_flag",
-      "confidence_score": 1.0
+      "target": "references_exports_step_7b_svg_export_only_if_svg_flag"
     },
     {
       "relation": "contains",
@@ -13191,9 +13564,9 @@
       "source_file": ".claude/skills/graphify/references/exports.md",
       "source_location": "L53",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "references_exports_graphify_reference_extra_exports_and_benchmark",
-      "target": "references_exports_step_7c_graphml_export_only_if_graphml_flag",
-      "confidence_score": 1.0
+      "target": "references_exports_step_7c_graphml_export_only_if_graphml_flag"
     },
     {
       "relation": "contains",
@@ -13201,9 +13574,9 @@
       "source_file": ".claude/skills/graphify/references/exports.md",
       "source_location": "L59",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "references_exports_graphify_reference_extra_exports_and_benchmark",
-      "target": "references_exports_step_7d_mcp_server_only_if_mcp_flag",
-      "confidence_score": 1.0
+      "target": "references_exports_step_7d_mcp_server_only_if_mcp_flag"
     },
     {
       "relation": "contains",
@@ -13211,9 +13584,9 @@
       "source_file": ".claude/skills/graphify/references/exports.md",
       "source_location": "L79",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "references_exports_graphify_reference_extra_exports_and_benchmark",
-      "target": "references_exports_step_8_token_reduction_benchmark_only_if_total_words_5000",
-      "confidence_score": 1.0
+      "target": "references_exports_step_8_token_reduction_benchmark_only_if_total_words_5000"
     },
     {
       "relation": "contains",
@@ -13221,9 +13594,9 @@
       "source_file": ".claude/skills/graphify/references/extraction-spec.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "references_extraction_spec",
-      "target": "references_extraction_spec_graphify_reference_extraction_subagent_prompt",
-      "confidence_score": 1.0
+      "target": "references_extraction_spec_graphify_reference_extraction_subagent_prompt"
     },
     {
       "relation": "contains",
@@ -13231,9 +13604,9 @@
       "source_file": ".claude/skills/graphify/references/github-and-merge.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "references_github_and_merge",
-      "target": "references_github_and_merge_graphify_reference_github_clone_and_cross_repo_merge",
-      "confidence_score": 1.0
+      "target": "references_github_and_merge_graphify_reference_github_clone_and_cross_repo_merge"
     },
     {
       "relation": "contains",
@@ -13241,9 +13614,9 @@
       "source_file": ".claude/skills/graphify/references/github-and-merge.md",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "references_github_and_merge_graphify_reference_github_clone_and_cross_repo_merge",
-      "target": "references_github_and_merge_step_0_clone_github_repo_s_only_if_a_github_url_was_given",
-      "confidence_score": 1.0
+      "target": "references_github_and_merge_step_0_clone_github_repo_s_only_if_a_github_url_was_given"
     },
     {
       "relation": "contains",
@@ -13251,9 +13624,9 @@
       "source_file": ".claude/skills/graphify/references/hooks.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "references_hooks",
-      "target": "references_hooks_graphify_reference_commit_hook_and_native_claude_md_integration",
-      "confidence_score": 1.0
+      "target": "references_hooks_graphify_reference_commit_hook_and_native_claude_md_integration"
     },
     {
       "relation": "contains",
@@ -13261,9 +13634,9 @@
       "source_file": ".claude/skills/graphify/references/hooks.md",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "references_hooks_graphify_reference_commit_hook_and_native_claude_md_integration",
-      "target": "references_hooks_for_git_commit_hook",
-      "confidence_score": 1.0
+      "target": "references_hooks_for_git_commit_hook"
     },
     {
       "relation": "contains",
@@ -13271,9 +13644,9 @@
       "source_file": ".claude/skills/graphify/references/hooks.md",
       "source_location": "L21",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "references_hooks_graphify_reference_commit_hook_and_native_claude_md_integration",
-      "target": "references_hooks_for_native_claude_md_integration",
-      "confidence_score": 1.0
+      "target": "references_hooks_for_native_claude_md_integration"
     },
     {
       "relation": "contains",
@@ -13281,9 +13654,9 @@
       "source_file": ".claude/skills/graphify/references/query.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "references_query",
-      "target": "references_query_graphify_reference_query_path_explain",
-      "confidence_score": 1.0
+      "target": "references_query_graphify_reference_query_path_explain"
     },
     {
       "relation": "contains",
@@ -13291,9 +13664,9 @@
       "source_file": ".claude/skills/graphify/references/query.md",
       "source_location": "L246",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "references_query_graphify_reference_query_path_explain",
-      "target": "references_query_for_graphify_explain",
-      "confidence_score": 1.0
+      "target": "references_query_for_graphify_explain"
     },
     {
       "relation": "contains",
@@ -13301,9 +13674,9 @@
       "source_file": ".claude/skills/graphify/references/query.md",
       "source_location": "L178",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "references_query_graphify_reference_query_path_explain",
-      "target": "references_query_for_graphify_path",
-      "confidence_score": 1.0
+      "target": "references_query_for_graphify_path"
     },
     {
       "relation": "contains",
@@ -13311,9 +13684,9 @@
       "source_file": ".claude/skills/graphify/references/query.md",
       "source_location": "L23",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "references_query_graphify_reference_query_path_explain",
-      "target": "references_query_step_0_constrained_query_expansion_required_before_traversal",
-      "confidence_score": 1.0
+      "target": "references_query_step_0_constrained_query_expansion_required_before_traversal"
     },
     {
       "relation": "contains",
@@ -13321,9 +13694,9 @@
       "source_file": ".claude/skills/graphify/references/query.md",
       "source_location": "L61",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "references_query_graphify_reference_query_path_explain",
-      "target": "references_query_step_1_traversal",
-      "confidence_score": 1.0
+      "target": "references_query_step_1_traversal"
     },
     {
       "relation": "contains",
@@ -13331,9 +13704,9 @@
       "source_file": ".claude/skills/graphify/references/transcribe.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "references_transcribe",
-      "target": "references_transcribe_graphify_reference_transcribe_video_and_audio",
-      "confidence_score": 1.0
+      "target": "references_transcribe_graphify_reference_transcribe_video_and_audio"
     },
     {
       "relation": "contains",
@@ -13341,9 +13714,9 @@
       "source_file": ".claude/skills/graphify/references/transcribe.md",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "references_transcribe_graphify_reference_transcribe_video_and_audio",
-      "target": "references_transcribe_step_2_5_transcribe_video_audio_files_only_if_video_files_detected",
-      "confidence_score": 1.0
+      "target": "references_transcribe_step_2_5_transcribe_video_audio_files_only_if_video_files_detected"
     },
     {
       "relation": "contains",
@@ -13351,9 +13724,9 @@
       "source_file": ".claude/skills/graphify/references/update.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "references_update",
-      "target": "references_update_graphify_reference_incremental_update_and_cluster_only",
-      "confidence_score": 1.0
+      "target": "references_update_graphify_reference_incremental_update_and_cluster_only"
     },
     {
       "relation": "contains",
@@ -13361,9 +13734,9 @@
       "source_file": ".claude/skills/graphify/references/update.md",
       "source_location": "L175",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "references_update_graphify_reference_incremental_update_and_cluster_only",
-      "target": "references_update_for_cluster_only",
-      "confidence_score": 1.0
+      "target": "references_update_for_cluster_only"
     },
     {
       "relation": "contains",
@@ -13371,9 +13744,9 @@
       "source_file": ".claude/skills/graphify/references/update.md",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "references_update_graphify_reference_incremental_update_and_cluster_only",
-      "target": "references_update_for_update_incremental_re_extraction",
-      "confidence_score": 1.0
+      "target": "references_update_for_update_incremental_re_extraction"
     },
     {
       "relation": "contains",
@@ -13381,9 +13754,9 @@
       "source_file": ".claude/skills/run/SKILL.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "run_skill",
-      "target": "run_skill_run_idle_web",
-      "confidence_score": 1.0
+      "target": "run_skill_run_idle_web"
     },
     {
       "relation": "contains",
@@ -13391,9 +13764,9 @@
       "source_file": ".claude/skills/run/SKILL.md",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "run_skill_run_idle_web",
-      "target": "run_skill_steps",
-      "confidence_score": 1.0
+      "target": "run_skill_steps"
     },
     {
       "relation": "contains",
@@ -13401,9 +13774,9 @@
       "source_file": ".claude/skills/run/SKILL.md",
       "source_location": "L28",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "run_skill_run_idle_web",
-      "target": "run_skill_stopping_the_server",
-      "confidence_score": 1.0
+      "target": "run_skill_stopping_the_server"
     },
     {
       "relation": "contains",
@@ -13411,9 +13784,9 @@
       "source_file": ".claude/skills/scaffold-module/SKILL.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scaffold_module_skill",
-      "target": "scaffold_module_skill_scaffold_module_idle_web",
-      "confidence_score": 1.0
+      "target": "scaffold_module_skill_scaffold_module_idle_web"
     },
     {
       "relation": "contains",
@@ -13421,9 +13794,9 @@
       "source_file": ".claude/skills/scaffold-module/SKILL.md",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scaffold_module_skill_scaffold_module_idle_web",
-      "target": "scaffold_module_skill_available_singletons",
-      "confidence_score": 1.0
+      "target": "scaffold_module_skill_available_singletons"
     },
     {
       "relation": "contains",
@@ -13431,9 +13804,9 @@
       "source_file": ".claude/skills/scaffold-module/SKILL.md",
       "source_location": "L50",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scaffold_module_skill_scaffold_module_idle_web",
-      "target": "scaffold_module_skill_canonical_ui_module_pattern",
-      "confidence_score": 1.0
+      "target": "scaffold_module_skill_canonical_ui_module_pattern"
     },
     {
       "relation": "contains",
@@ -13441,9 +13814,9 @@
       "source_file": ".claude/skills/scaffold-module/SKILL.md",
       "source_location": "L26",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scaffold_module_skill_scaffold_module_idle_web",
-      "target": "scaffold_module_skill_event_arrays_on_gamemanager",
-      "confidence_score": 1.0
+      "target": "scaffold_module_skill_event_arrays_on_gamemanager"
     },
     {
       "relation": "contains",
@@ -13451,9 +13824,9 @@
       "source_file": ".claude/skills/scaffold-module/SKILL.md",
       "source_location": "L91",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scaffold_module_skill_scaffold_module_idle_web",
-      "target": "scaffold_module_skill_rules",
-      "confidence_score": 1.0
+      "target": "scaffold_module_skill_rules"
     },
     {
       "relation": "contains",
@@ -13461,9 +13834,9 @@
       "source_file": ".claude/skills/scaffold-module/SKILL.md",
       "source_location": "L75",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scaffold_module_skill_scaffold_module_idle_web",
-      "target": "scaffold_module_skill_wiring_a_new_module",
-      "confidence_score": 1.0
+      "target": "scaffold_module_skill_wiring_a_new_module"
     },
     {
       "relation": "contains",
@@ -13471,9 +13844,9 @@
       "source_file": ".claude/skills/verify/SKILL.md",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "verify_skill",
-      "target": "verify_skill_verify_idle_web",
-      "confidence_score": 1.0
+      "target": "verify_skill_verify_idle_web"
     },
     {
       "relation": "contains",
@@ -13481,9 +13854,9 @@
       "source_file": ".claude/skills/verify/SKILL.md",
       "source_location": "L18",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "verify_skill_verify_idle_web",
-      "target": "verify_skill_what_not_to_do",
-      "confidence_score": 1.0
+      "target": "verify_skill_what_not_to_do"
     },
     {
       "relation": "contains",
@@ -13491,9 +13864,9 @@
       "source_file": ".claude/skills/verify/SKILL.md",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "verify_skill_verify_idle_web",
-      "target": "verify_skill_what_to_do",
-      "confidence_score": 1.0
+      "target": "verify_skill_what_to_do"
     },
     {
       "relation": "conceptually_related_to",
@@ -14304,5 +14677,5 @@
       "source_file": "index.html"
     }
   ],
-  "built_at_commit": "fd9bffa697a9ecfa02eb8ee52d394473adb61eac"
+  "built_at_commit": "cba587493e8821c352fb2d720619ad0ada50b9ba"
 }

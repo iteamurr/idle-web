@@ -5,13 +5,13 @@
     "semantic_hash": "e1073342e958ac9f00716938c8f165e3"
   },
   ".claude/settings.local.json": {
-    "mtime": 1781692231.0049174,
-    "ast_hash": "8b452c04e174e0b7eb022f82b27b2d79",
-    "semantic_hash": "8b452c04e174e0b7eb022f82b27b2d79"
+    "mtime": 1781802948.0072706,
+    "ast_hash": "6b0b8190ae82978ece828e5ec9948088",
+    "semantic_hash": ""
   },
   "src/combat/enemy.js": {
-    "mtime": 1781726187.7268736,
-    "ast_hash": "4483462925bf8dcf929af2a7b7009979",
+    "mtime": 1781729459.367646,
+    "ast_hash": "1cc48e78d54f4237fb6fc8a4a55b8cc1",
     "semantic_hash": ""
   },
   "src/combat/hero.js": {
@@ -50,9 +50,9 @@
     "semantic_hash": "4a469fb951a3572280c11aec5806382a"
   },
   "src/items/enchantmentData.js": {
-    "mtime": 1781724634.1384125,
-    "ast_hash": "c58a94610c38aedbfbe2492dc6a83400",
-    "semantic_hash": "c58a94610c38aedbfbe2492dc6a83400"
+    "mtime": 1781730557.0804672,
+    "ast_hash": "66fadf45f751bfffef25e52de94c3241",
+    "semantic_hash": ""
   },
   "src/items/equipmentManager.js": {
     "mtime": 1781726201.083311,
@@ -75,8 +75,8 @@
     "semantic_hash": "e279919ea0c828603f5702b17723e4b6"
   },
   "src/main.js": {
-    "mtime": 1781726327.6119273,
-    "ast_hash": "cdfc772a5242f168827f31b52e1bd691",
+    "mtime": 1781727831.7741182,
+    "ast_hash": "966b84bb5cb440a88ff54b427b4ab039",
     "semantic_hash": ""
   },
   "src/quests/questDefinitions.js": {
@@ -85,9 +85,9 @@
     "semantic_hash": "571e5150aa2ffc7e380246069c938087"
   },
   "src/quests/questManager.js": {
-    "mtime": 1781713670.2194812,
-    "ast_hash": "d36547fbfcfc9b133d5d2777eb1bbacf",
-    "semantic_hash": "d36547fbfcfc9b133d5d2777eb1bbacf"
+    "mtime": 1781803364.2347338,
+    "ast_hash": "71a942f4e89ab6558494046358a5566d",
+    "semantic_hash": ""
   },
   "src/ui/adminPanel.js": {
     "mtime": 1781726258.7911592,
@@ -95,8 +95,8 @@
     "semantic_hash": ""
   },
   "src/ui/anvilButton.js": {
-    "mtime": 1781726268.9961698,
-    "ast_hash": "9d858db596741a4c238b550ceffabdf3",
+    "mtime": 1781805579.4459453,
+    "ast_hash": "2479b70a3f884a2a42e3f759d9225f59",
     "semantic_hash": ""
   },
   "src/ui/ascendButton.js": {
@@ -105,8 +105,8 @@
     "semantic_hash": "8809726244b9184d71c397039076f82b"
   },
   "src/ui/autoForge.js": {
-    "mtime": 1781726156.178888,
-    "ast_hash": "f9d4247db5da5db59b904a21d53742a6",
+    "mtime": 1781805421.9707696,
+    "ast_hash": "5d69c87530f049624072fc6b39b89bda",
     "semantic_hash": ""
   },
   "src/ui/autoForgeSettings.js": {
@@ -120,9 +120,9 @@
     "semantic_hash": "d8f00a2917e97185030f94fe2de12265"
   },
   "src/ui/combatDisplay.js": {
-    "mtime": 1781724523.5253441,
-    "ast_hash": "05c81e4d476fb90af1fed5675160ca9f",
-    "semantic_hash": "05c81e4d476fb90af1fed5675160ca9f"
+    "mtime": 1781727738.3885505,
+    "ast_hash": "768963110e174637a626b577ae0444ba",
+    "semantic_hash": ""
   },
   "src/ui/essencePanel.js": {
     "mtime": 1781726249.3454728,
@@ -135,19 +135,19 @@
     "semantic_hash": "5c248347f04d424656a3e2c28a198c14"
   },
   "src/ui/gearPanel.js": {
-    "mtime": 1781724687.7387915,
-    "ast_hash": "13508c495fe3c0439cc82a9f51963a16",
-    "semantic_hash": "13508c495fe3c0439cc82a9f51963a16"
+    "mtime": 1781805456.340686,
+    "ast_hash": "4461d414be435edf41756318351a53ac",
+    "semantic_hash": ""
   },
   "src/ui/lockpickPanel.js": {
-    "mtime": 1781699193.107503,
-    "ast_hash": "821862c697e98f9c9320c24eaf3d3f81",
-    "semantic_hash": "821862c697e98f9c9320c24eaf3d3f81"
+    "mtime": 1781803349.1853569,
+    "ast_hash": "9ad639503e19a34230f4f36cfa905d3d",
+    "semantic_hash": ""
   },
   "src/ui/lockpicksDisplay.js": {
-    "mtime": 1781698266.4163227,
-    "ast_hash": "8d5b6cc0960b28eec5b60db5421a069e",
-    "semantic_hash": "8d5b6cc0960b28eec5b60db5421a069e"
+    "mtime": 1781729280.3608732,
+    "ast_hash": "4022b23fba5c69b4956ed696038716e6",
+    "semantic_hash": ""
   },
   "src/ui/mapPanel.js": {
     "mtime": 1781709140.6067836,
@@ -155,9 +155,9 @@
     "semantic_hash": "5e56463e3d8a5ff5b7645134a181a4d3"
   },
   "src/ui/newItemPanel.js": {
-    "mtime": 1781710115.109215,
-    "ast_hash": "75c892373d356d0965f2338908632e4f",
-    "semantic_hash": "75c892373d356d0965f2338908632e4f"
+    "mtime": 1781804576.8728619,
+    "ast_hash": "fff5d0a6cc41a9cefb6c9e285f91cf45",
+    "semantic_hash": ""
   },
   "src/ui/questsPanel.js": {
     "mtime": 1781715041.2332714,
@@ -265,9 +265,9 @@
     "semantic_hash": "79f6c06d1b86fee792c909837f6fc9ee"
   },
   "index.html": {
-    "mtime": 1781724704.6295447,
-    "ast_hash": "1afb33eff039c9ebd2151aa4c500dfc4",
-    "semantic_hash": "1afb33eff039c9ebd2151aa4c500dfc4"
+    "mtime": 1781805469.5733514,
+    "ast_hash": "386dec7e9c5a4398074b4afdbb40a816",
+    "semantic_hash": ""
   },
   "prototype_full_ui.html": {
     "mtime": 1781651091.7331529,
@@ -280,8 +280,18 @@
     "semantic_hash": ""
   },
   "src/ui/sidebarToggle.js": {
-    "mtime": 1781726304.3457768,
-    "ast_hash": "d728a792c6c9b129a66ce3dff8ffc7ff",
+    "mtime": 1781728815.4703374,
+    "ast_hash": "df81cd655b85ba67f5653eaa7db66545",
+    "semantic_hash": ""
+  },
+  "src/ui/enemyInfoPanel.js": {
+    "mtime": 1781731435.6320899,
+    "ast_hash": "b940d8a60589b80a62c02494ea6de430",
+    "semantic_hash": ""
+  },
+  "src/ui/gearInfoPanel.js": {
+    "mtime": 1781731430.2907052,
+    "ast_hash": "97324be57a34f929ebe75296c8844f67",
     "semantic_hash": ""
   }
 }
