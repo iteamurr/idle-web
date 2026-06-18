@@ -4,6 +4,7 @@ import { generateRandom, getTierForWave } from '../items/itemData.js'
 import { equipmentManager } from '../items/equipmentManager.js'
 import { newItemPanel } from './newItemPanel.js'
 import { autoForgeSettings } from './autoForgeSettings.js'
+import { itemBox } from '../items/itemBox.js'
 
 const FORGE_DELAY = 2000
 
@@ -11,8 +12,6 @@ class AutoForge {
   constructor() {
     this._enabled   = false
     this._timer     = null
-    this._reviewing = false
-    this._queue     = new Map()  // ItemType → best item for that slot
     this._wrap      = null
     this._btn       = null
     this._reviewBtn = null
@@ -35,17 +34,9 @@ class AutoForge {
     return false
   }
 
-  _addToQueue(item) {
-    const existing = this._queue.get(item.type)
-    if (!existing || item.value > existing.value) {
-      this._queue.set(item.type, item)
-    }
-    this._updateReviewBtn()
-  }
-
   _updateReviewBtn() {
     if (!this._reviewBtn || !this._reviewCountEl) return
-    const count = this._queue.size
+    const count = itemBox.getAll().length
     this._reviewBtn.classList.toggle('has-items', count > 0)
     this._reviewBtn.disabled = count === 0
     this._reviewCountEl.textContent = count
@@ -55,7 +46,7 @@ class AutoForge {
     if (this._timer) return
     if (this._wrap) {
       this._wrap.classList.remove('forging')
-      void this._wrap.offsetWidth   // force reflow so animation restarts
+      void this._wrap.offsetWidth
       this._wrap.classList.add('forging')
     }
     this._timer = setTimeout(() => {
@@ -76,12 +67,12 @@ class AutoForge {
     if (!gameManager.spendScrap()) return
     const item = generateRandom(getTierForWave(gameManager.maxWave))
     gameManager.fireItemForged()
-    if (!this._shouldDiscard(item)) this._addToQueue(item)
+    if (!this._shouldDiscard(item)) itemBox.add(item)
     this._tryForge()
   }
 
   _tryForge() {
-    if (!this._enabled || this._reviewing || this._timer || this._overlayOpen()) return
+    if (!this._enabled || this._timer || this._overlayOpen()) return
     if (gameManager.scraps <= 0) {
       this._disable()
       return
@@ -96,40 +87,7 @@ class AutoForge {
     this._panel?.classList.remove('show')
   }
 
-  _startReview() {
-    this._reviewing = true
-    const items = [...this._queue.values()]
-    this._queue.clear()
-    this._updateReviewBtn()
-    this._reviewNext(items)
-  }
-
-  _reviewNext(items) {
-    if (!this._reviewing) return
-    if (items.length === 0) {
-      this._reviewing = false
-      this._tryForge()
-      return
-    }
-    const [first, ...rest] = items
-    newItemPanel.show(first)
-
-    const cleanup = () => {
-      const ci = newItemPanel.onClosed.indexOf(onClose)
-      if (ci !== -1) newItemPanel.onClosed.splice(ci, 1)
-      const ki = newItemPanel.onKept.indexOf(onKeep)
-      if (ki !== -1) newItemPanel.onKept.splice(ki, 1)
-    }
-    const onClose = () => { cleanup(); this._reviewNext(rest) }
-    const onKeep  = (item) => { cleanup(); this._addToQueue(item); this._reviewNext(rest) }
-
-    newItemPanel.onClosed.push(onClose)
-    newItemPanel.onKept.push(onKeep)
-  }
-
   reset() {
-    this._queue.clear()
-    this._reviewing = false
     this._disable()
     this._updateReviewBtn()
   }
@@ -160,10 +118,9 @@ class AutoForge {
       }
     })
 
-    this._reviewBtn?.addEventListener('click', () => this._startReview())
-
     gameManager.onScrapsChanged.push(() => this._tryForge())
-    newItemPanel.onClosed.push(() => this._tryForge())
+    newItemPanel.onAlwaysClosed.push(() => this._tryForge())
+    itemBox.onChanged.push(() => this._updateReviewBtn())
   }
 }
 

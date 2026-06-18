@@ -12,9 +12,10 @@ const STAT_LABELS = {
 class NewItemPanel {
   constructor() {
     this._item = null
-    this.onItemEquipped = [] // fires with equipped item type
-    this.onClosed = []       // fires on equip and drop
-    this.onKept   = []       // fires with item when dismissed without decision
+    this.onItemEquipped  = [] // fires with equipped item type
+    this.onClosed        = [] // one-shot: fires on equip or drop
+    this.onKept          = [] // one-shot: fires when dismissed with ✕
+    this.onAlwaysClosed  = [] // permanent: fires on every close (equip/drop/keep)
     this._overlay    = document.getElementById('overlay')
     this._itemName   = document.getElementById('itemName')
     this._itemIcon   = document.getElementById('itemIcon')
@@ -33,8 +34,19 @@ class NewItemPanel {
     this._btnKeep?.addEventListener('click',   () => this._keep())
   }
 
-  show(item) {
+  show(item, { keepHandler = null } = {}) {
+    const prevItem = this._item
+    // Only supersede when an item is already showing — prevents clobbering handlers
+    // that openBoxItem registers before calling show()
+    if (prevItem) {
+      const pendingKept = this.onKept.splice(0)
+      this.onClosed.splice(0)
+      for (const fn of pendingKept) fn(prevItem)
+    }
+
     this._item = item
+    if (keepHandler) this.onKept.push(keepHandler)
+
     const equipped = equipmentManager.getSlot(item.type)
     const equippedVal = equipped ? equipped.value : null
     const lbl = STAT_LABELS[item.statKey]
@@ -79,19 +91,30 @@ class NewItemPanel {
     const item = this._item
     this._overlay.classList.remove('show')
     this._item = null
-    for (const fn of this.onKept) fn(item)
-    for (const fn of this.onClosed) fn()
+    // Fire onKept first — handlers may remove their own onClosed entry via cleanup()
+    const kept = this.onKept.splice(0)
+    for (const fn of kept) fn(item)
+    // Fire remaining onClosed one-shots (cleanup may have already removed some)
+    const closed = this.onClosed.splice(0)
+    for (const fn of closed) fn()
+    for (const fn of this.onAlwaysClosed) fn()
   }
 
   _close() {
     this._overlay.classList.remove('show')
     this._item = null
-    for (const fn of this.onClosed) fn()
+    const fns = this.onClosed.splice(0)
+    this.onKept.splice(0) // discard keepHandlers — equip/drop doesn't save to box
+    for (const fn of fns) fn()
+    for (const fn of this.onAlwaysClosed) fn()
   }
 
   dismiss() {
     this._overlay.classList.remove('show')
     this._item = null
+    this.onKept.splice(0)
+    this.onClosed.splice(0)
+    // onAlwaysClosed not touched — dismiss is silent
   }
 }
 

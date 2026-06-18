@@ -2,6 +2,7 @@ import { gameManager } from '../core/gameManager.js'
 import { generate, generateRandom, ItemTier, getTierForWave } from '../items/itemData.js'
 import { newItemPanel } from './newItemPanel.js'
 import { forgeState } from './forgeState.js'
+import { itemBox } from '../items/itemBox.js'
 
 export function initAnvilButton() {
   const btn      = document.getElementById('forgeBtn')
@@ -35,7 +36,7 @@ export function initAnvilButton() {
     if (locked) forgeState.clearLock()
 
     gameManager.fireItemForged()
-    newItemPanel.show(item)
+    newItemPanel.show(item, { keepHandler: kept => itemBox.add(kept) })
   })
 
   forgeState.onLockChanged.push(updateState)

@@ -146,7 +146,7 @@ class LockpickPanel {
     if (toBox) {
       itemBox.add(item)
     } else {
-      newItemPanel.show(item)
+      newItemPanel.show(item, { keepHandler: kept => itemBox.add(kept) })
     }
   }
 

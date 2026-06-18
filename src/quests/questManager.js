@@ -1,6 +1,7 @@
 import { gameManager } from '../core/gameManager.js'
 import { QUEST_CHAINS } from './questDefinitions.js'
 import { generateRandom } from '../items/itemData.js'
+import { itemBox } from '../items/itemBox.js'
 
 // all chains always visible; stepIndex tracks progress per chain
 class QuestManager {
@@ -89,7 +90,7 @@ class QuestManager {
       gameManager.addTokens(step.reward.value)
     } else if (step.reward.type === 'guaranteedTier') {
       const item = generateRandom(step.reward.value)
-      import('../ui/newItemPanel.js').then(m => m.newItemPanel.show(item))
+      import('../ui/newItemPanel.js').then(m => m.newItemPanel.show(item, { keepHandler: kept => itemBox.add(kept) }))
     } else if (step.reward.type === 'lockpicks') {
       gameManager.addLockpicks(step.reward.value)
     }

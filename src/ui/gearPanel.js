@@ -88,30 +88,20 @@ function attachLockListeners(containerId) {
   })
 }
 
-function renderBoxSlot(item) {
-  const icon = itemIcons[item.type]
-  const label = SLOT_LABELS[item.type]
-  return `
-    <div class="gear-slot box-slot filled" data-box-type="${item.type}" title="${item.name}">
-      <span class="tier-badge tier-${item.tier.toLowerCase()}">${item.tier}</span>
-      <span class="slot-icon">${icon}</span>
-      <div class="slot-type">${label}</div>
-      <div class="slot-name">${item.name}</div>
-    </div>`
+// Review itemBox items sequentially in newItemPanel.
+// Equip/drop removes from box and advances. ✕ stops review, rest stay in box.
+function startBoxReview() {
+  const types = itemBox.getAll().map(i => i.type)
+  if (types.length === 0) return
+  reviewNext(types, 0)
 }
 
-function renderBox() {
-  const group = document.getElementById('box-group')
-  const row   = document.getElementById('gear-box')
-  if (!group || !row) return
-  const items = itemBox.getAll()
-  group.style.display = items.length ? '' : 'none'
-  row.innerHTML = items.map(renderBoxSlot).join('')
-}
+function reviewNext(types, index) {
+  // Skip types that were removed during this review session
+  while (index < types.length && !itemBox.get(types[index])) index++
+  if (index >= types.length) return
 
-function openBoxItem(type) {
-  const item = itemBox.get(type)
-  if (!item) return
+  const item = itemBox.get(types[index])
 
   let done = false
   function cleanup() {
@@ -123,14 +113,14 @@ function openBoxItem(type) {
     if (ki !== -1) newItemPanel.onKept.splice(ki, 1)
   }
 
-  // equip or drop — both close the panel → remove from box
-  function onClose() { itemBox.remove(type); cleanup() }
-  // ✕ / keep — leave in box, just clean up our handlers
+  // Equip or drop: remove from box, advance to next
+  function onClose() { cleanup(); itemBox.remove(item.type); reviewNext(types, index + 1) }
+  // ✕: stop reviewing, remaining items stay in box as-is
   function onKeep() { cleanup() }
 
+  newItemPanel.show(item)
   newItemPanel.onClosed.push(onClose)
   newItemPanel.onKept.push(onKeep)
-  newItemPanel.show(item)
 }
 
 export function initGearPanel() {
@@ -142,7 +132,6 @@ export function initGearPanel() {
 
   gameManager.onEquipChanged.push(render)
   forgeState.onLockChanged.push(render)
-  itemBox.onChanged.push(renderBox)
 
   newItemPanel.onItemEquipped.push(type => {
     const slot = document.querySelector(`.gear-slot[data-type="${type}"]`)
@@ -152,10 +141,7 @@ export function initGearPanel() {
     }
   })
 
-  document.getElementById('gear-box')?.addEventListener('click', e => {
-    const slot = e.target.closest('.box-slot')
-    if (slot) openBoxItem(slot.dataset.boxType)
-  })
+  document.getElementById('reviewBtn')?.addEventListener('click', startBoxReview)
 
   function attachEnchantListeners(containerId) {
     const el = document.getElementById(containerId)
@@ -208,5 +194,4 @@ export function initGearPanel() {
   attachHelpListeners('gear-travel')
 
   render()
-  renderBox()
 }
