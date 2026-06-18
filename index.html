@@ -366,6 +366,8 @@ body {
   padding-left: 5px;
 }
 .gear-row { display: flex; gap: 5px; }
+#gear-armor { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+#gear-travel { display: flex; gap: 5px; }
 .gear-slot {
   flex: 1;
   background: var(--brown-dark);
@@ -661,7 +663,7 @@ body {
 }
 .slot-lock-btn {
   position: absolute;
-  top: 2px;
+  top: 3px;
   right: 2px;
   font-size: 9px;
   opacity: 0.25;
@@ -669,6 +671,9 @@ body {
   line-height: 1;
   padding: 1px;
   user-select: none;
+}
+.gear-slot.filled .slot-lock-btn {
+  top: 18px;
 }
 .gear-slot { position: relative; }
 .gear-slot:hover .slot-lock-btn,
@@ -684,8 +689,8 @@ body {
 }
 .slot-enchant-btn {
   position: absolute;
-  top: 16px;
-  right: 2px;
+  bottom: 2px;
+  left: 2px;
   background: none;
   border: none;
   font-size: 9px;
@@ -1026,6 +1031,7 @@ body {
   position: absolute;
   right: calc(100% + 12px);
   top: 0;
+  bottom: 0;
   width: 204px;
   display: flex;
   flex-direction: column;
@@ -1086,6 +1092,7 @@ body {
 
 /* ─── MAP PANEL ─── */
 .map-panel {
+  margin-top: auto;
   background: rgba(20,10,5,0.92);
   border: 1px solid var(--brown-mid);
   border-radius: 10px;
@@ -1241,6 +1248,7 @@ body {
   margin-top: 2px;
 }
 .gi-ench-desc {
+  color: var(--cream);
   opacity: 0.7;
   font-weight: normal;
 }
@@ -1750,7 +1758,7 @@ body {
       </div>
       <div class="gear-group">
         <div class="gear-group-label">Travel</div>
-        <div class="gear-row" id="gear-travel" style="max-width:160px;"></div>
+        <div class="gear-row" id="gear-travel"></div>
       </div>
     </div>
   </div>
