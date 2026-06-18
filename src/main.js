@@ -31,16 +31,24 @@ import { initSidebarToggle } from './ui/sidebarToggle.js'
 import { initGearInfoPanel } from './ui/gearInfoPanel.js'
 import { initEnemyInfoPanel } from './ui/enemyInfoPanel.js'
 import { gameManager } from './core/gameManager.js'
+import { classManager } from './core/classManager.js'
+import { initClassesPanel, initAbilityBar } from './ui/classesPanel.js'
+import { initCombatEffects } from './ui/combatEffects.js'
 
 // load save before any UI init so UI reads correct state
 saveManager.load()
 
-// apply saved upgrades to live systems immediately after load
+// inject enemy refs to break circular imports
+heroAutoAttack.setEnemy(enemy)
+classManager.setEnemy(enemy)
+
+// wire classManager event subscriptions (raise dead on kill, skeleton clear on prestige)
+classManager.init(gameManager)
+gameManager.onEssenceChanged.push(() => classManager.clearSkeletons())
+
+// apply saved upgrades/class to live systems immediately after load
 hero.recalculateMaxHp()
 heroAutoAttack.start()
-
-// inject enemy into heroAutoAttack here to break the circular import cycle
-heroAutoAttack.setEnemy(enemy)
 
 // init UI
 const tabs = initTabs()
@@ -62,6 +70,9 @@ initBossChallengeButton()
 initAdminPanel()
 initLockpickPanel()
 initMapPanel()
+initClassesPanel()
+initAbilityBar()
+initCombatEffects()
 
 // items closed without decision go to box; clear box on prestige
 newItemPanel.onKept.push(item => itemBox.add(item))
@@ -75,6 +86,12 @@ hero.onDeath.push(() => {
     enemy.isBoss = false
     enemy.spawnForWave(gameManager.wave - 1)
   }
+})
+
+// class selection affects live systems
+classManager.onClassChanged.push(() => {
+  hero.recalculateMaxHp()
+  heroAutoAttack.start()
 })
 
 // react to upgrade purchases that affect live systems

@@ -4,6 +4,7 @@ import { questManager } from '../quests/questManager.js'
 import { upgradeManager } from './upgradeManager.js'
 import { tokenTreeManager } from './tokenTreeManager.js'
 import { heroLevelManager } from './heroLevelManager.js'
+import { classManager } from './classManager.js'
 
 const SAVE_KEY = 'idleClicker_v1'
 let _debounceTimer = null
@@ -26,6 +27,7 @@ function snapshot() {
     upgrades:   upgradeManager.getSerializableState(),
     tokenTree:  tokenTreeManager.getSerializableState(),
     heroLevel:  heroLevelManager.getSerializableState(),
+    classData:  classManager.getSerializableState(),
   }
 }
 
@@ -75,6 +77,10 @@ function load() {
       heroLevelManager.loadState(data.heroLevel)
     }
 
+    if (data.classData) {
+      classManager.loadState(data.classData)
+    }
+
     if (data.tokenTree) {
       tokenTreeManager.loadState(data.tokenTree)
     } else if (data.tokenShop) {
@@ -99,6 +105,7 @@ function startAutoSave() {
   tokenTreeManager.onTreeChanged.push(scheduleSave)
   gameManager.onTokensChanged.push(scheduleSave)
   gameManager.onHeroLevelChanged.push(scheduleSave)
+  classManager.onClassChanged.push(scheduleSave)
 }
 
 function clear() {

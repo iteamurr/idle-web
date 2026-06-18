@@ -1723,6 +1723,215 @@ body {
   0%,100% { box-shadow: 0 0 6px rgba(224,64,64,0.4); }
   50%      { box-shadow: 0 0 14px rgba(224,64,64,0.8); }
 }
+
+/* ─── COMBAT EFFECTS ─── */
+
+/* skeletons */
+.sk-minion {
+  position: absolute;
+  font-size: 15px;
+  pointer-events: none;
+  filter: drop-shadow(0 0 5px rgba(122,90,174,0.9));
+  z-index: 2;
+}
+#sk0 { left: 27%; top: 14px; }
+#sk1 { left: 27%; bottom: 20px; }
+#sk2 { left: 39%; top: 50%; transform: translateY(-50%); }
+
+.sk-minion.spawn { animation: sk-spawn 0.3s ease-out; }
+#sk2.spawn       { animation: sk-spawn-center 0.3s ease-out; }
+.sk-minion.sk-atk { animation: sk-attack 0.18s ease-out; }
+#sk2.sk-atk       { animation: sk-attack-center 0.18s ease-out; }
+
+@keyframes sk-spawn        { from { transform: scale(0) translateY(8px); opacity:0; } to { transform: scale(1); opacity:1; } }
+@keyframes sk-spawn-center { from { transform: translateY(calc(-50% + 8px)) scale(0); opacity:0; } to { transform: translateY(-50%) scale(1); opacity:1; } }
+@keyframes sk-attack        { 0%,100% { transform: translateX(0); } 50% { transform: translateX(7px); } }
+@keyframes sk-attack-center { 0%,100% { transform: translateY(-50%) translateX(0); } 50% { transform: translateY(-50%) translateX(7px); } }
+
+/* warrior shield */
+.shield-sprite {
+  position: absolute;
+  left: 30%;
+  bottom: 24px;
+  font-size: 34px;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 0 10px rgba(255,70,40,0.95));
+}
+.shield-sprite.show { animation: shield-in 0.22s ease-out forwards; }
+.shield-sprite.hide { animation: shield-out 0.2s ease-in forwards; }
+@keyframes shield-in  { from { transform: translateX(-18px); opacity:0; } to { transform: translateX(0); opacity:1; } }
+@keyframes shield-out { from { transform: translateX(0); opacity:1; } to { transform: translateX(-18px); opacity:0; } }
+
+.combat-area.warrior-shield-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(ellipse at 28% 65%, rgba(230,55,30,0.38) 0%, transparent 68%);
+  animation: warrior-glow 0.9s ease-in-out infinite alternate;
+}
+@keyframes warrior-glow { from { opacity: 0.55; } to { opacity: 1; } }
+
+/* rogue daggers — fly from hero to enemy */
+.dagger-sprite {
+  position: absolute;
+  left: 68px;
+  font-size: 18px;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 3;
+}
+#dagger0 { bottom: 50px; }
+#dagger1 { bottom: 38px; }
+#dagger2 { bottom: 62px; }
+
+#dagger0.fly, #dagger1.fly, #dagger2.fly { animation: dagger-fly 0.3s ease-in forwards; }
+
+/* 🗡 points UP on macOS; rotate(90deg) = tip facing right toward enemy */
+@keyframes dagger-fly {
+  0%   { transform: translateX(0)    rotate(90deg); opacity: 1; }
+  80%  { transform: translateX(210px) rotate(90deg); opacity: 1; }
+  100% { transform: translateX(225px) rotate(90deg); opacity: 0; }
+}
+
+/* ─── ABILITY BAR ─── */
+.ability-bar {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  background: var(--brown-dark);
+  border-bottom: 1px solid rgba(0,0,0,0.3);
+}
+.ability-btn {
+  flex: 1;
+  background: linear-gradient(135deg, #3a2a5e, #5a3a8e);
+  border: 1px solid #7a5aae;
+  border-radius: 4px;
+  color: var(--cream);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  padding: 5px 8px;
+  cursor: pointer;
+  transition: opacity 0.15s, background 0.15s;
+}
+.ability-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.ability-btn.warrior {
+  background: linear-gradient(135deg, #4a0808, #7a1515);
+  border-color: #aa2222;
+}
+.ability-btn.rogue {
+  background: linear-gradient(135deg, #08380a, #156618);
+  border-color: #22aa33;
+}
+.ability-btn.shield-active {
+  background: linear-gradient(135deg, #1a4a8e, #3a6abe);
+  border-color: #6a9aee;
+  animation: shield-pulse 0.8s ease-in-out infinite;
+}
+@keyframes shield-pulse {
+  0%,100% { box-shadow: 0 0 6px rgba(100,160,255,0.4); }
+  50%      { box-shadow: 0 0 14px rgba(100,160,255,0.9); }
+}
+.ability-cooldown {
+  font-size: 10px;
+  color: var(--brown-pale);
+  min-width: 32px;
+  text-align: right;
+}
+.skeleton-count {
+  display: none;
+  font-size: 10px;
+  color: #aaddaa;
+  padding: 2px 6px;
+  background: rgba(0,0,0,0.3);
+  border-radius: 4px;
+}
+
+/* ─── CLASSES TAB ─── */
+.class-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 2px 0;
+}
+.class-card {
+  background: var(--brown-mid);
+  border: 1px solid rgba(0,0,0,0.4);
+  border-radius: 6px;
+  padding: 8px 10px;
+  transition: border-color 0.15s;
+}
+.class-card.selected {
+  border-color: var(--gold);
+  box-shadow: 0 0 8px rgba(200,160,60,0.3);
+}
+.class-card-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.class-icon { font-size: 18px; }
+.class-name {
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--cream);
+  letter-spacing: 0.5px;
+  flex: 1;
+}
+.class-stat-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 5px;
+}
+.cstat {
+  font-size: 9px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-weight: bold;
+}
+.cstat.pos { background: rgba(80,180,80,0.2); color: #80ee80; border: 1px solid rgba(80,180,80,0.3); }
+.cstat.neg { background: rgba(200,60,60,0.2); color: #ee8080; border: 1px solid rgba(200,60,60,0.3); }
+.class-passive, .class-active {
+  font-size: 9.5px;
+  color: var(--brown-pale);
+  line-height: 1.4;
+  margin-bottom: 3px;
+}
+.class-passive b, .class-active b { color: var(--cream); }
+.class-select-btn {
+  margin-top: 6px;
+  width: 100%;
+  background: var(--brown-dark);
+  border: 1px solid var(--brown-pale);
+  border-radius: 4px;
+  color: var(--cream);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: bold;
+  padding: 5px 0;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: background 0.15s, border-color 0.15s;
+}
+.class-select-btn:not(:disabled):hover {
+  background: #5a3a2a;
+  border-color: var(--gold);
+}
+.class-select-btn:disabled {
+  border-color: var(--gold);
+  color: var(--gold);
+  cursor: default;
+}
 </style>
 </head>
 <body>
@@ -1809,6 +2018,26 @@ body {
 
     <div class="atk-flash" id="atkFlash"></div>
     <div class="streak-badge" id="streakBadge" style="display:none"></div>
+
+    <!-- Death Knight skeletons — triangle formation -->
+    <div class="sk-minion" id="sk0" style="display:none">💀</div>
+    <div class="sk-minion" id="sk1" style="display:none">💀</div>
+    <div class="sk-minion" id="sk2" style="display:none">💀</div>
+
+    <!-- Warrior shield sprite -->
+    <div class="shield-sprite" id="shieldSprite" style="display:none">🛡</div>
+
+    <!-- Rogue Shadowstrike daggers -->
+    <div class="dagger-sprite" id="dagger0" style="display:none">🗡</div>
+    <div class="dagger-sprite" id="dagger1" style="display:none">🗡</div>
+    <div class="dagger-sprite" id="dagger2" style="display:none">🗡</div>
+  </div>
+
+  <!-- ABILITY BAR -->
+  <div class="ability-bar" id="abilityBar">
+    <button class="ability-btn" id="abilityBtn"></button>
+    <span class="skeleton-count" id="skeletonCount"></span>
+    <span class="ability-cooldown" id="abilityCooldown"></span>
   </div>
 
   <!-- ACTION BAR -->
@@ -1838,6 +2067,9 @@ body {
     </button>
     <button class="tab-btn" data-tab="hero">
       <span class="tab-icon">🧔</span>Hero
+    </button>
+    <button class="tab-btn" data-tab="classes">
+      <span class="tab-icon">⚔</span>Class
     </button>
   </div>
 
@@ -1932,6 +2164,13 @@ body {
         </div>
       </div>
 
+    </div>
+  </div>
+
+  <!-- CLASSES TAB -->
+  <div class="tab-panel" id="tab-classes">
+    <div class="panel-scroll">
+      <div id="classesPanel"></div>
     </div>
   </div>
 

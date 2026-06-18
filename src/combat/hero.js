@@ -3,6 +3,7 @@ import { upgradeManager } from '../core/upgradeManager.js'
 import { tokenTreeManager } from '../core/tokenTreeManager.js'
 import { speedManager } from '../core/speedManager.js'
 import { heroLevelManager } from '../core/heroLevelManager.js'
+import { classManager } from '../core/classManager.js'
 
 const BASE_MAX_HP = 60
 
@@ -20,12 +21,16 @@ class Hero {
       + upgradeManager.getEffect('heroHp')
       + tokenTreeManager.getHpBonus()
       + heroLevelManager.getHpBonus()
+      + classManager.getHpBonus()
+    this.maxHp = Math.max(1, this.maxHp)
     this.hp = Math.min(this.hp, this.maxHp)
     this._emit(this.onHpChanged, this.hp, this.maxHp)
   }
 
   takeDamage(raw) {
-    const dmg = Math.max(1, raw - equipmentManager.defenseBonus)
+    if (classManager.checkShieldBlock()) return
+    if (classManager.checkTenacity()) return
+    const dmg = Math.max(1, raw - equipmentManager.defenseBonus - classManager.getDefenseBonus())
     this.hp = Math.max(0, this.hp - dmg)
     this._emit(this.onHpChanged, this.hp, this.maxHp)
     if (this.hp <= 0) this.die()
@@ -42,6 +47,7 @@ class Hero {
   }
 
   die() {
+    classManager.clearSkeletons()
     this._emit(this.onDeath)
     this.restore()
   }

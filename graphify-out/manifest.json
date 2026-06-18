@@ -15,13 +15,13 @@
     "semantic_hash": ""
   },
   "src/combat/hero.js": {
-    "mtime": 1781808552.7738247,
-    "ast_hash": "6c91d84962081e1afc1da0b52d107e2c",
+    "mtime": 1781821110.6983023,
+    "ast_hash": "f13821da4a3a57c36ab29f7995f594fa",
     "semantic_hash": ""
   },
   "src/combat/heroAutoAttack.js": {
-    "mtime": 1781808574.227355,
-    "ast_hash": "4e14055dd6e6547263806f9e91e36b22",
+    "mtime": 1781821135.09597,
+    "ast_hash": "f4020e7841dcca8652beafecade070f1",
     "semantic_hash": ""
   },
   "src/core/gameManager.js": {
@@ -30,8 +30,8 @@
     "semantic_hash": ""
   },
   "src/core/saveManager.js": {
-    "mtime": 1781811392.574575,
-    "ast_hash": "6be99b6ad5e9582e263faebfdd43b9cb",
+    "mtime": 1781821165.4094343,
+    "ast_hash": "5584659e48647e46387f2d3eca08f61c",
     "semantic_hash": ""
   },
   "src/core/speedManager.js": {
@@ -75,8 +75,8 @@
     "semantic_hash": "e279919ea0c828603f5702b17723e4b6"
   },
   "src/main.js": {
-    "mtime": 1781809175.823112,
-    "ast_hash": "07db07a81b30f5c6d9c47128e5618c2f",
+    "mtime": 1781822026.01392,
+    "ast_hash": "f3935d4938da53e65fafba8cb43d0c6a",
     "semantic_hash": ""
   },
   "src/quests/questDefinitions.js": {
@@ -150,7 +150,7 @@
     "semantic_hash": ""
   },
   "src/ui/mapPanel.js": {
-    "mtime": 1781709140.6067836,
+    "mtime": 1781812469.154497,
     "ast_hash": "5e56463e3d8a5ff5b7645134a181a4d3",
     "semantic_hash": "5e56463e3d8a5ff5b7645134a181a4d3"
   },
@@ -265,8 +265,8 @@
     "semantic_hash": "79f6c06d1b86fee792c909837f6fc9ee"
   },
   "index.html": {
-    "mtime": 1781809387.0674562,
-    "ast_hash": "6b0f31e4daae45fd7bb30d9d6117a16c",
+    "mtime": 1781822875.0413742,
+    "ast_hash": "d38be2ac8cd4ccad670b2ed6467544be",
     "semantic_hash": ""
   },
   "prototype_full_ui.html": {
@@ -302,6 +302,21 @@
   "src/ui/heroLevelPanel.js": {
     "mtime": 1781809523.3534768,
     "ast_hash": "65ab7a84e72f80f074d42c8cbda7ace8",
+    "semantic_hash": ""
+  },
+  "src/core/classManager.js": {
+    "mtime": 1781821954.4817388,
+    "ast_hash": "97b75544d94a879315bb852ab3baac72",
+    "semantic_hash": ""
+  },
+  "src/ui/classesPanel.js": {
+    "mtime": 1781822411.2214668,
+    "ast_hash": "a9d24b32ee03cf0e50d9da62538a73b3",
+    "semantic_hash": ""
+  },
+  "src/ui/combatEffects.js": {
+    "mtime": 1781821973.3339126,
+    "ast_hash": "2c49ef1e238a4d74899a706182151a5b",
     "semantic_hash": ""
   }
 }
