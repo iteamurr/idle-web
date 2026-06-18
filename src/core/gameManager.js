@@ -10,6 +10,7 @@ class GameManager {
     this.wave = 1
     this.maxWave = 1
     this.essence = 0
+    this.ascensions = 0
     this.tokens = 0
     this.luckyForgeCharges = 0
     this.farmMode = { active: false, bossWave: 0 }
@@ -40,7 +41,7 @@ class GameManager {
   }
 
   get prestigeThreshold() {
-    return Math.round(25 * Math.pow(1.45, this.essence))
+    return Math.round(25 * Math.pow(1.45, this.ascensions))
   }
 
   get canPrestige() {
@@ -174,6 +175,7 @@ class GameManager {
   prestige() {
     this.exitFarmMode()
     this.essence++
+    this.ascensions++
     this.wave = 1 + upgradeManager.getEffect('startWave')
     this.maxWave = this.wave
     this.scraps = upgradeManager.getEffect('startScraps')

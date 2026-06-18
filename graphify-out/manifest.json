@@ -25,13 +25,13 @@
     "semantic_hash": ""
   },
   "src/core/gameManager.js": {
-    "mtime": 1781810191.2826908,
-    "ast_hash": "6c66ddd7d6cac598632ff0d000356794",
+    "mtime": 1781811389.1718996,
+    "ast_hash": "c2b029e8773adb29ec217b581d1fcac9",
     "semantic_hash": ""
   },
   "src/core/saveManager.js": {
-    "mtime": 1781808498.9613965,
-    "ast_hash": "398008ca92c653e869a290d389a8d356",
+    "mtime": 1781811392.574575,
+    "ast_hash": "6be99b6ad5e9582e263faebfdd43b9cb",
     "semantic_hash": ""
   },
   "src/core/speedManager.js": {
@@ -45,9 +45,9 @@
     "semantic_hash": "1bb96f81e08da9de56e149c328ca9485"
   },
   "src/core/upgradeManager.js": {
-    "mtime": 1781690296.74189,
-    "ast_hash": "4a469fb951a3572280c11aec5806382a",
-    "semantic_hash": "4a469fb951a3572280c11aec5806382a"
+    "mtime": 1781811133.9790921,
+    "ast_hash": "2bca168ec1b7ce8617ccc9808940381b",
+    "semantic_hash": ""
   },
   "src/items/enchantmentData.js": {
     "mtime": 1781730557.0804672,
@@ -100,9 +100,9 @@
     "semantic_hash": ""
   },
   "src/ui/ascendButton.js": {
-    "mtime": 1781710478.198555,
-    "ast_hash": "8809726244b9184d71c397039076f82b",
-    "semantic_hash": "8809726244b9184d71c397039076f82b"
+    "mtime": 1781811396.07226,
+    "ast_hash": "535b77f0e2415494548a26b14585af39",
+    "semantic_hash": ""
   },
   "src/ui/autoForge.js": {
     "mtime": 1781805421.9707696,
@@ -195,8 +195,8 @@
     "semantic_hash": "e65af084debe4df9cc93a7b8827d085a"
   },
   ".claude/CLAUDE.md": {
-    "mtime": 1781810338.9279735,
-    "ast_hash": "fb9d1d3f331292b7f5794e9cde43be90",
+    "mtime": 1781811405.6492326,
+    "ast_hash": "fa52bf3a9bbce7afc67d595c20ad1d3d",
     "semantic_hash": ""
   },
   ".claude/skills/balance-check/SKILL.md": {

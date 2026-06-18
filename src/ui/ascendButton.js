@@ -18,7 +18,7 @@ export function initAscendButton() {
   }
 
   function updateEssence(essence) {
-    if (essenceCount) essenceCount.textContent = essence
+    if (essenceCount) essenceCount.textContent = gameManager.ascensions
     if (essenceTop) essenceTop.textContent = essence
     const pct = Math.round(essence * 10)
     if (essenceBonus) essenceBonus.textContent = `+${pct}% scrap bonus per run`

@@ -78,6 +78,15 @@ class UpgradeManager {
     return true
   }
 
+  getTotalEssenceSpent() {
+    let total = 0
+    for (const id of Object.keys(UPGRADES)) {
+      const lvl = this.getLevel(id)
+      for (let i = 0; i < lvl; i++) total += UPGRADES[id].costs[i]
+    }
+    return total
+  }
+
   getSerializableState() {
     return { ...this._levels }
   }

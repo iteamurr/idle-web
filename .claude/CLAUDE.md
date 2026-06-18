@@ -18,6 +18,8 @@ Vanilla JS (ES modules), no build step. Entry: `index.html` → `src/main.js`.
 
 **`canPrestige` checks `wave`, not `maxWave`.** Must be at the threshold wave currently — retreating to a lower area disables the button. Display shows `maxWave / threshold` for progress tracking, but activation requires `wave >= threshold`.
 
+**Prestige threshold uses `ascensions`, not `essence`.** `ascensions` only ever increments (on each `prestige()`). `essence` is spendable on upgrades and can decrease — tying the threshold to it would lower the bar every time the player buys an upgrade. `scrapMultiplier` still uses `essence` (intentional tradeoff: spending essence sacrifices some scrap income).
+
 **Prestige resets wave + gear, not Essence.** Scrap multiplier is the permanent carry-forward. All-or-nothing reset keeps early waves fast (dopamine loop) while pushing the threshold higher each run.
 
 **Items are plain data objects.** No asset overhead; procedural loot from stat ranges per tier.

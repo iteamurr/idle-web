@@ -1,16 +1,16 @@
 # Graph Report - idle-web  (2026-06-18)
 
 ## Corpus Check
-- 59 files · ~30,640 words
+- 59 files · ~30,753 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 492 nodes · 895 edges · 44 communities (25 shown, 19 thin omitted)
+- 493 nodes · 897 edges · 45 communities (26 shown, 19 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 33 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `05d51893`
+- Built from commit: `155538e7`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -59,13 +59,14 @@
 - [[_COMMUNITY_Community 41|Community 41]]
 - [[_COMMUNITY_Community 42|Community 42]]
 - [[_COMMUNITY_Community 43|Community 43]]
+- [[_COMMUNITY_Community 44|Community 44]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `GameManager` - 66 edges
 2. `Enemy` - 27 edges
 3. `TokenTreeManager` - 26 edges
-4. `EquipmentManager` - 22 edges
-5. `UpgradeManager` - 21 edges
+4. `UpgradeManager` - 22 edges
+5. `EquipmentManager` - 22 edges
 6. `AutoForge` - 20 edges
 7. `QuestManager` - 18 edges
 8. `LockpickPanel` - 18 edges
@@ -97,23 +98,23 @@
 - **Event-Subscriber UI Pattern** — ui_upgradeshop_initupgradeshop, ui_wavedisplay_initwavedisplay, index_html_wave_chip [INFERRED 0.85]
 - **HTML DOM Structure as UI Skeleton** — index_html_top_bar, index_html_combat_area, index_html_forge_bar, index_html_tab_bar, index_html_overlay [EXTRACTED 0.95]
 
-## Communities (44 total, 19 thin omitted)
+## Communities (45 total, 19 thin omitted)
 
 ### Community 0 - "Enemy Affix & Boss System"
 Cohesion: 0.15
 Nodes (7): initAscendButton(), update (ascendButton), updateEssence, _equip (NewItemPanel), NewItemPanel, initTutorial(), STEPS
 
 ### Community 1 - "Item Enchantment & Slot System"
-Cohesion: 0.08
-Nodes (29): Event Callback UI Pattern, Slot Lock Pattern, applyEnchantment(), ENCHANTMENTS, getIcon(), itemIcons, initAnvilButton(), updateState (anvilButton) (+21 more)
+Cohesion: 0.10
+Nodes (24): Slot Lock Pattern, applyEnchantment(), ENCHANTMENTS, getIcon(), itemIcons, initAnvilButton(), updateState (anvilButton), forgeState (+16 more)
 
 ### Community 2 - "Game State & Prestige Core"
 Cohesion: 0.09
 Nodes (8): maxWave Decouples Forge Quality from Area, Module Singleton Pattern, GameManager.addScraps, GameManager, TokenTreeManager.buy, generateRandom, getTierForWave, QuestManager.claim
 
 ### Community 3 - "Community 3"
-Cohesion: 0.47
-Nodes (4): initQuestsPanel(), renderCard(), rewardLabel(), initTabs()
+Cohesion: 0.16
+Nodes (5): QuestManager, initQuestsPanel(), renderCard(), rewardLabel(), initTabs()
 
 ### Community 4 - "Save & Persistence"
 Cohesion: 0.08
@@ -124,8 +125,8 @@ Cohesion: 0.08
 Nodes (24): Hero.recalculateMaxHp, Hero.startRegenTick, HeroAutoAttack.setEnemy, HeroAutoAttack.start, HeroAutoAttack._tick, Enemy Ref Injected to Break Circular Import, Event-Driven UI Pattern, Farm Mode (Boss Retry Loop) (+16 more)
 
 ### Community 6 - "Token Upgrade Tree"
-Cohesion: 0.06
-Nodes (9): load(), save(), snapshot(), TokenTreeManager, UpgradeManager, applyEnchantment, EquipmentManager.recalculateBonuses, getItemGroup (+1 more)
+Cohesion: 0.08
+Nodes (8): load(), save(), snapshot(), TokenTreeManager, UpgradeManager, applyEnchantment, EquipmentManager.recalculateBonuses, getItemGroup
 
 ### Community 7 - "Community 7"
 Cohesion: 0.10
@@ -199,6 +200,10 @@ Nodes (3): Verify — Idle Web, What NOT to do, What to do
 Cohesion: 0.33
 Nodes (8): TOKEN_TREE, buildSVGLines(), initTokenTreePanel(), nodeCenter(), nodeState(), render (tokenTreePanel), renderNode(), SHORT_LABELS
 
+### Community 44 - "Community 44"
+Cohesion: 0.50
+Nodes (5): Event Callback UI Pattern, applyBossVisuals, initCombatDisplay(), updateEnemyAffix, updateEnemyLabel
+
 ## Ambiguous Edges - Review These
 - `_resolveSuccess (LockpickPanel)` → `AutoForge Discard Queue Pattern`  [AMBIGUOUS]
   src/ui/lockpickPanel.js · relation: semantically_similar_to
@@ -222,6 +227,6 @@ _Questions this graph is uniquely positioned to answer:_
 - **What connects `ENEMY_SPRITES`, `ENEMY_NAMES`, `BOSS_SPRITES` to the rest of the system?**
   _144 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Item Enchantment & Slot System` be split into smaller, more focused modules?**
-  _Cohesion score 0.08250355618776671 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09848484848484848 - nodes in this community are weakly interconnected._
 - **Should `Game State & Prestige Core` be split into smaller, more focused modules?**
   _Cohesion score 0.08677098150782361 - nodes in this community are weakly interconnected._
