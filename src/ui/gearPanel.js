@@ -12,16 +12,23 @@ const HELP_CONTENT = {
   enchant: { title: '✦ Enchant',     desc: 'Costs 10 scraps. Applies a random enchantment: Razor +15% stat, Reinforced +20% stat, or Vital +5 HP regen/s.' },
 }
 
-function showGearHelp(type) {
+let _helpTimer = null
+
+function showGearHelp(type, anchorEl) {
   const panel = document.getElementById('gearHelpPanel')
   if (!panel) return
   const c = HELP_CONTENT[type]
   panel.querySelector('.gh-title').textContent = c.title
   panel.querySelector('.gh-desc').textContent = c.desc
+  const rect = anchorEl.getBoundingClientRect()
+  panel.style.left = `${rect.right + 8}px`
+  panel.style.top = `${rect.top}px`
   panel.classList.add('show')
 }
 
 function hideGearHelp() {
+  clearTimeout(_helpTimer)
+  _helpTimer = null
   document.getElementById('gearHelpPanel')?.classList.remove('show')
 }
 
@@ -47,14 +54,14 @@ function renderSlot(type) {
       ? `<span style="color:${item.enchantment.color}">(${item.enchantment.icon})</span> `
       : ''
     return `
-      <div class="gear-slot filled${lockedClass}" data-type="${type}" title="${item.name}">
+      <div class="gear-slot filled${lockedClass}" data-type="${type}">
         <span class="tier-badge tier-${item.tier.toLowerCase()}">${item.tier}</span>
         <span class="slot-icon">${icon}</span>
         <div class="slot-type">${label}</div>
         <div class="slot-name">${enchPrefix}${item.name}</div>
         <button class="slot-info-btn" data-info-type="${type}" title="Item info">ⓘ</button>
-        <button class="slot-enchant-btn" data-enchant-type="${type}" title="Enchant (${ENCHANT_COST} scraps)">✦</button>
-        <span class="slot-lock-btn" title="Lock this slot for next forge">🔒</span>
+        <button class="slot-enchant-btn" data-enchant-type="${type}">✦</button>
+        <span class="slot-lock-btn">🔒</span>
       </div>`
   }
   return `
@@ -62,7 +69,7 @@ function renderSlot(type) {
       <span class="slot-icon" style="opacity:0.25">${icon}</span>
       <div class="slot-type">${label}</div>
       <div class="slot-empty">Empty</div>
-      <span class="slot-lock-btn" title="Lock this slot for next forge">🔒</span>
+      <span class="slot-lock-btn">🔒</span>
     </div>`
 }
 
@@ -166,8 +173,13 @@ export function initGearPanel() {
     const el = document.getElementById(containerId)
     if (!el) return
     el.addEventListener('mouseover', e => {
-      if (e.target.closest('.slot-lock-btn')) showGearHelp('lock')
-      else if (e.target.closest('.slot-enchant-btn')) showGearHelp('enchant')
+      const lockBtn = e.target.closest('.slot-lock-btn')
+      const enchBtn = e.target.closest('.slot-enchant-btn')
+      const btn = lockBtn || enchBtn
+      if (!btn) { hideGearHelp(); return }
+      clearTimeout(_helpTimer)
+      const type = lockBtn ? 'lock' : 'enchant'
+      _helpTimer = setTimeout(() => showGearHelp(type, btn), 1500)
     })
     el.addEventListener('mouseleave', hideGearHelp)
   }

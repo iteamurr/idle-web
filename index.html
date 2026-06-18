@@ -1159,6 +1159,7 @@ body {
 }
 .gear-help-panel {
   display: none;
+  position: fixed;
   flex-direction: column;
   background: rgba(20,10,5,0.95);
   border: 1px solid var(--brown-mid);
@@ -1167,6 +1168,7 @@ body {
   gap: 6px;
   width: 200px;
   pointer-events: none;
+  z-index: 1000;
 }
 .gear-help-panel.show { display: flex; }
 .gh-title {
