@@ -3,11 +3,11 @@ import { hero } from '../combat/hero.js'
 import { enemy } from '../combat/enemy.js'
 
 export function initAscendButton() {
-  const btn    = document.getElementById('ascendBtn')
-  const sub    = document.getElementById('ascendSub')
+  const btn = document.getElementById('ascendBtn')
+  const sub = document.getElementById('ascendSub')
   const essenceCount = document.getElementById('essenceCount')
   const essenceBonus = document.getElementById('essenceBonus')
-  const essenceTop   = document.getElementById('essenceTopCount')
+  const essenceTop = document.getElementById('essenceTopCount')
 
   function update() {
     const threshold = gameManager.prestigeThreshold

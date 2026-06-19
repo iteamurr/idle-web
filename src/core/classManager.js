@@ -36,7 +36,7 @@ export const CLASS_DEFS = {
     abilityCooldown: 30000,
     abilityDuration: 0,
     abilityCharges: 3,
-    critChance: 0.20,
+    critChance: 0.2,
     critMultiplier: 2.5,
     abilityMultiplier: 3.0,
     passive: 'Critical Strike — 20% chance to deal 2.5× damage',
@@ -55,8 +55,9 @@ export const CLASS_DEFS = {
     abilityDuration: 0,
     raisedDeadChance: 0.35,
     maxSkeletons: 3,
-    skeletonDamageRatio: 0.30,
-    passive: 'Raise Dead — 35% chance on kill to summon a skeleton (max 3), each attacks for 30% of your damage every 2s',
+    skeletonDamageRatio: 0.3,
+    passive:
+      'Raise Dead — 35% chance on kill to summon a skeleton (max 3), each attacks for 30% of your damage every 2s',
     active: 'Army of the Dead — immediately raise 3 skeletons (60s cooldown)',
   },
 }
@@ -114,7 +115,10 @@ class ClassManager extends EventEmitter {
   _reset() {
     this.clearSkeletons()
     this._shieldActive = false
-    if (this._shieldTimer) { clearTimeout(this._shieldTimer); this._shieldTimer = null }
+    if (this._shieldTimer) {
+      clearTimeout(this._shieldTimer)
+      this._shieldTimer = null
+    }
     this._shadowstrikeCharges = 0
     this._abilityCooldownEnd = 0
   }
@@ -125,14 +129,24 @@ class ClassManager extends EventEmitter {
 
   // --- stat getters ---
 
-  getHpBonus()            { return this._def?.hpBonus          ?? 0   }
-  getDefenseBonus()       { return this._def?.defenseBonus      ?? 0   }
-  getDamageMultiplier()   { return this._def?.damageMultiplier  ?? 1.0 }
-  getAttackSpeedBonus()   { return this._def?.attackSpeedBonus  ?? 0   }
+  getHpBonus() {
+    return this._def?.hpBonus ?? 0
+  }
+  getDefenseBonus() {
+    return this._def?.defenseBonus ?? 0
+  }
+  getDamageMultiplier() {
+    return this._def?.damageMultiplier ?? 1.0
+  }
+  getAttackSpeedBonus() {
+    return this._def?.attackSpeedBonus ?? 0
+  }
 
   // --- combat hooks ---
 
-  get isShieldActive() { return this._shieldActive }
+  get isShieldActive() {
+    return this._shieldActive
+  }
 
   checkShieldBlock() {
     return this._shieldActive
@@ -166,8 +180,8 @@ class ClassManager extends EventEmitter {
     if (this.getAbilityCooldownRemaining() > 0) return false
     const def = this._def
     this._abilityCooldownEnd = Date.now() + def.abilityCooldown
-    if (this.selectedClass === 'warrior')          this._activateShield()
-    else if (this.selectedClass === 'rogue')        this._activateShadowstrike()
+    if (this.selectedClass === 'warrior') this._activateShield()
+    else if (this.selectedClass === 'rogue') this._activateShadowstrike()
     else if (this.selectedClass === 'deathknight') this.raiseArmy()
     this.emit('classChanged')
     this.emit('abilityActivated', this.selectedClass)
@@ -206,10 +220,11 @@ class ClassManager extends EventEmitter {
     const slotIndex = this._skeletonIntervals.length
     const handle = setInterval(() => {
       if (!this._enemy || this._enemy.hp <= 0) return
-      const baseDmg = BASE_DAMAGE
-        + equipmentManager.attackBonus
-        + tokenTreeManager.getAttackBonus()
-        + heroLevelManager.getAttackBonus()
+      const baseDmg =
+        BASE_DAMAGE +
+        equipmentManager.attackBonus +
+        tokenTreeManager.getAttackBonus() +
+        heroLevelManager.getAttackBonus()
       const dmg = Math.max(1, Math.round(baseDmg * CLASS_DEFS.deathknight.skeletonDamageRatio))
       this._enemy.takeDamage(dmg)
       this.emit('skeletonAttack', slotIndex)
@@ -241,7 +256,6 @@ class ClassManager extends EventEmitter {
       this.selectedClass = valid ? saved : null
     }
   }
-
 }
 
 export const classManager = new ClassManager()

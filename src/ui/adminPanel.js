@@ -17,9 +17,9 @@ function applySpeed(multiplier) {
 export function initAdminPanel() {
   // ── Speed buttons ──
   const speedBtns = document.querySelectorAll('.admin-speed-btn')
-  speedBtns.forEach(btn => {
+  speedBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      speedBtns.forEach(b => b.classList.remove('active'))
+      speedBtns.forEach((b) => b.classList.remove('active'))
       btn.classList.add('active')
       applySpeed(Number(btn.dataset.speed))
     })

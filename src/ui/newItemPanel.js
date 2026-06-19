@@ -4,35 +4,35 @@ import { generate } from '../items/itemData.js'
 
 const STAT_LABELS = {
   weapon: 'Attack',
-  armor:  'Defense',
-  bag:    'Bag +slots',
-  ring:   'HP Regen /s',
+  armor: 'Defense',
+  bag: 'Bag +slots',
+  ring: 'HP Regen /s',
 }
 
 class NewItemPanel {
   constructor() {
     this._item = null
-    this.onEquipIntent   = [] // fires with item when user clicks equip; caller does the actual equip
-    this.onItemEquipped  = [] // fires with equipped item type (for UI flash)
-    this.onClosed        = [] // one-shot: fires on equip or drop
-    this.onKept          = [] // one-shot: fires when dismissed with ✕
-    this.onAlwaysClosed  = [] // permanent: fires on every close (equip/drop/keep)
-    this._overlay    = document.getElementById('overlay')
-    this._itemName   = document.getElementById('itemName')
-    this._itemIcon   = document.getElementById('itemIcon')
-    this._itemStatVal    = document.getElementById('itemStatVal')
-    this._itemStatLbl    = document.getElementById('itemStatLbl')
+    this.onEquipIntent = [] // fires with item when user clicks equip; caller does the actual equip
+    this.onItemEquipped = [] // fires with equipped item type (for UI flash)
+    this.onClosed = [] // one-shot: fires on equip or drop
+    this.onKept = [] // one-shot: fires when dismissed with ✕
+    this.onAlwaysClosed = [] // permanent: fires on every close (equip/drop/keep)
+    this._overlay = document.getElementById('overlay')
+    this._itemName = document.getElementById('itemName')
+    this._itemIcon = document.getElementById('itemIcon')
+    this._itemStatVal = document.getElementById('itemStatVal')
+    this._itemStatLbl = document.getElementById('itemStatLbl')
     this._equippedStatVal = document.getElementById('equippedStatVal')
     this._equippedStatLbl = document.getElementById('equippedStatLbl')
-    this._btnEquip   = document.getElementById('btnEquip')
-    this._btnDrop    = document.getElementById('btnDrop')
+    this._btnEquip = document.getElementById('btnEquip')
+    this._btnDrop = document.getElementById('btnDrop')
     this._btnReforge = document.getElementById('btnReforge')
-    this._btnKeep    = document.getElementById('btnKeep')
+    this._btnKeep = document.getElementById('btnKeep')
 
-    this._btnEquip.addEventListener('click',   () => this._equip())
-    this._btnDrop.addEventListener('click',    () => this._close())
+    this._btnEquip.addEventListener('click', () => this._equip())
+    this._btnDrop.addEventListener('click', () => this._close())
     this._btnReforge.addEventListener('click', () => this._reforge())
-    this._btnKeep?.addEventListener('click',   () => this._keep())
+    this._btnKeep?.addEventListener('click', () => this._keep())
   }
 
   show(item, { keepHandler = null } = {}) {
@@ -82,7 +82,8 @@ class NewItemPanel {
 
   _reforge() {
     if (!this._item || gameManager.scraps < 2) return
-    gameManager.spendScrap(); gameManager.spendScrap()
+    gameManager.spendScrap()
+    gameManager.spendScrap()
     const newItem = generate(this._item.type, this._item.tier)
     gameManager.fireItemForged()
     this.show(newItem)

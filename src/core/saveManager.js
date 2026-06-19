@@ -13,21 +13,21 @@ function snapshot() {
   return {
     version: 1,
     game: {
-      scraps:            gameManager.scraps,
-      wave:              gameManager.wave,
-      maxWave:           gameManager.maxWave,
-      essence:           gameManager.essence,
-      ascensions:     gameManager.ascensions,
-      tokens:            gameManager.tokens,
+      scraps: gameManager.scraps,
+      wave: gameManager.wave,
+      maxWave: gameManager.maxWave,
+      essence: gameManager.essence,
+      ascensions: gameManager.ascensions,
+      tokens: gameManager.tokens,
       luckyForgeCharges: gameManager.luckyForgeCharges,
-      lockpicks:         gameManager.lockpicks,
+      lockpicks: gameManager.lockpicks,
     },
-    equipment:  equipmentManager.getSerializableState(),
-    quests:     questManager.getSerializableState(),
-    upgrades:   upgradeManager.getSerializableState(),
-    tokenTree:  tokenTreeManager.getSerializableState(),
-    heroLevel:  heroLevelManager.getSerializableState(),
-    classData:  classManager.getSerializableState(),
+    equipment: equipmentManager.getSerializableState(),
+    quests: questManager.getSerializableState(),
+    upgrades: upgradeManager.getSerializableState(),
+    tokenTree: tokenTreeManager.getSerializableState(),
+    heroLevel: heroLevelManager.getSerializableState(),
+    classData: classManager.getSerializableState(),
   }
 }
 
@@ -51,12 +51,12 @@ function load() {
     if (!data || data.version !== 1) return
 
     const g = data.game
-    if (typeof g.scraps            === 'number') gameManager.scraps            = g.scraps
-    if (typeof g.wave              === 'number') gameManager.wave              = g.wave
-    if (typeof g.essence           === 'number') gameManager.essence           = g.essence
-    if (typeof g.tokens            === 'number') gameManager.tokens            = g.tokens
+    if (typeof g.scraps === 'number') gameManager.scraps = g.scraps
+    if (typeof g.wave === 'number') gameManager.wave = g.wave
+    if (typeof g.essence === 'number') gameManager.essence = g.essence
+    if (typeof g.tokens === 'number') gameManager.tokens = g.tokens
     if (typeof g.luckyForgeCharges === 'number') gameManager.luckyForgeCharges = g.luckyForgeCharges
-    if (typeof g.lockpicks         === 'number') gameManager.lockpicks         = g.lockpicks
+    if (typeof g.lockpicks === 'number') gameManager.lockpicks = g.lockpicks
     gameManager.maxWave = typeof g.maxWave === 'number' ? g.maxWave : gameManager.wave
 
     equipmentManager.loadState(data.equipment)
@@ -69,9 +69,10 @@ function load() {
       upgradeManager.loadState(data.upgrades)
     }
     // migration: ascensions didn't exist before; derive from essence + spent
-    gameManager.ascensions = typeof g.ascensions === 'number'
-      ? g.ascensions
-      : (g.essence ?? 0) + upgradeManager.getTotalEssenceSpent()
+    gameManager.ascensions =
+      typeof g.ascensions === 'number'
+        ? g.ascensions
+        : (g.essence ?? 0) + upgradeManager.getTotalEssenceSpent()
 
     if (data.heroLevel) {
       heroLevelManager.loadState(data.heroLevel)
@@ -109,7 +110,9 @@ function startAutoSave() {
 }
 
 function clear() {
-  try { localStorage.removeItem(SAVE_KEY) } catch {}
+  try {
+    localStorage.removeItem(SAVE_KEY)
+  } catch {}
 }
 
 export const saveManager = { load, startAutoSave, clear }

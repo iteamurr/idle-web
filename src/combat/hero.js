@@ -17,12 +17,13 @@ class Hero extends EventEmitter {
   }
 
   recalculateMaxHp() {
-    this.maxHp = BASE_MAX_HP
-      + upgradeManager.getEffect('heroHp')
-      + tokenTreeManager.getHpBonus()
-      + heroLevelManager.getHpBonus()
-      + classManager.getHpBonus()
-      + equipmentManager.setHpBonus
+    this.maxHp =
+      BASE_MAX_HP +
+      upgradeManager.getEffect('heroHp') +
+      tokenTreeManager.getHpBonus() +
+      heroLevelManager.getHpBonus() +
+      classManager.getHpBonus() +
+      equipmentManager.setHpBonus
     this.maxHp = Math.max(1, this.maxHp)
     this.hp = Math.min(this.hp, this.maxHp)
     this.emit('hpChanged', this.hp, this.maxHp)

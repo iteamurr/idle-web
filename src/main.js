@@ -80,18 +80,21 @@ initAbilityBar()
 initCombatEffects()
 
 // equip intent wired here so newItemPanel has no write dependency on equipmentManager
-newItemPanel.onEquipIntent.push(item => {
+newItemPanel.onEquipIntent.push((item) => {
   equipmentManager.equip(item)
   gameManager.fireEquipChanged()
 })
 
 // items closed without decision go to box; clear box on prestige
-newItemPanel.onKept.push(item => itemBox.add(item))
-gameManager.on('essenceChanged', () => { itemBox.clearAll(); newItemPanel.dismiss(); autoForge.reset() })
+newItemPanel.onKept.push((item) => itemBox.add(item))
+gameManager.on('essenceChanged', () => {
+  itemBox.clearAll()
+  newItemPanel.dismiss()
+  autoForge.reset()
+})
 
-// on boss wipe: enter farm mode, spawn pre-boss wave enemy; always reset streak
+// on boss wipe: enter farm mode, spawn pre-boss wave enemy
 hero.on('death', () => {
-  gameManager.resetStreak()
   if (enemy.isBoss) {
     gameManager.enterFarmMode(gameManager.wave)
     enemy.isBoss = false

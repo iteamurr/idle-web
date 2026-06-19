@@ -42,7 +42,7 @@ class LockpickGame {
 
     let diff = Math.abs(this.pickAngle - this.sweetSpot)
     if (diff > Math.PI) diff = 2 * Math.PI - diff
-    const halfRad = this.sweetSpotHalf * Math.PI / 180
+    const halfRad = (this.sweetSpotHalf * Math.PI) / 180
 
     if (diff <= halfRad) {
       this.locked = true
@@ -62,7 +62,9 @@ class LockpickGame {
     if (toBox) {
       itemBox.add(item)
     } else {
-      import('../ui/newItemPanel.js').then(m => m.newItemPanel.show(item, { keepHandler: kept => itemBox.add(kept) }))
+      import('../ui/newItemPanel.js').then((m) =>
+        m.newItemPanel.show(item, { keepHandler: (kept) => itemBox.add(kept) })
+      )
     }
   }
 
@@ -79,13 +81,16 @@ class LockpickGame {
     const attempts = Math.min(gameManager.lockpicks, MAX_PICKS)
 
     const tryAttempt = (remaining) => {
-      if (remaining <= 0) { this.exhaust(); return }
+      if (remaining <= 0) {
+        this.exhaust()
+        return
+      }
       this.pickAngle = Math.random() * 2 * Math.PI
       gameManager.spendLockpick()
 
       let diff = Math.abs(this.pickAngle - this.sweetSpot)
       if (diff > Math.PI) diff = 2 * Math.PI - diff
-      const halfRad = this.sweetSpotHalf * Math.PI / 180
+      const halfRad = (this.sweetSpotHalf * Math.PI) / 180
 
       if (diff <= halfRad) {
         this.resolve(true)

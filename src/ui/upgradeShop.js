@@ -8,7 +8,7 @@ function render(container) {
   for (const [id, def] of Object.entries(UPGRADES)) {
     const level = upgradeManager.getLevel(id)
     const maxed = level >= def.maxLevel
-    const cost  = upgradeManager.getCost(id)
+    const cost = upgradeManager.getCost(id)
     const affordable = essence >= cost
 
     const card = document.createElement('div')

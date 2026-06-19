@@ -4,11 +4,11 @@ import { hero } from '../combat/hero.js'
 import { bind } from './bind.js'
 
 const AREAS = [
-  { tier: 'D', name: 'Fields',  startWave: 1,  endLabel: '1–9'   },
-  { tier: 'C', name: 'Forest',  startWave: 10, endLabel: '10–19' },
+  { tier: 'D', name: 'Fields', startWave: 1, endLabel: '1–9' },
+  { tier: 'C', name: 'Forest', startWave: 10, endLabel: '10–19' },
   { tier: 'B', name: 'Caverns', startWave: 20, endLabel: '20–39' },
-  { tier: 'A', name: 'Ruins',   startWave: 40, endLabel: '40–69' },
-  { tier: 'S', name: 'Abyss',   startWave: 70, endLabel: '70+'   },
+  { tier: 'A', name: 'Ruins', startWave: 40, endLabel: '40–69' },
+  { tier: 'S', name: 'Abyss', startWave: 70, endLabel: '70+' },
 ]
 
 export function initMapPanel() {
@@ -16,8 +16,7 @@ export function initMapPanel() {
   if (!el) return
 
   function activeIdx() {
-    for (let i = AREAS.length - 1; i >= 0; i--)
-      if (gameManager.wave >= AREAS[i].startWave) return i
+    for (let i = AREAS.length - 1; i >= 0; i--) if (gameManager.wave >= AREAS[i].startWave) return i
     return 0
   }
 
@@ -26,8 +25,10 @@ export function initMapPanel() {
     const cur = activeIdx()
     el.innerHTML = AREAS.map((a, i) => {
       const unlocked = maxWave >= a.startWave
-      const active   = i === cur
-      const cls = ['map-row', active ? 'map-active' : '', unlocked ? '' : 'map-locked'].filter(Boolean).join(' ')
+      const active = i === cur
+      const cls = ['map-row', active ? 'map-active' : '', unlocked ? '' : 'map-locked']
+        .filter(Boolean)
+        .join(' ')
       return `<div class="${cls}" data-idx="${i}" ${unlocked ? 'role="button" tabindex="0"' : ''}>
         <span class="map-tier" style="color:var(--tier-${a.tier.toLowerCase()})">[${a.tier}]</span>
         <span class="map-name">${a.name}</span>
@@ -36,7 +37,7 @@ export function initMapPanel() {
       </div>`
     }).join('')
 
-    el.querySelectorAll('.map-row[role="button"]').forEach(row => {
+    el.querySelectorAll('.map-row[role="button"]').forEach((row) => {
       row.addEventListener('click', () => travel(parseInt(row.dataset.idx)))
     })
   }

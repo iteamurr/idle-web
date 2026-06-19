@@ -7,11 +7,9 @@ function render() {
   if (!el) return
 
   const e = enemy
-  const affix = (!e.isBoss && !e.isChest) ? e.affix : null
+  const affix = !e.isBoss && !e.isChest ? e.affix : null
   const star = affix ? '(★) ' : ''
-  const name = e.isChest ? '📦 Treasure Chest'
-    : e.isBoss ? `BOSS: ${e.name}`
-    : `${star}${e.name}`
+  const name = e.isChest ? '📦 Treasure Chest' : e.isBoss ? `BOSS: ${e.name}` : `${star}${e.name}`
 
   const statLine = e.isChest
     ? `❤ ${e.maxHp} HP`

@@ -1,7 +1,7 @@
 export const autoForgeSettings = {
-  discardWorse:  true,
-  discardEqual:  false,
-  discardTiers:  new Set(),
+  discardWorse: true,
+  discardEqual: false,
+  discardTiers: new Set(),
 }
 
 export function initAutoForgeSettings() {
@@ -9,11 +9,15 @@ export function initAutoForgeSettings() {
   const equal = document.getElementById('afsDiscardEqual')
 
   if (worse) {
-    worse.addEventListener('change', () => { autoForgeSettings.discardWorse = worse.checked })
+    worse.addEventListener('change', () => {
+      autoForgeSettings.discardWorse = worse.checked
+    })
     worse.checked = autoForgeSettings.discardWorse
   }
   if (equal) {
-    equal.addEventListener('change', () => { autoForgeSettings.discardEqual = equal.checked })
+    equal.addEventListener('change', () => {
+      autoForgeSettings.discardEqual = equal.checked
+    })
     equal.checked = autoForgeSettings.discardEqual
   }
 
@@ -22,7 +26,7 @@ export function initAutoForgeSettings() {
     if (!el) continue
     el.addEventListener('change', () => {
       if (el.checked) autoForgeSettings.discardTiers.add(tier)
-      else            autoForgeSettings.discardTiers.delete(tier)
+      else autoForgeSettings.discardTiers.delete(tier)
     })
     el.checked = autoForgeSettings.discardTiers.has(tier)
   }

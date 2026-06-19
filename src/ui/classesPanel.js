@@ -14,15 +14,13 @@ export function initClassesPanel() {
     grid.className = 'class-grid'
 
     for (const [id, def] of Object.entries(CLASS_DEFS)) {
-      const selected  = classManager.selectedClass === id
+      const selected = classManager.selectedClass === id
       const armorType = CLASS_ARMOR_TYPE[id]
-      const count     = equipmentManager.countArmorType(armorType)
-      const unlocked  = equipmentManager.isSetComplete(armorType)
+      const count = equipmentManager.countArmorType(armorType)
+      const unlocked = equipmentManager.isSetComplete(armorType)
 
       const card = document.createElement('div')
-      card.className = 'class-card'
-        + (selected  ? ' selected' : '')
-        + (unlocked  ? '' : ' locked')
+      card.className = 'class-card' + (selected ? ' selected' : '') + (unlocked ? '' : ' locked')
 
       const lockBadge = unlocked
         ? `<span class="set-complete-badge armor-${armorType}">✓ ${armorType}</span>`
@@ -41,7 +39,7 @@ export function initClassesPanel() {
 
       const btn = document.createElement('button')
       btn.className = 'class-select-btn'
-      btn.textContent = selected ? 'Active' : (unlocked ? 'Select' : 'Locked')
+      btn.textContent = selected ? 'Active' : unlocked ? 'Select' : 'Locked'
       btn.disabled = selected || !unlocked
       btn.addEventListener('click', () => {
         classManager.selectClass(id)
@@ -60,15 +58,18 @@ export function initClassesPanel() {
 }
 
 export function initAbilityBar() {
-  const bar   = document.getElementById('abilityBar')
-  const btn   = document.getElementById('abilityBtn')
-  const cdEl  = document.getElementById('abilityCooldown')
-  const skEl  = document.getElementById('skeletonCount')
+  const bar = document.getElementById('abilityBar')
+  const btn = document.getElementById('abilityBtn')
+  const cdEl = document.getElementById('abilityCooldown')
+  const skEl = document.getElementById('skeletonCount')
   if (!bar || !btn) return
 
   function update() {
     const cls = classManager.selectedClass
-    if (!cls) { bar.style.display = 'none'; return }
+    if (!cls) {
+      bar.style.display = 'none'
+      return
+    }
     bar.style.display = 'flex'
 
     const def = CLASS_DEFS[cls]
@@ -86,7 +87,8 @@ export function initAbilityBar() {
 
     // shadowstrike charges
     if (cls === 'rogue' && classManager._shadowstrikeCharges > 0) {
-      if (cdEl) cdEl.textContent = `${classManager._shadowstrikeCharges} charge${classManager._shadowstrikeCharges > 1 ? 's' : ''}`
+      if (cdEl)
+        cdEl.textContent = `${classManager._shadowstrikeCharges} charge${classManager._shadowstrikeCharges > 1 ? 's' : ''}`
     }
 
     // skeleton counter
@@ -112,10 +114,13 @@ export function initAbilityBar() {
 
 function _buildStats(def) {
   const parts = []
-  if (def.hpBonus > 0)  parts.push(`<span class="cstat pos">+${def.hpBonus} Max HP</span>`)
-  if (def.hpBonus < 0)  parts.push(`<span class="cstat neg">${def.hpBonus} Max HP</span>`)
-  if (def.defenseBonus > 0)   parts.push(`<span class="cstat pos">+${def.defenseBonus} Defense</span>`)
-  if (def.attackSpeedBonus > 0) parts.push(`<span class="cstat pos">-${def.attackSpeedBonus}ms Attack Interval</span>`)
-  if (def.damageMultiplier > 1) parts.push(`<span class="cstat pos">×${def.damageMultiplier} Damage</span>`)
+  if (def.hpBonus > 0) parts.push(`<span class="cstat pos">+${def.hpBonus} Max HP</span>`)
+  if (def.hpBonus < 0) parts.push(`<span class="cstat neg">${def.hpBonus} Max HP</span>`)
+  if (def.defenseBonus > 0)
+    parts.push(`<span class="cstat pos">+${def.defenseBonus} Defense</span>`)
+  if (def.attackSpeedBonus > 0)
+    parts.push(`<span class="cstat pos">-${def.attackSpeedBonus}ms Attack Interval</span>`)
+  if (def.damageMultiplier > 1)
+    parts.push(`<span class="cstat pos">×${def.damageMultiplier} Damage</span>`)
   return parts.join('')
 }

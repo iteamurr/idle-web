@@ -8,19 +8,19 @@ export function initSidebarToggle() {
   gameManager.on('tokensChanged', updateTokensDisplay)
   updateTokensDisplay()
 
-  const tokenChip      = document.getElementById('tokenChip')
-  const essenceChip    = document.getElementById('essenceChip')
-  const enemyInfoBtn   = document.getElementById('enemyInfoBtn')
-  const tokenPanel     = document.getElementById('tokenPanel')
-  const essencePanel   = document.getElementById('essencePanel')
+  const tokenChip = document.getElementById('tokenChip')
+  const essenceChip = document.getElementById('essenceChip')
+  const enemyInfoBtn = document.getElementById('enemyInfoBtn')
+  const tokenPanel = document.getElementById('tokenPanel')
+  const essencePanel = document.getElementById('essencePanel')
   const enemyInfoPanel = document.getElementById('enemyInfoPanel')
 
   const panels = [tokenPanel, essencePanel, enemyInfoPanel]
-  const chips  = [tokenChip, essenceChip, enemyInfoBtn]
+  const chips = [tokenChip, essenceChip, enemyInfoBtn]
 
   function closeAll() {
-    panels.forEach(p => p?.classList.remove('show'))
-    chips.forEach(c => c?.classList.remove('active'))
+    panels.forEach((p) => p?.classList.remove('show'))
+    chips.forEach((c) => c?.classList.remove('active'))
   }
 
   function toggle(panel, chip) {

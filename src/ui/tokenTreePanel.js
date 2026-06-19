@@ -5,15 +5,15 @@ import { gameManager } from '../core/gameManager.js'
 // Node circle sits in top portion of cell; label sits below it
 const NODE_SIZE = 38
 const CELL_W = 64
-const CELL_H = 72   // extra height for label under node
+const CELL_H = 72 // extra height for label under node
 const COLS = 3
 const ROWS = 4
 const PAD_X = 8
 const PAD_Y = 8
-const LABEL_OFFSET = 4  // gap between node bottom and label top
+const LABEL_OFFSET = 4 // gap between node bottom and label top
 
-const PANEL_W = COLS * CELL_W + PAD_X * 2   // 208
-const PANEL_H = ROWS * CELL_H + PAD_Y * 2   // 304
+const PANEL_W = COLS * CELL_W + PAD_X * 2 // 208
+const PANEL_H = ROWS * CELL_H + PAD_Y * 2 // 304
 
 function nodeCenter(row, col) {
   // center the circle in the upper 60% of the cell
@@ -48,15 +48,15 @@ function nodeState(id) {
 // shorten long names to fit ~64px cell width at 8px font
 const SHORT_LABELS = {
   forgeBoost: 'Lucky Forge',
-  blade:      'Blade',
-  swift:      'Swift',
-  berserk:    'Berserk',
-  vault:      'Vault',
-  hoarder:    'Hoarder',
-  surplus:    'Surplus',
-  toughness:  'Tough.',
+  blade: 'Blade',
+  swift: 'Swift',
+  berserk: 'Berserk',
+  vault: 'Vault',
+  hoarder: 'Hoarder',
+  surplus: 'Surplus',
+  toughness: 'Tough.',
   resilience: 'Resil.',
-  legacy:     'Legacy',
+  legacy: 'Legacy',
 }
 
 function renderNode(id, node) {
@@ -96,7 +96,9 @@ export function initTokenTreePanel() {
 
   function render() {
     const svgLines = buildSVGLines()
-    const nodes = Object.entries(TOKEN_TREE).map(([id, node]) => renderNode(id, node)).join('')
+    const nodes = Object.entries(TOKEN_TREE)
+      .map(([id, node]) => renderNode(id, node))
+      .join('')
 
     panel.innerHTML = `
       <div class="tree-header">
@@ -117,7 +119,7 @@ export function initTokenTreePanel() {
 
     infoEl = panel.querySelector('#treeInfo')
 
-    panel.querySelectorAll('.tree-node').forEach(el => {
+    panel.querySelectorAll('.tree-node').forEach((el) => {
       const id = el.dataset.id
       const node = TOKEN_TREE[id]
       if (!node) return

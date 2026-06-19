@@ -4,42 +4,42 @@ export const UPGRADES = {
   startWave: {
     name: 'Quick Start',
     desc: 'Begin each run at a higher wave',
-    effectLabel: level => `+${level * 2} starting wave`,
+    effectLabel: (level) => `+${level * 2} starting wave`,
     maxLevel: 5,
     costs: [1, 2, 3, 5, 8],
-    effect: level => level * 2,
+    effect: (level) => level * 2,
   },
   heroHp: {
     name: 'Iron Will',
     desc: 'Increase max hero HP',
-    effectLabel: level => `+${level * 15} max HP`,
+    effectLabel: (level) => `+${level * 15} max HP`,
     maxLevel: 4,
     costs: [1, 2, 4, 7],
-    effect: level => level * 15,
+    effect: (level) => level * 15,
   },
   attackSpeed: {
     name: 'Swift Strikes',
     desc: 'Reduce attack interval',
-    effectLabel: level => `-${level * 100}ms attack delay`,
+    effectLabel: (level) => `-${level * 100}ms attack delay`,
     maxLevel: 3,
     costs: [2, 4, 7],
-    effect: level => level * 100,
+    effect: (level) => level * 100,
   },
   scrapCap: {
     name: 'Hoarder',
     desc: 'Increase base scrap capacity',
-    effectLabel: level => `+${level * 5} scrap cap`,
+    effectLabel: (level) => `+${level * 5} scrap cap`,
     maxLevel: 4,
     costs: [1, 2, 4, 6],
-    effect: level => level * 5,
+    effect: (level) => level * 5,
   },
   startScraps: {
     name: 'Salvager',
     desc: 'Begin each run with bonus scraps',
-    effectLabel: level => `+${level * 3} starting scraps`,
+    effectLabel: (level) => `+${level * 3} starting scraps`,
     maxLevel: 3,
     costs: [2, 3, 5],
-    effect: level => level * 3,
+    effect: (level) => level * 3,
   },
 }
 
@@ -99,7 +99,6 @@ class UpgradeManager extends EventEmitter {
       if (typeof data[id] === 'number') this._levels[id] = data[id]
     }
   }
-
 }
 
 export const upgradeManager = new UpgradeManager()

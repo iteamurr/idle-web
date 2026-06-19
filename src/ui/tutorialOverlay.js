@@ -1,10 +1,10 @@
 const TUTORIAL_KEY = 'idleClicker_tutorialDone'
 
 const STEPS = [
-  { targetId: 'combatArea',  text: 'Your hero fights enemies automatically — no clicks needed!' },
-  { targetId: 'forgeBtn',    text: 'Spend scraps to forge random equipment and grow stronger.' },
-  { targetId: 'tabBtnGear',  text: 'Equip better items here to survive higher waves.' },
-  { targetId: 'ascendBtn',   text: 'Ascend at the wave threshold to earn permanent Essence.' },
+  { targetId: 'combatArea', text: 'Your hero fights enemies automatically — no clicks needed!' },
+  { targetId: 'forgeBtn', text: 'Spend scraps to forge random equipment and grow stronger.' },
+  { targetId: 'tabBtnGear', text: 'Equip better items here to survive higher waves.' },
+  { targetId: 'ascendBtn', text: 'Ascend at the wave threshold to earn permanent Essence.' },
 ]
 
 export function initTutorial() {
@@ -48,10 +48,10 @@ export function initTutorial() {
       const rect = target.getBoundingClientRect()
       const relTop = rect.bottom - frameRect.top + 8
       const relLeft = rect.left - frameRect.left
-      card.style.top  = relTop + 'px'
+      card.style.top = relTop + 'px'
       card.style.left = Math.max(8, Math.min(relLeft, frameRect.width - 220)) + 'px'
     } else {
-      card.style.top  = '40%'
+      card.style.top = '40%'
       card.style.left = '50%'
       card.style.transform = 'translateX(-50%)'
     }

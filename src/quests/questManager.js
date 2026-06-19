@@ -9,7 +9,7 @@ class QuestManager extends EventEmitter {
   constructor() {
     super()
     this._stepIndex = QUEST_CHAINS.map(() => 0)
-    this._kills  = 0
+    this._kills = 0
     this._forges = 0
   }
 
@@ -27,7 +27,7 @@ class QuestManager extends EventEmitter {
     })
     gameManager.on('essenceChanged', () => {
       // prestige: reset per-run counters, then re-check for essence chain
-      this._kills  = 0
+      this._kills = 0
       this._forges = 0
       this._checkProgress()
     })
@@ -51,7 +51,7 @@ class QuestManager extends EventEmitter {
     target = Math.round(target / s.round) * s.round
     const reward = s.rewardCycle[overflowIdx % s.rewardCycle.length]
     return {
-      name:      s.nameTemplate(target),
+      name: s.nameTemplate(target),
       condition: { type: chain.steps[0].condition.type, target },
       reward,
     }
@@ -59,11 +59,11 @@ class QuestManager extends EventEmitter {
 
   getActiveQuests() {
     return QUEST_CHAINS.map((chain, chainIdx) => {
-      const stepIdx   = this._stepIndex[chainIdx]
-      const step      = this._resolveStep(chain, stepIdx)
-      const progress  = this._getProgress(step.condition)
+      const stepIdx = this._stepIndex[chainIdx]
+      const step = this._resolveStep(chain, stepIdx)
+      const progress = this._getProgress(step.condition)
       const claimable = progress >= step.condition.target
-      const nextStep  = this._resolveStep(chain, stepIdx + 1)
+      const nextStep = this._resolveStep(chain, stepIdx + 1)
       return {
         chainId: chain.id,
         chainIdx,
@@ -79,9 +79,9 @@ class QuestManager extends EventEmitter {
   }
 
   claim(chainIdx) {
-    const chain   = QUEST_CHAINS[chainIdx]
+    const chain = QUEST_CHAINS[chainIdx]
     const stepIdx = this._stepIndex[chainIdx]
-    const step    = this._resolveStep(chain, stepIdx)
+    const step = this._resolveStep(chain, stepIdx)
     if (this._getProgress(step.condition) < step.condition.target) return
 
     if (step.reward.type === 'scraps') {
@@ -90,7 +90,9 @@ class QuestManager extends EventEmitter {
       gameManager.addTokens(step.reward.value)
     } else if (step.reward.type === 'guaranteedTier') {
       const item = generateRandom(step.reward.value)
-      import('../ui/newItemPanel.js').then(m => m.newItemPanel.show(item, { keepHandler: kept => itemBox.add(kept) }))
+      import('../ui/newItemPanel.js').then((m) =>
+        m.newItemPanel.show(item, { keepHandler: (kept) => itemBox.add(kept) })
+      )
     } else if (step.reward.type === 'lockpicks') {
       gameManager.addLockpicks(step.reward.value)
     }
@@ -102,8 +104,8 @@ class QuestManager extends EventEmitter {
   getSerializableState() {
     return {
       stepIndex: [...this._stepIndex],
-      kills:     this._kills,
-      forges:    this._forges,
+      kills: this._kills,
+      forges: this._forges,
     }
   }
 
@@ -112,19 +114,21 @@ class QuestManager extends EventEmitter {
       // pad if save predates a chain addition
       this._stepIndex = QUEST_CHAINS.map((_, i) => data.stepIndex[i] ?? 0)
     }
-    if (typeof data.kills   === 'number') this._kills  = data.kills
-    if (typeof data.forges  === 'number') this._forges = data.forges
+    if (typeof data.kills === 'number') this._kills = data.kills
+    if (typeof data.forges === 'number') this._forges = data.forges
   }
 
   _getProgress(condition) {
-    if (condition.type === 'wave')    return gameManager.wave
-    if (condition.type === 'kills')   return this._kills
-    if (condition.type === 'forges')  return this._forges
+    if (condition.type === 'wave') return gameManager.wave
+    if (condition.type === 'kills') return this._kills
+    if (condition.type === 'forges') return this._forges
     if (condition.type === 'essence') return gameManager.essence
     return 0
   }
 
-  _checkProgress() { this.emit('questUpdated', this.getActiveQuests()) }
+  _checkProgress() {
+    this.emit('questUpdated', this.getActiveQuests())
+  }
 }
 
 export const questManager = new QuestManager()

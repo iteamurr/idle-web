@@ -8,16 +8,18 @@ const FORGE_DELAY = 2000
 
 class AutoForge {
   constructor() {
-    this._enabled   = false
-    this._timer     = null
-    this._wrap      = null
-    this._btn       = null
+    this._enabled = false
+    this._timer = null
+    this._wrap = null
+    this._btn = null
     this._reviewBtn = null
     this._reviewCountEl = null
-    this._panel     = null
+    this._panel = null
   }
 
-  get enabled() { return this._enabled }
+  get enabled() {
+    return this._enabled
+  }
 
   _overlayOpen() {
     const overlay = document.getElementById('overlay')
@@ -39,11 +41,14 @@ class AutoForge {
       void this._wrap.offsetWidth
       this._wrap.classList.add('forging')
     }
-    this._timer = setTimeout(() => {
-      this._timer = null
-      this._wrap?.classList.remove('forging')
-      this._forge()
-    }, Math.max(50, Math.round(FORGE_DELAY / speedManager.multiplier)))
+    this._timer = setTimeout(
+      () => {
+        this._timer = null
+        this._wrap?.classList.remove('forging')
+        this._forge()
+      },
+      Math.max(50, Math.round(FORGE_DELAY / speedManager.multiplier))
+    )
   }
 
   _cancelTimer() {
@@ -89,11 +94,11 @@ class AutoForge {
   }
 
   init() {
-    this._wrap          = document.getElementById('forgeBtnWrap')
-    this._btn           = document.getElementById('autoForgeBtn')
-    this._reviewBtn     = document.getElementById('reviewBtn')
+    this._wrap = document.getElementById('forgeBtnWrap')
+    this._btn = document.getElementById('autoForgeBtn')
+    this._reviewBtn = document.getElementById('reviewBtn')
     this._reviewCountEl = document.getElementById('reviewCount')
-    this._panel         = document.getElementById('afsPanel')
+    this._panel = document.getElementById('afsPanel')
 
     if (!this._btn) return
 
@@ -115,4 +120,6 @@ class AutoForge {
 }
 
 export const autoForge = new AutoForge()
-export function initAutoForge() { autoForge.init() }
+export function initAutoForge() {
+  autoForge.init()
+}

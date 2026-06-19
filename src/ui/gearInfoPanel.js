@@ -4,14 +4,24 @@ import { ENCHANTMENTS } from '../items/enchantmentData.js'
 import { itemIcons } from '../items/itemData.js'
 
 const SLOT_LABELS = {
-  leftHand: 'L. Hand', rightHand: 'R. Hand',
-  helmet: 'Helmet', bodyArmor: 'Body', boots: 'Boots', coat: 'Coat',
-  bag: 'Bag', ring: 'Ring',
+  leftHand: 'L. Hand',
+  rightHand: 'R. Hand',
+  helmet: 'Helmet',
+  bodyArmor: 'Body',
+  boots: 'Boots',
+  coat: 'Coat',
+  bag: 'Bag',
+  ring: 'Ring',
 }
 const STAT_LABEL = {
-  leftHand: 'atk', rightHand: 'atk',
-  helmet: 'def', bodyArmor: 'def', boots: 'def', coat: 'def',
-  bag: 'cap', ring: 'regen/s',
+  leftHand: 'atk',
+  rightHand: 'atk',
+  helmet: 'def',
+  bodyArmor: 'def',
+  boots: 'def',
+  coat: 'def',
+  bag: 'cap',
+  ring: 'regen/s',
 }
 
 function enchEffect(item) {
@@ -43,9 +53,10 @@ function render() {
   const enchRow = ench
     ? `<div class="gi-ench"><span style="color:${ench.color}">${ench.icon} ${ench.label}</span> <span class="gi-ench-desc">(${enchEffect(item)})</span></div>`
     : ''
-  const armorRow = (item.armorType ?? null)
-    ? `<div class="gi-armor-type"><span class="armor-type-badge armor-${item.armorType}" style="position:static">${item.armorType[0].toUpperCase()}</span> <span class="gi-ench-desc armor-${item.armorType}">${item.armorType} armor</span></div>`
-    : ''
+  const armorRow =
+    (item.armorType ?? null)
+      ? `<div class="gi-armor-type"><span class="armor-type-badge armor-${item.armorType}" style="position:static">${item.armorType[0].toUpperCase()}</span> <span class="gi-ench-desc armor-${item.armorType}">${item.armorType} armor</span></div>`
+      : ''
 
   el.innerHTML = `
     <div class="gi-header">${icon} ${label}</div>

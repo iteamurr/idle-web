@@ -2,7 +2,11 @@ import { gameManager } from '../core/gameManager.js'
 import { lockpickGame } from '../combat/lockpickGame.js'
 import { isAutoOpen } from './lockpicksDisplay.js'
 
-const CX = 90, CY = 90, R_OUTER = 78, R_INNER = 55, R_KEYHOLE = 13
+const CX = 90,
+  CY = 90,
+  R_OUTER = 78,
+  R_INNER = 55,
+  R_KEYHOLE = 13
 
 class LockpickPanel {
   constructor() {
@@ -15,21 +19,21 @@ class LockpickPanel {
   }
 
   init() {
-    this._panel   = document.getElementById('lpPanel')
-    this._canvas  = document.getElementById('lpCanvas')
-    this._ctx     = this._canvas.getContext('2d')
+    this._panel = document.getElementById('lpPanel')
+    this._canvas = document.getElementById('lpCanvas')
+    this._ctx = this._canvas.getContext('2d')
     this._picksEl = document.getElementById('lpPicks')
     this._turnBtn = document.getElementById('lpTurnBtn')
-    this._hintEl  = document.getElementById('lpHint')
+    this._hintEl = document.getElementById('lpHint')
 
-    this._canvas.addEventListener('click', e => this._onCanvasClick(e))
+    this._canvas.addEventListener('click', (e) => this._onCanvasClick(e))
     this._turnBtn.addEventListener('click', () => this._tryTurn())
 
-    gameManager.on('chestKilled', wave => {
+    gameManager.on('chestKilled', (wave) => {
       if (gameManager.lockpicks === 0) {
         gameManager.addScraps(3)
         gameManager.nextWave()
-        import('../combat/enemy.js').then(m => m.enemy.spawnNext())
+        import('../combat/enemy.js').then((m) => m.enemy.spawnNext())
         return
       }
       if (isAutoOpen()) {
@@ -80,7 +84,9 @@ class LockpickPanel {
       setTimeout(() => {
         lockpickGame.unlock()
         this._render()
-        this._setHint(`${lockpickGame.picksLeft} pick${lockpickGame.picksLeft > 1 ? 's' : ''} remaining`)
+        this._setHint(
+          `${lockpickGame.picksLeft} pick${lockpickGame.picksLeft > 1 ? 's' : ''} remaining`
+        )
       }, 600)
     } else {
       // exhausted
@@ -203,7 +209,7 @@ class LockpickPanel {
     ctx.lineWidth = 2
     ctx.stroke()
 
-    const halfRad = lockpickGame.sweetSpotHalf * Math.PI / 180
+    const halfRad = (lockpickGame.sweetSpotHalf * Math.PI) / 180
     ctx.beginPath()
     ctx.moveTo(CX, CY)
     ctx.arc(CX, CY, R_INNER - 8, lockpickGame.sweetSpot - halfRad, lockpickGame.sweetSpot + halfRad)

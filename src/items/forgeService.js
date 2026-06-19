@@ -5,9 +5,9 @@ import { autoForgeSettings } from '../ui/autoForgeSettings.js'
 
 export function shouldDiscard(item) {
   const equipped = equipmentManager.getSlot(item.type)
-  if (autoForgeSettings.discardTiers.has(item.tier))                               return true
-  if (autoForgeSettings.discardWorse  && equipped && item.value < equipped.value)  return true
-  if (autoForgeSettings.discardEqual  && equipped && item.value === equipped.value) return true
+  if (autoForgeSettings.discardTiers.has(item.tier)) return true
+  if (autoForgeSettings.discardWorse && equipped && item.value < equipped.value) return true
+  if (autoForgeSettings.discardEqual && equipped && item.value === equipped.value) return true
   return false
 }
 

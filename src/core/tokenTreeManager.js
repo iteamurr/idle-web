@@ -13,7 +13,8 @@ export const TOKEN_TREE = {
     requires: [],
     type: 'consumable', // can be bought multiple times
     desc: 'Next forge is guaranteed S-tier',
-    row: 0, col: 1,
+    row: 0,
+    col: 1,
   },
   blade: {
     label: 'Sharpened Blade',
@@ -22,7 +23,8 @@ export const TOKEN_TREE = {
     requires: [],
     type: 'passive',
     desc: '+5 attack damage',
-    row: 1, col: 0,
+    row: 1,
+    col: 0,
   },
   swift: {
     label: 'Swift Strikes',
@@ -31,7 +33,8 @@ export const TOKEN_TREE = {
     requires: ['blade'],
     type: 'passive',
     desc: '−150ms attack interval',
-    row: 2, col: 0,
+    row: 2,
+    col: 0,
   },
   berserk: {
     label: 'Berserker',
@@ -40,7 +43,8 @@ export const TOKEN_TREE = {
     requires: ['swift'],
     type: 'passive',
     desc: '+25% to all attack damage',
-    row: 3, col: 0,
+    row: 3,
+    col: 0,
   },
   vault: {
     label: 'Vault',
@@ -49,7 +53,8 @@ export const TOKEN_TREE = {
     requires: [],
     type: 'passive',
     desc: '+5 scrap cap',
-    row: 1, col: 1,
+    row: 1,
+    col: 1,
   },
   hoarder: {
     label: 'Hoarder',
@@ -58,7 +63,8 @@ export const TOKEN_TREE = {
     requires: ['vault'],
     type: 'passive',
     desc: '+5 more scrap cap',
-    row: 2, col: 1,
+    row: 2,
+    col: 1,
   },
   surplus: {
     label: 'Surplus',
@@ -67,7 +73,8 @@ export const TOKEN_TREE = {
     requires: ['hoarder'],
     type: 'passive',
     desc: '+1 scrap per kill',
-    row: 3, col: 1,
+    row: 3,
+    col: 1,
   },
   toughness: {
     label: 'Toughness',
@@ -76,7 +83,8 @@ export const TOKEN_TREE = {
     requires: [],
     type: 'passive',
     desc: '+15 max HP',
-    row: 1, col: 2,
+    row: 1,
+    col: 2,
   },
   resilience: {
     label: 'Resilience',
@@ -85,7 +93,8 @@ export const TOKEN_TREE = {
     requires: ['toughness'],
     type: 'passive',
     desc: '+15 more max HP',
-    row: 2, col: 2,
+    row: 2,
+    col: 2,
   },
   legacy: {
     label: 'Legacy',
@@ -94,7 +103,8 @@ export const TOKEN_TREE = {
     requires: ['resilience'],
     type: 'passive',
     desc: '+5% scrap bonus per essence',
-    row: 3, col: 2,
+    row: 3,
+    col: 2,
   },
 }
 
@@ -113,7 +123,7 @@ class TokenTreeManager extends EventEmitter {
   prereqsMet(id) {
     const node = TOKEN_TREE[id]
     if (!node) return false
-    return node.requires.every(r => this._purchased.has(r))
+    return node.requires.every((r) => this._purchased.has(r))
   }
 
   canBuy(id) {
@@ -156,7 +166,7 @@ class TokenTreeManager extends EventEmitter {
 
   getScrapCapBonus() {
     let bonus = 0
-    if (this._purchased.has('vault'))   bonus += 5
+    if (this._purchased.has('vault')) bonus += 5
     if (this._purchased.has('hoarder')) bonus += 5
     return bonus
   }
@@ -167,7 +177,7 @@ class TokenTreeManager extends EventEmitter {
 
   getHpBonus() {
     let bonus = 0
-    if (this._purchased.has('toughness'))  bonus += 15
+    if (this._purchased.has('toughness')) bonus += 15
     if (this._purchased.has('resilience')) bonus += 15
     return bonus
   }
@@ -183,7 +193,7 @@ class TokenTreeManager extends EventEmitter {
   loadState(data) {
     if (!data) return
     if (Array.isArray(data.purchased)) {
-      this._purchased = new Set(data.purchased.filter(id => TOKEN_TREE[id]))
+      this._purchased = new Set(data.purchased.filter((id) => TOKEN_TREE[id]))
     }
     // migrate old tokenShop vault/toughness levels
     if (data.vaultLevel > 0) {
@@ -195,7 +205,6 @@ class TokenTreeManager extends EventEmitter {
       if (data.toughnessLevel >= 2) this._purchased.add('resilience')
     }
   }
-
 }
 
 export const tokenTreeManager = new TokenTreeManager()

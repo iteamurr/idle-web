@@ -3,7 +3,9 @@ import { bind } from './bind.js'
 
 let _autoOpen = true
 
-export function isAutoOpen() { return _autoOpen }
+export function isAutoOpen() {
+  return _autoOpen
+}
 
 export function initLockpicksDisplay() {
   const countEl = document.getElementById('lpTopCount')

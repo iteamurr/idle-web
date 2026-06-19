@@ -1,48 +1,48 @@
-import { gameManager }      from '../core/gameManager.js'
+import { gameManager } from '../core/gameManager.js'
 import { equipmentManager } from '../items/equipmentManager.js'
-import { upgradeManager }   from '../core/upgradeManager.js'
+import { upgradeManager } from '../core/upgradeManager.js'
 import { tokenTreeManager } from '../core/tokenTreeManager.js'
 import { heroLevelManager } from '../core/heroLevelManager.js'
-const BASE_DAMAGE      = 5
+const BASE_DAMAGE = 5
 const BASE_INTERVAL_MS = 1500
-const BASE_MAX_HP      = 60
+const BASE_MAX_HP = 60
 
 function fmt(base, equip, lvl) {
   let s = `${base}`
   if (equip > 0) s += ` <span class="stat-bonus equip">+${equip}</span>`
-  if (lvl  > 0) s += ` <span class="stat-bonus lvl">+${lvl}</span>`
+  if (lvl > 0) s += ` <span class="stat-bonus lvl">+${lvl}</span>`
   return s
 }
 
 export function initHeroStats() {
   const els = {
-    hp:       document.getElementById('statHp'),
-    barHp:    document.getElementById('statBarHp'),
-    atk:      document.getElementById('statAtk'),
-    barAtk:   document.getElementById('statBarAtk'),
-    spd:      document.getElementById('statAtkSpeed'),
-    barSpd:   document.getElementById('statBarSpd'),
-    def:      document.getElementById('statDef'),
-    barDef:   document.getElementById('statBarDef'),
-    regen:    document.getElementById('statRegen'),
+    hp: document.getElementById('statHp'),
+    barHp: document.getElementById('statBarHp'),
+    atk: document.getElementById('statAtk'),
+    barAtk: document.getElementById('statBarAtk'),
+    spd: document.getElementById('statAtkSpeed'),
+    barSpd: document.getElementById('statBarSpd'),
+    def: document.getElementById('statDef'),
+    barDef: document.getElementById('statBarDef'),
+    regen: document.getElementById('statRegen'),
     barRegen: document.getElementById('statBarRegen'),
   }
 
   function update() {
-    const equipAtk  = equipmentManager.attackBonus
-    const equipDef  = equipmentManager.defenseBonus
+    const equipAtk = equipmentManager.attackBonus
+    const equipDef = equipmentManager.defenseBonus
     const equipRegen = equipmentManager.hpRegenBonus
-    const lvlAtk    = heroLevelManager.getAttackBonus()
-    const lvlHp     = heroLevelManager.getHpBonus()
-    const lvlSpd    = heroLevelManager.getAttackSpeedBonus()
+    const lvlAtk = heroLevelManager.getAttackBonus()
+    const lvlHp = heroLevelManager.getHpBonus()
+    const lvlSpd = heroLevelManager.getAttackSpeedBonus()
 
-    const upgradeHp  = upgradeManager.getEffect('heroHp')
-    const treeHp     = tokenTreeManager.getHpBonus()
+    const upgradeHp = upgradeManager.getEffect('heroHp')
+    const treeHp = tokenTreeManager.getHpBonus()
 
     const upgradeSpd = upgradeManager.getEffect('attackSpeed')
-    const treeSpdMs  = tokenTreeManager.getAttackSpeedBonus()
+    const treeSpdMs = tokenTreeManager.getAttackSpeedBonus()
     const intervalMs = Math.max(300, BASE_INTERVAL_MS - upgradeSpd - treeSpdMs - lvlSpd)
-    const spdSec     = (intervalMs / 1000).toFixed(2)
+    const spdSec = (intervalMs / 1000).toFixed(2)
 
     const totalAtk = BASE_DAMAGE + equipAtk + lvlAtk
 
@@ -63,9 +63,8 @@ export function initHeroStats() {
 
     // Defense bar — cap reference 80
     if (els.def) {
-      els.def.innerHTML = equipDef > 0
-        ? `0 <span class="stat-bonus equip">+${equipDef}</span>`
-        : '0'
+      els.def.innerHTML =
+        equipDef > 0 ? `0 <span class="stat-bonus equip">+${equipDef}</span>` : '0'
     }
     if (els.barDef) els.barDef.style.width = Math.min(100, (equipDef / 80) * 100) + '%'
 

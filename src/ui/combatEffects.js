@@ -1,10 +1,10 @@
 import { classManager } from '../core/classManager.js'
 
 export function initCombatEffects() {
-  const combatArea  = document.getElementById('combatArea')
-  const sk          = [0, 1, 2].map(i => document.getElementById(`sk${i}`))
-  const shieldEl    = document.getElementById('shieldSprite')
-  const daggers     = [0, 1, 2].map(i => document.getElementById(`dagger${i}`))
+  const combatArea = document.getElementById('combatArea')
+  const sk = [0, 1, 2].map((i) => document.getElementById(`sk${i}`))
+  const shieldEl = document.getElementById('shieldSprite')
+  const daggers = [0, 1, 2].map((i) => document.getElementById(`dagger${i}`))
 
   if (!combatArea) return
 
@@ -25,7 +25,7 @@ export function initCombatEffects() {
     })
   }
 
-  classManager.on('skeletonAttack', slotIndex => {
+  classManager.on('skeletonAttack', (slotIndex) => {
     const el = sk[slotIndex]
     if (!el || el.style.display === 'none') return
     _animate(el, 'sk-atk')
@@ -42,7 +42,10 @@ export function initCombatEffects() {
     _prevShield = active
 
     if (active) {
-      if (_hideTimer) { clearTimeout(_hideTimer); _hideTimer = null }
+      if (_hideTimer) {
+        clearTimeout(_hideTimer)
+        _hideTimer = null
+      }
       shieldEl.style.display = 'block'
       shieldEl.classList.remove('hide')
       _animate(shieldEl, 'show')
@@ -62,7 +65,7 @@ export function initCombatEffects() {
 
   // --- dagger animation on shadowstrike ---
 
-  classManager.on('abilityActivated', cls => {
+  classManager.on('abilityActivated', (cls) => {
     if (cls !== 'rogue') return
     daggers.forEach((el, i) => {
       if (!el) return
@@ -85,7 +88,7 @@ export function initCombatEffects() {
 
     // hide daggers instantly on class switch
     if (classManager.selectedClass !== 'rogue') {
-      daggers.forEach(el => {
+      daggers.forEach((el) => {
         if (!el) return
         el.style.display = 'none'
         el.classList.remove('fly')

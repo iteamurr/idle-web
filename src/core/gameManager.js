@@ -18,7 +18,6 @@ class GameManager extends EventEmitter {
     this.luckyForgeCharges = 0
     this.farmMode = { active: false, bossWave: 0 }
     this.lockpicks = 3
-    this.killStreak = 0
   }
 
   get maxScraps() {
@@ -88,17 +87,7 @@ class GameManager extends EventEmitter {
     this.emit('waveChanged', this.wave)
   }
 
-  getStreakDamageBonus() {
-    if (this.killStreak >= 50) return 0.25
-    if (this.killStreak >= 20) return 0.15
-    if (this.killStreak >= 10) return 0.1
-    if (this.killStreak >= 5) return 0.05
-    return 0
-  }
-
   fireEnemyKilled(scrapsEarned) {
-    this.killStreak++
-    this.emit('streakChanged', this.killStreak)
     this.emit('enemyKilled', this.wave, scrapsEarned)
   }
 
@@ -144,11 +133,6 @@ class GameManager extends EventEmitter {
     this.emit('essenceChanged', this.essence)
   }
 
-  resetStreak() {
-    this.killStreak = 0
-    this.emit('streakChanged', 0)
-  }
-
   setScraps(n) {
     this.scraps = Math.min(this.maxScraps, Math.max(0, n))
     this.emit('scrapsChanged', this.scraps)
@@ -174,9 +158,7 @@ class GameManager extends EventEmitter {
     this.maxWave = this.wave
     this.scraps = upgradeManager.getEffect('startScraps')
     this.lockpicks = 0
-    this.killStreak = 0
     equipmentManager.clearAll()
-    this.emit('streakChanged', 0)
     this.emit('essenceChanged', this.essence)
     this.emit('waveChanged', this.wave)
     this.emit('scrapsChanged', this.scraps)

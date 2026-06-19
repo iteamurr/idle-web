@@ -4,19 +4,26 @@ class EquipmentManager {
   constructor() {
     // slot → item | null
     this._slots = {
-      leftHand: null, rightHand: null,
-      helmet: null, bodyArmor: null, boots: null, coat: null,
-      bag: null, ring: null,
+      leftHand: null,
+      rightHand: null,
+      helmet: null,
+      bodyArmor: null,
+      boots: null,
+      coat: null,
+      bag: null,
+      ring: null,
     }
-    this.attackBonus    = 0
-    this.defenseBonus   = 0
+    this.attackBonus = 0
+    this.defenseBonus = 0
     this.maxScrapsBonus = 0
-    this.hpRegenBonus   = 0
-    this.setHpBonus     = 0
-    this._classManager  = null
+    this.hpRegenBonus = 0
+    this.setHpBonus = 0
+    this._classManager = null
   }
 
-  setClassManager(cm) { this._classManager = cm }
+  setClassManager(cm) {
+    this._classManager = cm
+  }
 
   countArmorType(armorType) {
     let n = 0
@@ -57,33 +64,37 @@ class EquipmentManager {
   }
 
   recalculateBonuses() {
-    let atk = 0, def = 0, bag = 0, regen = 0, setHp = 0
+    let atk = 0,
+      def = 0,
+      bag = 0,
+      regen = 0,
+      setHp = 0
     for (const item of Object.values(this._slots)) {
       if (!item) continue
       const group = getItemGroup(item.type)
-      if (group === 'weapon') atk   += item.value
-      if (group === 'armor')  def   += item.value
-      if (item.type === 'bag')  bag   += item.value
+      if (group === 'weapon') atk += item.value
+      if (group === 'armor') def += item.value
+      if (item.type === 'bag') bag += item.value
       if (item.type === 'ring') regen += item.value
       if (item.enchantment?.id === 'vital') regen += 5
     }
 
     // per-piece synergy (requires matching class active)
     const cls = this._classManager?.selectedClass ?? null
-    if (cls === 'warrior')     def   += this.countArmorType('heavy') * 5
-    if (cls === 'rogue')       atk   += this.countArmorType('light') * 8
+    if (cls === 'warrior') def += this.countArmorType('heavy') * 5
+    if (cls === 'rogue') atk += this.countArmorType('light') * 8
     if (cls === 'deathknight') setHp += this.countArmorType('death') * 12
 
     // set completion bonus (independent of class)
-    if (this.isSetComplete('heavy'))  def   += 15
-    if (this.isSetComplete('light'))  atk   += 20
-    if (this.isSetComplete('death'))  setHp += 30
+    if (this.isSetComplete('heavy')) def += 15
+    if (this.isSetComplete('light')) atk += 20
+    if (this.isSetComplete('death')) setHp += 30
 
-    this.attackBonus    = atk
-    this.defenseBonus   = def
+    this.attackBonus = atk
+    this.defenseBonus = def
     this.maxScrapsBonus = bag
-    this.hpRegenBonus   = regen
-    this.setHpBonus     = setHp
+    this.hpRegenBonus = regen
+    this.setHpBonus = setHp
   }
 }
 
