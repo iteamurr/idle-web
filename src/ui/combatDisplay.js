@@ -3,16 +3,28 @@ import { enemy } from '../combat/enemy.js'
 import { heroAutoAttack } from '../combat/heroAutoAttack.js'
 import { gameManager } from '../core/gameManager.js'
 
+function _anim(el, cls) {
+  el.classList.remove(cls)
+  void el.offsetWidth
+  el.classList.add(cls)
+  el.addEventListener('animationend', () => el.classList.remove(cls), { once: true })
+}
+
 export function initCombatDisplay() {
   const heroBar = document.getElementById('heroHpBar')
   const enemyBar = document.getElementById('enemyHpBar')
   const atkFlash = document.getElementById('atkFlash')
   const enemySprite = document.getElementById('enemySprite')
+  const heroSprite = document.querySelector('.fighter.hero .fighter-sprite')
   const enemyLabel = document.getElementById('enemyLabel')
   const enemyAffix = document.getElementById('enemyAffix')
   const scrapFlash = document.getElementById('scrapFlash')
   const enemyFighter = document.getElementById('enemyFighter')
   const combatArea = document.getElementById('combatArea')
+
+  let prevHeroHp = null
+  let prevEnemyHp = null
+
   function updateEnemyLabel() {
     if (!enemyLabel) return
     const star = !enemy.isChest && !enemy.isBoss && enemy.affix ? '(★) ' : ''
@@ -37,11 +49,18 @@ export function initCombatDisplay() {
 
   hero.on('hpChanged', (hp, maxHp) => {
     heroBar.style.width = (hp / maxHp) * 100 + '%'
+    if (prevHeroHp !== null && hp < prevHeroHp && heroSprite) _anim(heroSprite, 'hit')
+    prevHeroHp = hp
   })
 
   enemy.on('hpChanged', (hp, maxHp) => {
+    const damaged = prevEnemyHp !== null && hp < prevEnemyHp
+    prevEnemyHp = hp
     enemyBar.style.width = maxHp > 0 ? (hp / maxHp) * 100 + '%' : '100%'
-    if (enemySprite) enemySprite.textContent = enemy.sprite
+    if (enemySprite) {
+      enemySprite.textContent = enemy.sprite
+      if (damaged) _anim(enemySprite, 'hit')
+    }
     applyBossVisuals()
   })
 
@@ -50,6 +69,7 @@ export function initCombatDisplay() {
     atkFlash.classList.remove('show')
     void atkFlash.offsetWidth
     atkFlash.classList.add('show')
+    if (heroSprite) _anim(heroSprite, 'attacking')
   })
 
   gameManager.on('enemyKilled', (wave, scraps) => {
@@ -60,6 +80,7 @@ export function initCombatDisplay() {
       void scrapFlash.offsetWidth
       scrapFlash.classList.add('show')
     }
+    prevEnemyHp = null
   })
 
   function updateEnemyAffix() {

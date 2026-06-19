@@ -1891,7 +1891,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "items_equipmentmanager",
-      "community": 11,
+      "community": 2,
       "norm_label": "equipmentmanager.js"
     },
     {
@@ -2691,7 +2691,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "ui_autoforgesettings_initautoforgesettings",
-      "community": 2,
+      "community": 19,
       "norm_label": "initautoforgesettings()"
     },
     {
@@ -2785,10 +2785,20 @@
       "norm_label": "combatdisplay.js"
     },
     {
-      "label": "initCombatDisplay()",
+      "label": "_anim()",
       "file_type": "code",
       "source_file": "src/ui/combatDisplay.js",
       "source_location": "L6",
+      "_origin": "ast",
+      "id": "ui_combatdisplay_anim",
+      "community": 11,
+      "norm_label": "_anim()"
+    },
+    {
+      "label": "initCombatDisplay()",
+      "file_type": "code",
+      "source_file": "src/ui/combatDisplay.js",
+      "source_location": "L13",
       "_origin": "ast",
       "id": "ui_combatdisplay_initcombatdisplay",
       "community": 19,
@@ -3391,7 +3401,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "ui_mappanel",
-      "community": 19,
+      "community": 11,
       "norm_label": "mappanel.js"
     },
     {
@@ -3401,7 +3411,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "ui_mappanel_areas",
-      "community": 19,
+      "community": 11,
       "norm_label": "areas"
     },
     {
@@ -5524,7 +5534,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "ui_forge",
       "file_type": "concept",
-      "community": 16,
+      "community": 0,
       "norm_label": "autoforge",
       "id": "auto_forge_class"
     },
@@ -5546,7 +5556,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "ui_forge",
       "file_type": "concept",
-      "community": 16,
+      "community": 0,
       "norm_label": "autoforge._forge",
       "id": "auto_forge_forge_method"
     },
@@ -5557,7 +5567,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "ui_forge",
       "file_type": "concept",
-      "community": 16,
+      "community": 0,
       "norm_label": "autoforge._shoulddiscard",
       "id": "auto_forge_should_discard"
     },
@@ -5568,7 +5578,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "ui_forge",
       "file_type": "concept",
-      "community": 16,
+      "community": 0,
       "norm_label": "autoforgesettings",
       "id": "auto_forge_settings_import"
     },
@@ -5579,7 +5589,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "ui_classes",
       "file_type": "concept",
-      "community": 20,
+      "community": 0,
       "norm_label": "initclassespanel",
       "id": "init_classes_panel"
     },
@@ -5623,7 +5633,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "ui_combat",
       "file_type": "concept",
-      "community": 21,
+      "community": 0,
       "norm_label": "initcombatdisplay",
       "id": "init_combat_display"
     },
@@ -5634,7 +5644,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "ui_combat",
       "file_type": "concept",
-      "community": 21,
+      "community": 0,
       "norm_label": "combatdisplay.updateenemylabel",
       "id": "combat_display_update_label"
     },
@@ -5645,7 +5655,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "ui_combat",
       "file_type": "concept",
-      "community": 21,
+      "community": 0,
       "norm_label": "combatdisplay.applybossvisuals",
       "id": "combat_display_boss_visuals"
     },
@@ -5700,7 +5710,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "ui_combat",
       "file_type": "concept",
-      "community": 21,
+      "community": 0,
       "norm_label": "initenemyinfopanel",
       "id": "init_enemy_info_panel"
     },
@@ -5711,7 +5721,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "ui_combat",
       "file_type": "concept",
-      "community": 21,
+      "community": 0,
       "norm_label": "enemyinfopanel.render",
       "id": "enemy_info_render"
     },
@@ -5744,7 +5754,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "ui_gear",
       "file_type": "concept",
-      "community": 13,
+      "community": 0,
       "norm_label": "initgearinfopanel",
       "id": "init_gear_info_panel"
     },
@@ -5755,7 +5765,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "ui_gear",
       "file_type": "concept",
-      "community": 13,
+      "community": 0,
       "norm_label": "opengearinfopopup",
       "id": "open_gear_info_popup"
     },
@@ -5766,7 +5776,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "ui_gear",
       "file_type": "concept",
-      "community": 13,
+      "community": 0,
       "norm_label": "gearinfopanel.render",
       "id": "gear_info_render"
     },
@@ -5777,7 +5787,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "ui_gear",
       "file_type": "concept",
-      "community": 13,
+      "community": 0,
       "norm_label": "encheffect",
       "id": "ench_effect_fn"
     },
@@ -5788,7 +5798,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "ui_gear",
       "file_type": "concept",
-      "community": 13,
+      "community": 0,
       "norm_label": "initgearpanel",
       "id": "init_gear_panel"
     },
@@ -5799,7 +5809,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "ui_gear",
       "file_type": "concept",
-      "community": 13,
+      "community": 0,
       "norm_label": "gearpanel.renderslot",
       "id": "gear_panel_render_slot"
     },
@@ -5821,7 +5831,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "ui_gear",
       "file_type": "concept",
-      "community": 16,
+      "community": 0,
       "norm_label": "startboxreview",
       "id": "gear_panel_start_box_review"
     },
@@ -5832,7 +5842,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "ui_gear",
       "file_type": "concept",
-      "community": 13,
+      "community": 0,
       "norm_label": "attachenchantlisteners",
       "id": "gear_panel_attach_enchant"
     },
@@ -5843,7 +5853,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "ui_gear",
       "file_type": "concept",
-      "community": 13,
+      "community": 0,
       "norm_label": "forgestate",
       "id": "forge_state_import"
     },
@@ -5854,7 +5864,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "ui_hero",
       "file_type": "concept",
-      "community": 22,
+      "community": 0,
       "norm_label": "initherolevelpanel",
       "id": "init_hero_level_panel"
     },
@@ -5865,7 +5875,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "ui_hero",
       "file_type": "concept",
-      "community": 22,
+      "community": 0,
       "norm_label": "herolevelpanel.update",
       "id": "hero_level_panel_update"
     },
@@ -5876,7 +5886,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "ui_hero",
       "file_type": "concept",
-      "community": 22,
+      "community": 0,
       "norm_label": "herolevelpanel.updatebar",
       "id": "hero_level_panel_update_bar"
     },
@@ -5898,7 +5908,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "ui_hero",
       "file_type": "concept",
-      "community": 22,
+      "community": 0,
       "norm_label": "initherostats",
       "id": "init_hero_stats"
     },
@@ -5909,7 +5919,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "ui_hero",
       "file_type": "concept",
-      "community": 22,
+      "community": 0,
       "norm_label": "herostats.update",
       "id": "hero_stats_update"
     },
@@ -5920,7 +5930,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "ui_lockpick",
       "file_type": "concept",
-      "community": 16,
+      "community": 0,
       "norm_label": "lockpickpanel",
       "id": "lockpick_panel_class"
     },
@@ -5964,7 +5974,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "ui_lockpick",
       "file_type": "concept",
-      "community": 16,
+      "community": 0,
       "norm_label": "lockpickpanel._resolvesuccess",
       "id": "lockpick_panel_resolve_success"
     },
@@ -5986,7 +5996,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "ui_lockpick",
       "file_type": "concept",
-      "community": 16,
+      "community": 0,
       "norm_label": "isautoopen",
       "id": "is_auto_open_fn"
     },
@@ -5997,7 +6007,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "ui_items",
       "file_type": "concept",
-      "community": 16,
+      "community": 0,
       "norm_label": "newitempanel",
       "id": "new_item_panel_class"
     },
@@ -6008,7 +6018,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "ui_items",
       "file_type": "concept",
-      "community": 16,
+      "community": 0,
       "norm_label": "newitempanel (singleton)",
       "id": "new_item_panel_instance"
     },
@@ -6019,7 +6029,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "ui_items",
       "file_type": "concept",
-      "community": 13,
+      "community": 0,
       "norm_label": "newitempanel.show",
       "id": "new_item_panel_show"
     },
@@ -6030,7 +6040,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "ui_items",
       "file_type": "concept",
-      "community": 13,
+      "community": 0,
       "norm_label": "newitempanel._equip",
       "id": "new_item_panel_equip"
     },
@@ -6052,7 +6062,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "ui_items",
       "file_type": "concept",
-      "community": 13,
+      "community": 0,
       "norm_label": "newitempanel.onclosed event array",
       "id": "new_item_panel_on_closed"
     },
@@ -6074,7 +6084,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "ui_items",
       "file_type": "concept",
-      "community": 16,
+      "community": 0,
       "norm_label": "newitempanel.onalwaysclosed event array",
       "id": "new_item_panel_on_always_closed"
     },
@@ -6151,7 +6161,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "core",
       "file_type": "concept",
-      "community": 20,
+      "community": 0,
       "norm_label": "hero",
       "id": "hero_ref"
     },
@@ -6162,7 +6172,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "core",
       "file_type": "concept",
-      "community": 21,
+      "community": 0,
       "norm_label": "enemy",
       "id": "enemy_ref"
     },
@@ -6173,7 +6183,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "items",
       "file_type": "concept",
-      "community": 13,
+      "community": 0,
       "norm_label": "equipmentmanager",
       "id": "equipment_manager_ref"
     },
@@ -6206,7 +6216,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "core",
       "file_type": "concept",
-      "community": 22,
+      "community": 0,
       "norm_label": "herolevelmanager",
       "id": "hero_level_manager_ref"
     },
@@ -6217,7 +6227,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "core",
       "file_type": "concept",
-      "community": 22,
+      "community": 0,
       "norm_label": "tokentreemanager",
       "id": "token_tree_manager_ref"
     },
@@ -6228,7 +6238,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "items",
       "file_type": "concept",
-      "community": 16,
+      "community": 0,
       "norm_label": "itembox",
       "id": "item_box_ref"
     },
@@ -6239,7 +6249,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "items",
       "file_type": "concept",
-      "community": 13,
+      "community": 0,
       "norm_label": "enchantmentdata / enchantments",
       "id": "enchantment_data_ref"
     },
@@ -6250,7 +6260,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "items",
       "file_type": "concept",
-      "community": 13,
+      "community": 0,
       "norm_label": "itemiconlibrary / itemicons",
       "id": "item_icon_library_ref"
     },
@@ -6261,7 +6271,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "core",
       "file_type": "concept",
-      "community": 21,
+      "community": 0,
       "norm_label": "heroautoattack",
       "id": "hero_auto_attack_ref"
     },
@@ -6272,7 +6282,7 @@
       "confidence": "EXTRACTED",
       "community_hint": "core",
       "file_type": "concept",
-      "community": 16,
+      "community": 0,
       "norm_label": "speedmanager",
       "id": "speed_manager_ref"
     },
@@ -14169,6 +14179,16 @@
       "source_file": "src/ui/combatDisplay.js",
       "source_location": "L6",
       "weight": 1.0,
+      "source": "ui_combatdisplay",
+      "target": "ui_combatdisplay_anim",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/ui/combatDisplay.js",
+      "source_location": "L6",
+      "weight": 1.0,
       "confidence_score": 1.0,
       "source": "ui_combatdisplay",
       "target": "ui_combatdisplay_initcombatdisplay"
@@ -15393,9 +15413,9 @@
       "source_file": ".claude/CLAUDE.md",
       "source_location": "L89",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "claude_claude",
-      "target": "claude_claude_graphify_89",
-      "confidence_score": 1.0
+      "target": "claude_claude_graphify_89"
     },
     {
       "relation": "contains",
@@ -16083,9 +16103,9 @@
       "source_file": ".claude/skills/ship/SKILL.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ship_skill",
-      "target": "ship_skill_ship_wrap_commit_pipeline",
-      "confidence_score": 1.0
+      "target": "ship_skill_ship_wrap_commit_pipeline"
     },
     {
       "relation": "contains",
@@ -16093,9 +16113,9 @@
       "source_file": ".claude/skills/ship/SKILL.md",
       "source_location": "L45",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ship_skill_ship_wrap_commit_pipeline",
-      "target": "ship_skill_other_steps_you_might_want_to_add_later",
-      "confidence_score": 1.0
+      "target": "ship_skill_other_steps_you_might_want_to_add_later"
     },
     {
       "relation": "contains",
@@ -16103,9 +16123,9 @@
       "source_file": ".claude/skills/ship/SKILL.md",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ship_skill_ship_wrap_commit_pipeline",
-      "target": "ship_skill_steps_run_in_order_stop_on_failure",
-      "confidence_score": 1.0
+      "target": "ship_skill_steps_run_in_order_stop_on_failure"
     },
     {
       "relation": "contains",
@@ -16113,9 +16133,9 @@
       "source_file": ".claude/skills/ship/SKILL.md",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ship_skill_steps_run_in_order_stop_on_failure",
-      "target": "ship_skill_1_ask",
-      "confidence_score": 1.0
+      "target": "ship_skill_1_ask"
     },
     {
       "relation": "contains",
@@ -16123,9 +16143,9 @@
       "source_file": ".claude/skills/ship/SKILL.md",
       "source_location": "L14",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ship_skill_steps_run_in_order_stop_on_failure",
-      "target": "ship_skill_2_format",
-      "confidence_score": 1.0
+      "target": "ship_skill_2_format"
     },
     {
       "relation": "contains",
@@ -16133,9 +16153,9 @@
       "source_file": ".claude/skills/ship/SKILL.md",
       "source_location": "L20",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ship_skill_steps_run_in_order_stop_on_failure",
-      "target": "ship_skill_3_lint_fix",
-      "confidence_score": 1.0
+      "target": "ship_skill_3_lint_fix"
     },
     {
       "relation": "contains",
@@ -16143,9 +16163,9 @@
       "source_file": ".claude/skills/ship/SKILL.md",
       "source_location": "L26",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ship_skill_steps_run_in_order_stop_on_failure",
-      "target": "ship_skill_4_update_knowledge_graph",
-      "confidence_score": 1.0
+      "target": "ship_skill_4_update_knowledge_graph"
     },
     {
       "relation": "contains",
@@ -16153,9 +16173,9 @@
       "source_file": ".claude/skills/ship/SKILL.md",
       "source_location": "L32",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ship_skill_steps_run_in_order_stop_on_failure",
-      "target": "ship_skill_5_code_review",
-      "confidence_score": 1.0
+      "target": "ship_skill_5_code_review"
     },
     {
       "relation": "contains",
@@ -16163,9 +16183,9 @@
       "source_file": ".claude/skills/ship/SKILL.md",
       "source_location": "L35",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ship_skill_steps_run_in_order_stop_on_failure",
-      "target": "ship_skill_6_commit",
-      "confidence_score": 1.0
+      "target": "ship_skill_6_commit"
     },
     {
       "relation": "contains",
@@ -17936,5 +17956,5 @@
       "source_file": ".claude/CLAUDE.md"
     }
   ],
-  "built_at_commit": "a3c2f9e3d6cc434f7a065d7b19f2211ed28a6d2a"
+  "built_at_commit": "51abd1d8c727428fa4100619b164ee845f517e0b"
 }
