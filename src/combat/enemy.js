@@ -3,27 +3,44 @@ import { hero } from './hero.js'
 import { speedManager } from '../core/speedManager.js'
 import { heroLevelManager } from '../core/heroLevelManager.js'
 import { EventEmitter } from '../core/eventEmitter.js'
+import { BALANCE } from '../core/balance.js'
 
 const ATTACK_INTERVAL_MS = 2000
 
 const ENEMY_SPRITES = ['👹', '💀', '🧟', '👾', '🐉', '👿', '🦂', '🕷']
-const ENEMY_NAMES   = ['Goblin', 'Skeleton', 'Zombie', 'Alien', 'Dragon', 'Demon', 'Scorpion', 'Spider']
+const ENEMY_NAMES = [
+  'Goblin',
+  'Skeleton',
+  'Zombie',
+  'Alien',
+  'Dragon',
+  'Demon',
+  'Scorpion',
+  'Spider',
+]
 
 const BOSS_SPRITES = ['👺', '🦹', '🧌', '🐲', '💀', '🐉']
-const BOSS_NAMES   = ['Goblin King', 'Dark Knight', 'Stone Troll', 'Wyvern', 'Death Lord', 'Ancient Dragon']
+const BOSS_NAMES = [
+  'Goblin King',
+  'Dark Knight',
+  'Stone Troll',
+  'Wyvern',
+  'Death Lord',
+  'Ancient Dragon',
+]
 
 export const AFFIXES = [
-  { id: 'armored',      label: 'Armored',      color: '#aaaaff', desc: 'HP ×1.75' },
-  { id: 'enraged',      label: 'Enraged',      color: '#ff6666', desc: 'Attack ×1.5' },
+  { id: 'armored', label: 'Armored', color: '#aaaaff', desc: 'HP ×1.75' },
+  { id: 'enraged', label: 'Enraged', color: '#ff6666', desc: 'Attack ×1.5' },
   { id: 'regenerating', label: 'Regenerating', color: '#66ff88', desc: 'Regens 1% max HP/s' },
-  { id: 'swift',        label: 'Swift',        color: '#ffdd44', desc: 'Attacks every 1.6s' },
+  { id: 'swift', label: 'Swift', color: '#ffdd44', desc: 'Attacks every 1.6s' },
 ]
 
 function affixChance(wave) {
-  if (wave < 10)  return 0
-  if (wave < 20)  return 0.10
-  if (wave < 40)  return 0.20
-  return 0.30
+  if (wave < 10) return 0
+  if (wave < 20) return 0.1
+  if (wave < 40) return 0.2
+  return 0.3
 }
 
 class Enemy extends EventEmitter {
@@ -40,19 +57,32 @@ class Enemy extends EventEmitter {
     this._regenTimer = null
   }
 
+  _baseStats(wave) {
+    return {
+      hp: Math.round(BALANCE.ENEMY_HP_BASE * Math.pow(BALANCE.ENEMY_HP_EXP, wave - 1)),
+      atk: Math.round(BALANCE.ENEMY_ATK_BASE * Math.pow(BALANCE.ENEMY_ATK_EXP, wave - 1)),
+    }
+  }
+
   spawnForWave(wave) {
     this.isBoss = false
     this.affix = null
-    const baseHp  = Math.round(10 * Math.pow(1.15, wave - 1))
-    const baseAtk = Math.round(4  * Math.pow(1.12, wave - 1))
+    const { hp: baseHp, atk: baseAtk } = this._baseStats(wave)
     if (Math.random() < affixChance(wave)) {
       const a = AFFIXES[Math.floor(Math.random() * AFFIXES.length)]
       this.affix = a
-      if (a.id === 'armored')  { this.maxHp = Math.round(baseHp * 1.75); this.attack = baseAtk }
-      else if (a.id === 'enraged') { this.maxHp = baseHp; this.attack = Math.round(baseAtk * 1.5) }
-      else { this.maxHp = baseHp; this.attack = baseAtk }
+      if (a.id === 'armored') {
+        this.maxHp = Math.round(baseHp * 1.75)
+        this.attack = baseAtk
+      } else if (a.id === 'enraged') {
+        this.maxHp = baseHp
+        this.attack = Math.round(baseAtk * 1.5)
+      } else {
+        this.maxHp = baseHp
+        this.attack = baseAtk
+      }
     } else {
-      this.maxHp  = baseHp
+      this.maxHp = baseHp
       this.attack = baseAtk
     }
     this.hp = this.maxHp
@@ -68,7 +98,7 @@ class Enemy extends EventEmitter {
     this.isChest = true
     this.isBoss = false
     this.affix = null
-    this.maxHp = Math.round(10 * Math.pow(1.15, wave - 1) * 0.5)
+    this.maxHp = Math.round(this._baseStats(wave).hp * 0.5)
     this.attack = 0
     this.hp = this.maxHp
     this.emit('hpChanged', this.hp, this.maxHp)
@@ -79,9 +109,8 @@ class Enemy extends EventEmitter {
     this._stopRegenTick()
     this.isBoss = true
     this.affix = null
-    const baseHp  = Math.round(10 * Math.pow(1.15, wave - 1))
-    const baseAtk = Math.round(4  * Math.pow(1.12, wave - 1))
-    this.maxHp = Math.round(baseHp  * 5)
+    const { hp: baseHp, atk: baseAtk } = this._baseStats(wave)
+    this.maxHp = Math.round(baseHp * 5)
     this.attack = Math.round(baseAtk * 1.5)
     this.hp = this.maxHp
     this.emit('hpChanged', this.hp, this.maxHp)
@@ -186,9 +215,8 @@ class Enemy extends EventEmitter {
 
   _startAttackLoop() {
     this._stopAttackLoop()
-    const baseInterval = this.affix?.id === 'swift'
-      ? Math.max(400, ATTACK_INTERVAL_MS - 400)
-      : ATTACK_INTERVAL_MS
+    const baseInterval =
+      this.affix?.id === 'swift' ? Math.max(400, ATTACK_INTERVAL_MS - 400) : ATTACK_INTERVAL_MS
     this.attackInterval = Math.max(50, Math.round(baseInterval / speedManager.multiplier))
     this._timer = setInterval(() => {
       hero.takeDamage(this.attack)
@@ -220,7 +248,6 @@ class Enemy extends EventEmitter {
       this._regenTimer = null
     }
   }
-
 }
 
 export const enemy = new Enemy()

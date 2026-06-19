@@ -8,8 +8,14 @@ import { ENCHANTMENTS, ENCHANT_COST, applyEnchantment } from '../items/enchantme
 import { openGearInfoPopup } from './gearInfoPanel.js'
 
 const HELP_CONTENT = {
-  lock:    { title: '🔒 Lock Slot',  desc: 'Costs 5 scraps. Forces the next forge to produce an item for this slot type.' },
-  enchant: { title: '✦ Enchant',     desc: 'Costs 10 scraps. Applies a random enchantment: Razor +15% stat, Reinforced +20% stat, or Vital +5 HP regen/s.' },
+  lock: {
+    title: '🔒 Lock Slot',
+    desc: 'Costs 5 scraps. Forces the next forge to produce an item for this slot type.',
+  },
+  enchant: {
+    title: '✦ Enchant',
+    desc: 'Costs 10 scraps. Applies a random enchantment: Razor +15% stat, Reinforced +20% stat, or Vital +5 HP regen/s.',
+  },
 }
 
 let _helpTimer = null
@@ -33,19 +39,24 @@ function hideGearHelp() {
 }
 
 const SLOT_LABELS = {
-  leftHand: 'L. Hand', rightHand: 'R. Hand',
-  helmet: 'Helmet', bodyArmor: 'Body', boots: 'Boots', coat: 'Coat',
-  bag: 'Bag', ring: 'Ring',
+  leftHand: 'L. Hand',
+  rightHand: 'R. Hand',
+  helmet: 'Helmet',
+  bodyArmor: 'Body',
+  boots: 'Boots',
+  coat: 'Coat',
+  bag: 'Bag',
+  ring: 'Ring',
 }
 
 const WEAPON_SLOTS = ['leftHand', 'rightHand']
-const ARMOR_SLOTS  = ['helmet', 'bodyArmor', 'boots', 'coat']
+const ARMOR_SLOTS = ['helmet', 'bodyArmor', 'boots', 'coat']
 const TRAVEL_SLOTS = ['bag', 'ring']
 
 function renderSlot(type) {
-  const item   = equipmentManager.getSlot(type)
-  const icon   = itemIcons[type]
-  const label  = SLOT_LABELS[type]
+  const item = equipmentManager.getSlot(type)
+  const icon = itemIcons[type]
+  const label = SLOT_LABELS[type]
   const locked = forgeState.lockedType === type
   const lockedClass = locked ? ' slot-locked' : ''
 
@@ -53,9 +64,10 @@ function renderSlot(type) {
     const enchPrefix = item.enchantment
       ? `<span style="color:${item.enchantment.color}">(${item.enchantment.icon})</span> `
       : ''
-    const armorBadge = (item.armorType ?? null)
-      ? `<span class="armor-type-badge armor-${item.armorType}">${item.armorType[0].toUpperCase()}</span>`
-      : ''
+    const armorBadge =
+      (item.armorType ?? null)
+        ? `<span class="armor-type-badge armor-${item.armorType}">${item.armorType[0].toUpperCase()}</span>`
+        : ''
     return `
       <div class="gear-slot filled${lockedClass}" data-type="${type}">
         <span class="tier-badge tier-${item.tier.toLowerCase()}">${item.tier}</span>
@@ -96,13 +108,15 @@ function renderArmorGroup() {
   }
 
   // find dominant type (highest count, min 1)
-  const dominant = Object.entries(counts).sort(([, a], [, b]) => b - a).find(([, n]) => n > 0)
+  const dominant = Object.entries(counts)
+    .sort(([, a], [, b]) => b - a)
+    .find(([, n]) => n > 0)
 
   // update label
   const group = el.closest('.gear-group')
   const labelEl = group?.querySelector('.gear-group-label')
   if (labelEl) {
-    const complete = Object.keys(counts).find(t => counts[t] === 4)
+    const complete = Object.keys(counts).find((t) => counts[t] === 4)
     if (complete) {
       labelEl.innerHTML = `Armor <span class="set-complete-badge armor-${complete}">✓ ${complete}</span>`
     } else if (dominant && dominant[1] >= 2) {
@@ -122,7 +136,7 @@ function renderArmorGroup() {
 function attachLockListeners(containerId) {
   const el = document.getElementById(containerId)
   if (!el) return
-  el.addEventListener('click', e => {
+  el.addEventListener('click', (e) => {
     const lockBtn = e.target.closest('.slot-lock-btn')
     if (!lockBtn) return
     const slot = lockBtn.closest('.gear-slot')
@@ -139,7 +153,7 @@ function attachLockListeners(containerId) {
 // Review itemBox items sequentially in newItemPanel.
 // Equip/drop removes from box and advances. ✕ stops review, rest stay in box.
 function startBoxReview() {
-  const types = itemBox.getAll().map(i => i.type)
+  const types = itemBox.getAll().map((i) => i.type)
   if (types.length === 0) return
   reviewNext(types, 0)
 }
@@ -162,9 +176,15 @@ function reviewNext(types, index) {
   }
 
   // Equip or drop: remove from box, advance to next
-  function onClose() { cleanup(); itemBox.remove(item.type); reviewNext(types, index + 1) }
+  function onClose() {
+    cleanup()
+    itemBox.remove(item.type)
+    reviewNext(types, index + 1)
+  }
   // ✕: stop reviewing, remaining items stay in box as-is
-  function onKeep() { cleanup() }
+  function onKeep() {
+    cleanup()
+  }
 
   newItemPanel.show(item)
   newItemPanel.onClosed.push(onClose)
@@ -179,13 +199,15 @@ export function initGearPanel() {
   }
 
   gameManager.on('equipChanged', render)
-  forgeState.onLockChanged.push(render)
+  forgeState.on('lockChanged', render)
 
-  newItemPanel.onItemEquipped.push(type => {
+  newItemPanel.onItemEquipped.push((type) => {
     const slot = document.querySelector(`.gear-slot[data-type="${type}"]`)
     if (slot) {
       slot.classList.add('equip-flash')
-      slot.addEventListener('animationend', () => slot.classList.remove('equip-flash'), { once: true })
+      slot.addEventListener('animationend', () => slot.classList.remove('equip-flash'), {
+        once: true,
+      })
     }
   })
 
@@ -194,7 +216,7 @@ export function initGearPanel() {
   function attachEnchantListeners(containerId) {
     const el = document.getElementById(containerId)
     if (!el) return
-    el.addEventListener('click', e => {
+    el.addEventListener('click', (e) => {
       const btn = e.target.closest('.slot-enchant-btn')
       if (!btn) return
       const type = btn.dataset.enchantType
@@ -213,11 +235,14 @@ export function initGearPanel() {
   function attachHelpListeners(containerId) {
     const el = document.getElementById(containerId)
     if (!el) return
-    el.addEventListener('mouseover', e => {
+    el.addEventListener('mouseover', (e) => {
       const lockBtn = e.target.closest('.slot-lock-btn')
       const enchBtn = e.target.closest('.slot-enchant-btn')
       const btn = lockBtn || enchBtn
-      if (!btn) { hideGearHelp(); return }
+      if (!btn) {
+        hideGearHelp()
+        return
+      }
       clearTimeout(_helpTimer)
       const type = lockBtn ? 'lock' : 'enchant'
       _helpTimer = setTimeout(() => showGearHelp(type, btn), 1500)
@@ -226,7 +251,7 @@ export function initGearPanel() {
   }
 
   function attachInfoListeners(containerId) {
-    document.getElementById(containerId)?.addEventListener('click', e => {
+    document.getElementById(containerId)?.addEventListener('click', (e) => {
       const btn = e.target.closest('.slot-info-btn')
       if (!btn) return
       openGearInfoPopup(btn.dataset.infoType)

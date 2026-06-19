@@ -1,16 +1,20 @@
-// shared state for slot lock — read by anvilButton, written by gearPanel
+import { EventEmitter } from '../core/eventEmitter.js'
 
-export const forgeState = {
-  lockedType: null,
-  onLockChanged: [],
+class ForgeState extends EventEmitter {
+  constructor() {
+    super()
+    this.lockedType = null
+  }
 
   setLock(type) {
     this.lockedType = type
-    for (const fn of this.onLockChanged) fn(type)
-  },
+    this.emit('lockChanged', type)
+  }
 
   clearLock() {
     this.lockedType = null
-    for (const fn of this.onLockChanged) fn(null)
-  },
+    this.emit('lockChanged', null)
+  }
 }
+
+export const forgeState = new ForgeState()

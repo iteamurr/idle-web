@@ -2,6 +2,7 @@ import { equipmentManager } from '../items/equipmentManager.js'
 import { upgradeManager } from './upgradeManager.js'
 import { tokenTreeManager } from './tokenTreeManager.js'
 import { EventEmitter } from './eventEmitter.js'
+import { BALANCE } from './balance.js'
 
 const BASE_MAX_SCRAPS = 10
 
@@ -21,14 +22,16 @@ class GameManager extends EventEmitter {
   }
 
   get maxScraps() {
-    return BASE_MAX_SCRAPS
-      + (equipmentManager.maxScrapsBonus ?? 0)
-      + upgradeManager.getEffect('scrapCap')
-      + tokenTreeManager.getScrapCapBonus()
+    return (
+      BASE_MAX_SCRAPS +
+      (equipmentManager.maxScrapsBonus ?? 0) +
+      upgradeManager.getEffect('scrapCap') +
+      tokenTreeManager.getScrapCapBonus()
+    )
   }
 
   get prestigeThreshold() {
-    return Math.round(25 * Math.pow(1.45, this.ascensions))
+    return Math.round(BALANCE.PRESTIGE_BASE * Math.pow(BALANCE.PRESTIGE_EXP, this.ascensions))
   }
 
   get canPrestige() {
@@ -36,7 +39,11 @@ class GameManager extends EventEmitter {
   }
 
   get scrapMultiplier() {
-    return 1 + this.essence * 0.1 + tokenTreeManager.getLegacyMultiplierBonus(this.essence)
+    return (
+      1 +
+      this.essence * BALANCE.ESSENCE_SCRAP_BONUS +
+      tokenTreeManager.getLegacyMultiplierBonus(this.essence)
+    )
   }
 
   addScraps(n) {
@@ -84,8 +91,8 @@ class GameManager extends EventEmitter {
   getStreakDamageBonus() {
     if (this.killStreak >= 50) return 0.25
     if (this.killStreak >= 20) return 0.15
-    if (this.killStreak >= 10) return 0.10
-    if (this.killStreak >= 5)  return 0.05
+    if (this.killStreak >= 10) return 0.1
+    if (this.killStreak >= 5) return 0.05
     return 0
   }
 

@@ -30,7 +30,9 @@ Vanilla JS (ES modules), no build step. Entry: `index.html` → `src/main.js`.
 
 ## Balance
 
-Hero base: `60 HP`, `5 dmg / 1.5s`. Enemy attack interval: `2s`.
+Hero base: `60 HP` (`BASE_MAX_HP` in `hero.js`), `5 dmg / 1.5s` (`BASE_DAMAGE`, `BASE_INTERVAL_MS` in `heroAutoAttack.js`). Enemy attack interval: `2s` (`ATTACK_INTERVAL_MS` in `enemy.js`).
+
+All scaling constants live in `src/core/balance.js` as a frozen `BALANCE` object.
 
 | Scenario | Result |
 |---|---|
@@ -41,7 +43,7 @@ Hero base: `60 HP`, `5 dmg / 1.5s`. Enemy attack interval: `2s`.
 
 Scaling: `Enemy HP = 10 × 1.15^(wave−1)` · `Enemy atk = 4 × 1.12^(wave−1)` · `Scrap reward = 1 + (wave−1)/5`
 
-Prestige threshold: `round(25 × 1.45^essence)` → 25, 36, 52, 76, 110…
+Prestige threshold: `round(25 × 1.45^ascensions)` → 25, 36, 52, 76, 110…
 
 Tier wave thresholds: D <10 · C <20 · B <40 · A <70 · S 70+
 
@@ -51,9 +53,11 @@ Tier wave thresholds: D <10 · C <20 · B <40 · A <70 · S 70+
 
 **Singletons** — `gameManager`, `equipmentManager`, `hero`, `enemy` exported as instances; imported directly.
 
-**Event arrays** — `gameManager.onScrapsChanged`, `onWaveChanged`, `onEssenceChanged`, etc. UI pushes handlers onto these. Never call UI from game logic.
+**EventEmitter** — all managers extend `EventEmitter` (`src/core/eventEmitter.js`). UI subscribes with `manager.on('event', fn)`. Game logic never calls UI. `forgeState` (`src/ui/forgeState.js`) also extends EventEmitter — use `forgeState.on('lockChanged', fn)`, not array push.
 
 **Adding a new upgrade effect** — wire it in the relevant manager getter (e.g. `maxScraps`, `scrapMultiplier`) not in the consumer.
+
+**Circular import breaks** — `enemy` and `classManager` are injected into dependents via setter calls in `main.js` after construction, not at import time.
 
 ---
 

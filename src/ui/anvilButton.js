@@ -5,8 +5,8 @@ import { forgeState } from './forgeState.js'
 import { itemBox } from '../items/itemBox.js'
 
 export function initAnvilButton() {
-  const btn      = document.getElementById('forgeBtn')
-  const costEl   = btn.querySelector('.forge-cost')
+  const btn = document.getElementById('forgeBtn')
+  const costEl = btn.querySelector('.forge-cost')
 
   function updateState() {
     const locked = !!forgeState.lockedType
@@ -36,10 +36,10 @@ export function initAnvilButton() {
     if (locked) forgeState.clearLock()
 
     gameManager.fireItemForged()
-    newItemPanel.show(item, { keepHandler: kept => itemBox.add(kept) })
+    newItemPanel.show(item, { keepHandler: (kept) => itemBox.add(kept) })
   })
 
-  forgeState.onLockChanged.push(updateState)
+  forgeState.on('lockChanged', updateState)
   gameManager.on('scrapsChanged', updateState)
   gameManager.on('tokensChanged', updateState)
   updateState()
