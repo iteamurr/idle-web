@@ -5,9 +5,9 @@
     "semantic_hash": "e1073342e958ac9f00716938c8f165e3"
   },
   ".claude/settings.local.json": {
-    "mtime": 1781802948.0072706,
-    "ast_hash": "6b0b8190ae82978ece828e5ec9948088",
-    "semantic_hash": "6b0b8190ae82978ece828e5ec9948088"
+    "mtime": 1781880263.6123815,
+    "ast_hash": "53a53b31f5f6a9ae18146b59f3fbca1a",
+    "semantic_hash": ""
   },
   "src/combat/enemy.js": {
     "mtime": 1781826071.9936953,
@@ -35,9 +35,9 @@
     "semantic_hash": ""
   },
   "src/core/speedManager.js": {
-    "mtime": 1781693621.2010994,
-    "ast_hash": "89d842fe1cfdc0ea33f40826468cc758",
-    "semantic_hash": "89d842fe1cfdc0ea33f40826468cc758"
+    "mtime": 1781880613.4274058,
+    "ast_hash": "651f6bb5c83139d5e365bd4c9ed8c876",
+    "semantic_hash": ""
   },
   "src/core/tokenTreeManager.js": {
     "mtime": 1781826235.350929,
@@ -65,14 +65,9 @@
     "semantic_hash": ""
   },
   "src/items/itemData.js": {
-    "mtime": 1781823683.5641675,
-    "ast_hash": "377d031fd0bf3beb8adc938dc627fa33",
-    "semantic_hash": "377d031fd0bf3beb8adc938dc627fa33"
-  },
-  "src/items/itemIconLibrary.js": {
-    "mtime": 1781688840.3426774,
-    "ast_hash": "e279919ea0c828603f5702b17723e4b6",
-    "semantic_hash": "e279919ea0c828603f5702b17723e4b6"
+    "mtime": 1781880615.7345347,
+    "ast_hash": "09e545dcf2c3718bf6732fc25ed39510",
+    "semantic_hash": ""
   },
   "src/main.js": {
     "mtime": 1781860811.837567,
@@ -135,8 +130,8 @@
     "semantic_hash": "5c248347f04d424656a3e2c28a198c14"
   },
   "src/ui/gearPanel.js": {
-    "mtime": 1781860318.2489648,
-    "ast_hash": "11217840306fe42a2094d525bc8aab39",
+    "mtime": 1781880631.0217211,
+    "ast_hash": "0446d7c7a45eda938c95c6d17acfab95",
     "semantic_hash": ""
   },
   "src/ui/lockpickPanel.js": {
@@ -259,11 +254,6 @@
     "ast_hash": "79241173e952beaa925bb5ac1037bf08",
     "semantic_hash": ""
   },
-  "prototype_full_ui.html": {
-    "mtime": 1781651091.7331529,
-    "ast_hash": "53fb24e7005f363890c76e56817171a7",
-    "semantic_hash": "53fb24e7005f363890c76e56817171a7"
-  },
   "src/ui/heroStats.js": {
     "mtime": 1781860321.3579931,
     "ast_hash": "1d68aa023a0bfb542669dbaf8d03f56d",
@@ -280,14 +270,14 @@
     "semantic_hash": ""
   },
   "src/ui/gearInfoPanel.js": {
-    "mtime": 1781860316.1005342,
-    "ast_hash": "920f7e7aa4959cf89c3a5eae963beb71",
+    "mtime": 1781880632.0411503,
+    "ast_hash": "ee8e299aa94e874dda961389714296b0",
     "semantic_hash": ""
   },
   "src/core/heroLevelManager.js": {
-    "mtime": 1781808429.104657,
-    "ast_hash": "50ff2cdb0a5e12c8e80148769b288892",
-    "semantic_hash": "50ff2cdb0a5e12c8e80148769b288892"
+    "mtime": 1781862487.987964,
+    "ast_hash": "22468755611f784a27c5d12f92b2d278",
+    "semantic_hash": ""
   },
   "src/ui/heroLevelPanel.js": {
     "mtime": 1781861351.0468817,

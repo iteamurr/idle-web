@@ -1,4 +1,17 @@
-import { getIcon } from './itemIconLibrary.js'
+export const itemIcons = {
+  leftHand:  '⚔',
+  rightHand: '🛡',
+  helmet:    '⛑',
+  bodyArmor: '🥋',
+  boots:     '👢',
+  coat:      '🧥',
+  bag:       '👜',
+  ring:      '💍',
+}
+
+export function getIcon(type) {
+  return itemIcons[type] ?? '❓'
+}
 
 export const ItemTier = { D: 'D', C: 'C', B: 'B', A: 'A', S: 'S' }
 

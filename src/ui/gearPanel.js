@@ -1,7 +1,7 @@
 import { gameManager } from '../core/gameManager.js'
 import { equipmentManager } from '../items/equipmentManager.js'
 import { itemBox } from '../items/itemBox.js'
-import { itemIcons } from '../items/itemIconLibrary.js'
+import { itemIcons } from '../items/itemData.js'
 import { forgeState } from './forgeState.js'
 import { newItemPanel } from './newItemPanel.js'
 import { ENCHANTMENTS, ENCHANT_COST, applyEnchantment } from '../items/enchantmentData.js'

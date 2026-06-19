@@ -1,7 +1,7 @@
 import { equipmentManager } from '../items/equipmentManager.js'
 import { gameManager } from '../core/gameManager.js'
 import { ENCHANTMENTS } from '../items/enchantmentData.js'
-import { itemIcons } from '../items/itemIconLibrary.js'
+import { itemIcons } from '../items/itemData.js'
 
 const SLOT_LABELS = {
   leftHand: 'L. Hand', rightHand: 'R. Hand',
