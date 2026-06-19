@@ -1,16 +1,16 @@
 # Graph Report - idle-web  (2026-06-19)
 
 ## Corpus Check
-- 67 files · ~24,574 words
+- 68 files · ~25,004 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 628 nodes · 1114 edges · 60 communities (26 shown, 34 thin omitted)
+- 636 nodes · 1121 edges · 65 communities (32 shown, 33 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 10 edges (avg confidence: 0.6)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `9a11d8a9`
+- Built from commit: `a3c2f9e3`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -28,11 +28,16 @@
 - [[_COMMUNITY_Lockpick Panel|Lockpick Panel]]
 - [[_COMMUNITY_Enemy Data|Enemy Data]]
 - [[_COMMUNITY_Community 12|Community 12]]
+- [[_COMMUNITY_Community 13|Community 13]]
 - [[_COMMUNITY_Community 14|Community 14]]
 - [[_COMMUNITY_Community 15|Community 15]]
+- [[_COMMUNITY_Community 16|Community 16]]
 - [[_COMMUNITY_Community 17|Community 17]]
+- [[_COMMUNITY_Community 18|Community 18]]
 - [[_COMMUNITY_Community 19|Community 19]]
 - [[_COMMUNITY_Community 20|Community 20]]
+- [[_COMMUNITY_Community 21|Community 21]]
+- [[_COMMUNITY_Community 22|Community 22]]
 - [[_COMMUNITY_Community 23|Community 23]]
 - [[_COMMUNITY_Community 24|Community 24]]
 - [[_COMMUNITY_Community 25|Community 25]]
@@ -70,7 +75,7 @@
 - [[_COMMUNITY_Community 65|Community 65]]
 
 ## God Nodes (most connected - your core abstractions)
-1. `GameManager` - 62 edges
+1. `GameManager` - 60 edges
 2. `ClassManager` - 32 edges
 3. `Enemy` - 27 edges
 4. `EquipmentManager` - 24 edges
@@ -101,19 +106,19 @@
 - **Phone Frame UI Components** — index_html_combat_area, index_html_tab_system, index_html_forge_bar, index_html_ability_bar, index_html_lp_sidebar [EXTRACTED 1.00]
 - **Core Game Design Decisions** — claude_md_prestige_system, claude_md_max_wave_decoupling, claude_md_currency_persistence, claude_md_balance_table, claude_md_singleton_pattern [EXTRACTED 1.00]
 
-## Communities (60 total, 34 thin omitted)
+## Communities (65 total, 33 thin omitted)
 
 ### Community 0 - "Forge & Ascend UI"
-Cohesion: 0.06
-Nodes (58): AscendButton.update, AscendButton.updateEssence, AutoForge, AutoForge._forge, autoForgeSettings, AutoForge._shouldDiscard, CombatDisplay.applyBossVisuals, CombatDisplay.updateEnemyLabel (+50 more)
+Cohesion: 0.18
+Nodes (15): AscendButton.update, AscendButton.updateEssence, EssencePanel.render, gameManager, initAscendButton, initEssencePanel, initLockpicksDisplay, initScrapsDisplay (+7 more)
 
 ### Community 1 - "Class & Item System"
 Cohesion: 0.07
 Nodes (47): initAdminPanel(), AFFIXES (enemy modifiers), initAnvilButton(), CLASS_ARMOR_TYPE, CLASS_DEFS (warrior/rogue/deathknight), ClassManager, ClassManager._raiseSkeleton(), classManager (singleton) (+39 more)
 
 ### Community 2 - "Item Box & Slot Locking"
-Cohesion: 0.08
-Nodes (22): LockpickGame, TIERS, forgeRandom(), shouldDiscard(), ItemBox, ARMOR_SLOTS, ARMOR_TYPES, generate() (+14 more)
+Cohesion: 0.07
+Nodes (23): LockpickGame, TIERS, forgeRandom(), shouldDiscard(), ItemBox, ARMOR_SLOTS, ARMOR_TYPES, generate() (+15 more)
 
 ### Community 4 - "Enchantment & Icons"
 Cohesion: 0.09
@@ -125,7 +130,11 @@ Nodes (9): TOKEN_TREE, TokenTreeManager, buildSVGLines(), initTokenTreePanel(), 
 
 ### Community 11 - "Enemy Data"
 Cohesion: 0.06
-Nodes (16): AFFIXES, BOSS_NAMES, BOSS_SPRITES, ENEMY_NAMES, ENEMY_SPRITES, Hero, HeroAutoAttack, BALANCE (+8 more)
+Nodes (18): AFFIXES, BOSS_NAMES, BOSS_SPRITES, ENEMY_NAMES, ENEMY_SPRITES, Hero, HeroAutoAttack, BALANCE (+10 more)
+
+### Community 13 - "Community 13"
+Cohesion: 0.20
+Nodes (14): enchEffect, enchantmentData / ENCHANTMENTS, equipmentManager, forgeState, GearInfoPanel.render, attachEnchantListeners, GearPanel.renderSlot, initGearInfoPanel (+6 more)
 
 ### Community 14 - "Community 14"
 Cohesion: 0.06
@@ -135,13 +144,33 @@ Nodes (34): Graphify Add URL / Watch Folder, AST Structural Extraction, Graphify
 Cohesion: 0.14
 Nodes (14): index.html (Main Game Entry), Ability Bar UI, Admin Panel UI, Class Visual Sprites (Warrior/Rogue/DK), Combat Area DOM, Forge Bar UI, Lockpick Sidebar UI, src/main.js Module Entry (+6 more)
 
+### Community 16 - "Community 16"
+Cohesion: 0.19
+Nodes (13): AutoForge, AutoForge._forge, autoForgeSettings, AutoForge._shouldDiscard, startBoxReview, isAutoOpen, itemBox, LockpickPanel (+5 more)
+
+### Community 17 - "Community 17"
+Cohesion: 0.17
+Nodes (3): UpgradeManager, UPGRADES, initEssencePanel()
+
+### Community 18 - "Community 18"
+Cohesion: 0.20
+Nodes (9): 1. Ask, 2. Format, 3. Lint fix, 4. Update knowledge graph, 5. Code review, 6. Commit, Other steps you might want to add later, /ship — Wrap & commit pipeline (+1 more)
+
 ### Community 19 - "Community 19"
-Cohesion: 0.07
-Nodes (33): CLASS_DEFS, CLASS_ARMOR_TYPE, tabs, initAdminPanel(), initAnvilButton(), initAscendButton(), initAutoForgeSettings(), bind() (+25 more)
+Cohesion: 0.09
+Nodes (28): tabs, initAdminPanel(), initAnvilButton(), initAscendButton(), bind(), initBossChallengeButton(), initCombatDisplay(), initCombatEffects() (+20 more)
 
 ### Community 20 - "Community 20"
-Cohesion: 0.22
-Nodes (9): _buildStats, CLASS_ARMOR_TYPE, CLASS_DEFS, classManager, ClassesPanel.render, CombatEffects.syncShield, CombatEffects.syncSkeletons, initAbilityBar (+1 more)
+Cohesion: 0.18
+Nodes (11): _buildStats, CLASS_ARMOR_TYPE, CLASS_DEFS, classManager, ClassesPanel.render, CombatEffects.syncShield, CombatEffects.syncSkeletons, hero (+3 more)
+
+### Community 21 - "Community 21"
+Cohesion: 0.29
+Nodes (7): CombatDisplay.applyBossVisuals, CombatDisplay.updateEnemyLabel, EnemyInfoPanel.render, enemy, heroAutoAttack, initCombatDisplay, initEnemyInfoPanel
+
+### Community 22 - "Community 22"
+Cohesion: 0.33
+Nodes (7): heroLevelManager, HeroLevelPanel.update, HeroLevelPanel.updateBar, HeroStats.update, initHeroLevelPanel, initHeroStats, tokenTreeManager
 
 ### Community 23 - "Community 23"
 Cohesion: 0.15
@@ -180,24 +209,24 @@ Cohesion: 0.50
 Nodes (3): For --cluster-only, For --update (incremental re-extraction), graphify reference: incremental update and cluster-only
 
 ## Knowledge Gaps
-- **94 isolated node(s):** `name`, `version`, `type`, `lint`, `lint:fix` (+89 more)
+- **101 isolated node(s):** `name`, `version`, `type`, `lint`, `lint:fix` (+96 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **34 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **33 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `GameManager` connect `Game Manager Core` to `Item Box & Slot Locking`, `Enchantment & Icons`, `Token Tree`, `Enemy Data`, `Community 19`?**
-  _High betweenness centrality (0.062) - this node is a cross-community bridge._
+- **Why does `GameManager` connect `Game Manager Core` to `Item Box & Slot Locking`, `Enchantment & Icons`, `Token Tree`, `Enemy Data`, `Community 17`, `Community 19`?**
+  _High betweenness centrality (0.057) - this node is a cross-community bridge._
 - **Why does `ClassManager` connect `Class Manager & Abilities` to `Community 19`, `Enemy Data`?**
-  _High betweenness centrality (0.044) - this node is a cross-community bridge._
+  _High betweenness centrality (0.043) - this node is a cross-community bridge._
 - **Why does `Enemy` connect `Enemy Combat` to `Community 19`, `Item Box & Slot Locking`, `Enemy Data`?**
-  _High betweenness centrality (0.029) - this node is a cross-community bridge._
+  _High betweenness centrality (0.028) - this node is a cross-community bridge._
 - **What connects `name`, `version`, `type` to the rest of the system?**
-  _96 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `Forge & Ascend UI` be split into smaller, more focused modules?**
-  _Cohesion score 0.056866303690260134 - nodes in this community are weakly interconnected._
+  _103 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Class & Item System` be split into smaller, more focused modules?**
   _Cohesion score 0.07482993197278912 - nodes in this community are weakly interconnected._
 - **Should `Item Box & Slot Locking` be split into smaller, more focused modules?**
-  _Cohesion score 0.07532467532467532 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07272727272727272 - nodes in this community are weakly interconnected._
+- **Should `Game Manager Core` be split into smaller, more focused modules?**
+  _Cohesion score 0.07389162561576355 - nodes in this community are weakly interconnected._
