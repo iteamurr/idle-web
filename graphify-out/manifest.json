@@ -7,31 +7,31 @@
   ".claude/settings.local.json": {
     "mtime": 1781802948.0072706,
     "ast_hash": "6b0b8190ae82978ece828e5ec9948088",
-    "semantic_hash": ""
+    "semantic_hash": "6b0b8190ae82978ece828e5ec9948088"
   },
   "src/combat/enemy.js": {
-    "mtime": 1781808529.077841,
-    "ast_hash": "2ba320c70eaf642fd06ca6dd31577ac9",
+    "mtime": 1781826071.9936953,
+    "ast_hash": "385ff1d09c6857706288c154e2aa53bc",
     "semantic_hash": ""
   },
   "src/combat/hero.js": {
-    "mtime": 1781821110.6983023,
-    "ast_hash": "f13821da4a3a57c36ab29f7995f594fa",
+    "mtime": 1781826052.599521,
+    "ast_hash": "6177b0f41a1d77afb61477d15a5fc612",
     "semantic_hash": ""
   },
   "src/combat/heroAutoAttack.js": {
-    "mtime": 1781821135.09597,
-    "ast_hash": "f4020e7841dcca8652beafecade070f1",
+    "mtime": 1781826213.514952,
+    "ast_hash": "5280ad7b19c8733f45508ced1f889f15",
     "semantic_hash": ""
   },
   "src/core/gameManager.js": {
-    "mtime": 1781811389.1718996,
-    "ast_hash": "c2b029e8773adb29ec217b581d1fcac9",
+    "mtime": 1781826209.273724,
+    "ast_hash": "bd287baf60baed14d99838b1d135c36a",
     "semantic_hash": ""
   },
   "src/core/saveManager.js": {
-    "mtime": 1781821165.4094343,
-    "ast_hash": "5584659e48647e46387f2d3eca08f61c",
+    "mtime": 1781860285.268367,
+    "ast_hash": "3e0adda182ad99a20955e98d829cc1e1",
     "semantic_hash": ""
   },
   "src/core/speedManager.js": {
@@ -40,34 +40,34 @@
     "semantic_hash": "89d842fe1cfdc0ea33f40826468cc758"
   },
   "src/core/tokenTreeManager.js": {
-    "mtime": 1781715205.8687341,
-    "ast_hash": "1bb96f81e08da9de56e149c328ca9485",
-    "semantic_hash": "1bb96f81e08da9de56e149c328ca9485"
+    "mtime": 1781826235.350929,
+    "ast_hash": "f26dff1576e0cc2eaf9328347c44724c",
+    "semantic_hash": ""
   },
   "src/core/upgradeManager.js": {
-    "mtime": 1781811133.9790921,
-    "ast_hash": "2bca168ec1b7ce8617ccc9808940381b",
+    "mtime": 1781826233.3130178,
+    "ast_hash": "f43e815b59c231fea891a6bf0696b8b3",
     "semantic_hash": ""
   },
   "src/items/enchantmentData.js": {
     "mtime": 1781730557.0804672,
     "ast_hash": "66fadf45f751bfffef25e52de94c3241",
-    "semantic_hash": ""
+    "semantic_hash": "66fadf45f751bfffef25e52de94c3241"
   },
   "src/items/equipmentManager.js": {
-    "mtime": 1781807324.0861459,
-    "ast_hash": "1382af0b936693200c9c91cb9bfb7cfa",
-    "semantic_hash": ""
+    "mtime": 1781823710.6943226,
+    "ast_hash": "47854e29d00000577e793068f4c75cf5",
+    "semantic_hash": "47854e29d00000577e793068f4c75cf5"
   },
   "src/items/itemBox.js": {
-    "mtime": 1781699171.9842865,
-    "ast_hash": "48ebf9facce9a3449f929a9443239fd8",
-    "semantic_hash": "48ebf9facce9a3449f929a9443239fd8"
+    "mtime": 1781826242.7939117,
+    "ast_hash": "4d56eb1e104a94028b985ab7f81efd78",
+    "semantic_hash": ""
   },
   "src/items/itemData.js": {
-    "mtime": 1781807324.0864964,
-    "ast_hash": "1c9c92a24827008b66327777cda4c392",
-    "semantic_hash": ""
+    "mtime": 1781823683.5641675,
+    "ast_hash": "377d031fd0bf3beb8adc938dc627fa33",
+    "semantic_hash": "377d031fd0bf3beb8adc938dc627fa33"
   },
   "src/items/itemIconLibrary.js": {
     "mtime": 1781688840.3426774,
@@ -75,8 +75,8 @@
     "semantic_hash": "e279919ea0c828603f5702b17723e4b6"
   },
   "src/main.js": {
-    "mtime": 1781822026.01392,
-    "ast_hash": "f3935d4938da53e65fafba8cb43d0c6a",
+    "mtime": 1781860811.837567,
+    "ast_hash": "44065ac32baf0e846df9a756d703ddec",
     "semantic_hash": ""
   },
   "src/quests/questDefinitions.js": {
@@ -85,28 +85,28 @@
     "semantic_hash": "571e5150aa2ffc7e380246069c938087"
   },
   "src/quests/questManager.js": {
-    "mtime": 1781803364.2347338,
-    "ast_hash": "71a942f4e89ab6558494046358a5566d",
+    "mtime": 1781826292.559699,
+    "ast_hash": "b95081288d0d937c6e5aa2936458c9e6",
     "semantic_hash": ""
   },
   "src/ui/adminPanel.js": {
     "mtime": 1781726258.7911592,
     "ast_hash": "fd1a16246c35c5243aa30678d9576025",
-    "semantic_hash": ""
+    "semantic_hash": "fd1a16246c35c5243aa30678d9576025"
   },
   "src/ui/anvilButton.js": {
-    "mtime": 1781805579.4459453,
-    "ast_hash": "2479b70a3f884a2a42e3f759d9225f59",
+    "mtime": 1781860305.3079724,
+    "ast_hash": "41b05b22d25a5bd35554374ef7839e30",
     "semantic_hash": ""
   },
   "src/ui/ascendButton.js": {
-    "mtime": 1781811396.07226,
-    "ast_hash": "535b77f0e2415494548a26b14585af39",
+    "mtime": 1781860310.238729,
+    "ast_hash": "3fb21ddbba7210544ff96291151e88fa",
     "semantic_hash": ""
   },
   "src/ui/autoForge.js": {
-    "mtime": 1781805421.9707696,
-    "ast_hash": "5d69c87530f049624072fc6b39b89bda",
+    "mtime": 1781860630.458486,
+    "ast_hash": "ce33b3e73aa6e4dc2a7e188173a1f29a",
     "semantic_hash": ""
   },
   "src/ui/autoForgeSettings.js": {
@@ -115,18 +115,18 @@
     "semantic_hash": "778c3959041471751f1aeb0394c9212e"
   },
   "src/ui/bossChallengeButton.js": {
-    "mtime": 1781693152.2968028,
-    "ast_hash": "d8f00a2917e97185030f94fe2de12265",
-    "semantic_hash": "d8f00a2917e97185030f94fe2de12265"
+    "mtime": 1781861347.4718187,
+    "ast_hash": "a500207da05009dd4d8483f29c826b86",
+    "semantic_hash": ""
   },
   "src/ui/combatDisplay.js": {
-    "mtime": 1781727738.3885505,
-    "ast_hash": "768963110e174637a626b577ae0444ba",
+    "mtime": 1781860294.5574245,
+    "ast_hash": "1f9e83b6529b0812c233f559b6a00985",
     "semantic_hash": ""
   },
   "src/ui/essencePanel.js": {
-    "mtime": 1781726249.3454728,
-    "ast_hash": "c20c7a5984da3b454272d0cae74d7034",
+    "mtime": 1781860295.917078,
+    "ast_hash": "576d8917d19c59ae1bffeee5244e3a5d",
     "semantic_hash": ""
   },
   "src/ui/forgeState.js": {
@@ -135,49 +135,49 @@
     "semantic_hash": "5c248347f04d424656a3e2c28a198c14"
   },
   "src/ui/gearPanel.js": {
-    "mtime": 1781807324.0870626,
-    "ast_hash": "28d085e8ccc36ecfb137a2ea2556148f",
+    "mtime": 1781860318.2489648,
+    "ast_hash": "11217840306fe42a2094d525bc8aab39",
     "semantic_hash": ""
   },
   "src/ui/lockpickPanel.js": {
-    "mtime": 1781803349.1853569,
-    "ast_hash": "9ad639503e19a34230f4f36cfa905d3d",
+    "mtime": 1781860590.0994282,
+    "ast_hash": "0c41fa064342bb03e8e27e67741ff11e",
     "semantic_hash": ""
   },
   "src/ui/lockpicksDisplay.js": {
-    "mtime": 1781729280.3608732,
-    "ast_hash": "4022b23fba5c69b4956ed696038716e6",
+    "mtime": 1781861346.1722493,
+    "ast_hash": "ea78d9e0f3ad5b1b55d45007ef9f6b8f",
     "semantic_hash": ""
   },
   "src/ui/mapPanel.js": {
-    "mtime": 1781812469.154497,
-    "ast_hash": "5e56463e3d8a5ff5b7645134a181a4d3",
-    "semantic_hash": "5e56463e3d8a5ff5b7645134a181a4d3"
+    "mtime": 1781861348.4888244,
+    "ast_hash": "ee03acedfd4e2a95ea8345a44acb0795",
+    "semantic_hash": ""
   },
   "src/ui/newItemPanel.js": {
-    "mtime": 1781807324.0876894,
-    "ast_hash": "fff5d0a6cc41a9cefb6c9e285f91cf45",
+    "mtime": 1781860803.954553,
+    "ast_hash": "a27915dbac52c82aefe153febe8e0c5b",
     "semantic_hash": ""
   },
   "src/ui/questsPanel.js": {
-    "mtime": 1781715041.2332714,
-    "ast_hash": "a2729df323f7fc9e677832c6c5ae3304",
-    "semantic_hash": "a2729df323f7fc9e677832c6c5ae3304"
+    "mtime": 1781860320.2666063,
+    "ast_hash": "ff314f0a3caad4e0172415b9a263e012",
+    "semantic_hash": ""
   },
   "src/ui/scrapsDisplay.js": {
-    "mtime": 1781808761.3740702,
-    "ast_hash": "047759472e92f33e7fb1452b0bde8b57",
+    "mtime": 1781861353.3025634,
+    "ast_hash": "2625866cf48506065a8daad9274579ca",
     "semantic_hash": ""
   },
   "src/ui/tabs.js": {
     "mtime": 1781809154.726424,
     "ast_hash": "e3aed38265a7205dc70079e227b91ffb",
-    "semantic_hash": ""
+    "semantic_hash": "e3aed38265a7205dc70079e227b91ffb"
   },
   "src/ui/tokenTreePanel.js": {
-    "mtime": 1781715389.1746852,
-    "ast_hash": "09e6867807de23d14958aa0497f56b0f",
-    "semantic_hash": "09e6867807de23d14958aa0497f56b0f"
+    "mtime": 1781860322.7938063,
+    "ast_hash": "faf9fce66ac59f4261c99262ef9220f8",
+    "semantic_hash": ""
   },
   "src/ui/tutorialOverlay.js": {
     "mtime": 1781690640.8834782,
@@ -185,19 +185,19 @@
     "semantic_hash": "c8291616154acdfbd35e9aaa58f94169"
   },
   "src/ui/upgradeShop.js": {
-    "mtime": 1781726254.135266,
-    "ast_hash": "027defddd02758a2d356c3c9dcec9ee1",
+    "mtime": 1781860324.0341177,
+    "ast_hash": "64895c0ff9127392db0931abcdb85690",
     "semantic_hash": ""
   },
   "src/ui/waveDisplay.js": {
-    "mtime": 1781693477.419546,
-    "ast_hash": "e65af084debe4df9cc93a7b8827d085a",
-    "semantic_hash": "e65af084debe4df9cc93a7b8827d085a"
+    "mtime": 1781860308.8908854,
+    "ast_hash": "19b5bfbcce253869440b9f4dfef0ab62",
+    "semantic_hash": ""
   },
   ".claude/CLAUDE.md": {
     "mtime": 1781811405.6492326,
     "ast_hash": "fa52bf3a9bbce7afc67d595c20ad1d3d",
-    "semantic_hash": ""
+    "semantic_hash": "fa52bf3a9bbce7afc67d595c20ad1d3d"
   },
   ".claude/skills/graphify/SKILL.md": {
     "mtime": 1781725112.532982,
@@ -255,8 +255,8 @@
     "semantic_hash": "79f6c06d1b86fee792c909837f6fc9ee"
   },
   "index.html": {
-    "mtime": 1781822875.0413742,
-    "ast_hash": "d38be2ac8cd4ccad670b2ed6467544be",
+    "mtime": 1781825784.4479523,
+    "ast_hash": "79241173e952beaa925bb5ac1037bf08",
     "semantic_hash": ""
   },
   "prototype_full_ui.html": {
@@ -265,358 +265,83 @@
     "semantic_hash": "53fb24e7005f363890c76e56817171a7"
   },
   "src/ui/heroStats.js": {
-    "mtime": 1781808805.2632668,
-    "ast_hash": "bed71c5bf9181b9f81e0237bbd8bb439",
+    "mtime": 1781860321.3579931,
+    "ast_hash": "1d68aa023a0bfb542669dbaf8d03f56d",
     "semantic_hash": ""
   },
   "src/ui/sidebarToggle.js": {
-    "mtime": 1781728815.4703374,
-    "ast_hash": "df81cd655b85ba67f5653eaa7db66545",
+    "mtime": 1781860306.319022,
+    "ast_hash": "edb13675fe5b6556a74fdee87a082cf7",
     "semantic_hash": ""
   },
   "src/ui/enemyInfoPanel.js": {
-    "mtime": 1781806175.1389067,
-    "ast_hash": "22d8d0adfc2f57660d77a3a0c95651a6",
+    "mtime": 1781861349.8631241,
+    "ast_hash": "7e37847e1073c352c1deb2c5995512a2",
     "semantic_hash": ""
   },
   "src/ui/gearInfoPanel.js": {
-    "mtime": 1781731430.2907052,
-    "ast_hash": "97324be57a34f929ebe75296c8844f67",
+    "mtime": 1781860316.1005342,
+    "ast_hash": "920f7e7aa4959cf89c3a5eae963beb71",
     "semantic_hash": ""
   },
   "src/core/heroLevelManager.js": {
     "mtime": 1781808429.104657,
     "ast_hash": "50ff2cdb0a5e12c8e80148769b288892",
-    "semantic_hash": ""
+    "semantic_hash": "50ff2cdb0a5e12c8e80148769b288892"
   },
   "src/ui/heroLevelPanel.js": {
-    "mtime": 1781809523.3534768,
-    "ast_hash": "65ab7a84e72f80f074d42c8cbda7ace8",
+    "mtime": 1781861351.0468817,
+    "ast_hash": "e51c9429896a36bdba9395dd5651e627",
     "semantic_hash": ""
   },
   "src/core/classManager.js": {
-    "mtime": 1781821954.4817388,
-    "ast_hash": "97b75544d94a879315bb852ab3baac72",
+    "mtime": 1781826289.7884314,
+    "ast_hash": "18166b29e9b8e788c9ab9e7d35680de8",
     "semantic_hash": ""
   },
   "src/ui/classesPanel.js": {
-    "mtime": 1781822411.2214668,
-    "ast_hash": "a9d24b32ee03cf0e50d9da62538a73b3",
+    "mtime": 1781860312.4513135,
+    "ast_hash": "7b476c1aeb8f264ef8ab4b8e976ccebc",
     "semantic_hash": ""
   },
   "src/ui/combatEffects.js": {
-    "mtime": 1781821973.3339126,
-    "ast_hash": "2c49ef1e238a4d74899a706182151a5b",
+    "mtime": 1781860303.7385726,
+    "ast_hash": "7f8b3137125b5ae8b56e0f0fc95bfcc6",
     "semantic_hash": ""
   },
-  "/Users/iteamurr/projects/idle-web/.claude/settings.json": {
-    "mtime": 1781725112.5339499,
-    "ast_hash": "e1073342e958ac9f00716938c8f165e3",
-    "semantic_hash": "e1073342e958ac9f00716938c8f165e3"
+  "eslint.config.js": {
+    "mtime": 1781825378.3841672,
+    "ast_hash": "c5e442b1e2d595ed6840881597f49f46",
+    "semantic_hash": ""
   },
-  "/Users/iteamurr/projects/idle-web/.claude/settings.local.json": {
-    "mtime": 1781802948.0072706,
-    "ast_hash": "6b0b8190ae82978ece828e5ec9948088",
-    "semantic_hash": "6b0b8190ae82978ece828e5ec9948088"
+  "package.json": {
+    "mtime": 1781825372.6372967,
+    "ast_hash": "be8ed2ac69d890670e6f7143a445e19f",
+    "semantic_hash": ""
   },
-  "/Users/iteamurr/projects/idle-web/src/combat/enemy.js": {
-    "mtime": 1781808529.077841,
-    "ast_hash": "2ba320c70eaf642fd06ca6dd31577ac9",
-    "semantic_hash": "2ba320c70eaf642fd06ca6dd31577ac9"
+  "src/core/eventEmitter.js": {
+    "mtime": 1781825819.1299965,
+    "ast_hash": "dcd65085dfa8d10776d95a514576c923",
+    "semantic_hash": ""
   },
-  "/Users/iteamurr/projects/idle-web/src/combat/hero.js": {
-    "mtime": 1781823729.587611,
-    "ast_hash": "28e5d392603c768c5de1233ef51d856d",
-    "semantic_hash": "28e5d392603c768c5de1233ef51d856d"
+  "src/types.js": {
+    "mtime": 1781825487.4655688,
+    "ast_hash": "495de1c98bea152b339cd18f730a3bb4",
+    "semantic_hash": ""
   },
-  "/Users/iteamurr/projects/idle-web/src/combat/heroAutoAttack.js": {
-    "mtime": 1781821135.09597,
-    "ast_hash": "f4020e7841dcca8652beafecade070f1",
-    "semantic_hash": "f4020e7841dcca8652beafecade070f1"
+  "src/combat/lockpickGame.js": {
+    "mtime": 1781860557.9156835,
+    "ast_hash": "7f43313d422c678387ab86528144d259",
+    "semantic_hash": ""
   },
-  "/Users/iteamurr/projects/idle-web/src/core/classManager.js": {
-    "mtime": 1781823755.560351,
-    "ast_hash": "eb21a5dcd662f097a657c587c6159b09",
-    "semantic_hash": "eb21a5dcd662f097a657c587c6159b09"
+  "src/items/forgeService.js": {
+    "mtime": 1781860614.6365209,
+    "ast_hash": "a64a1e45394e08f99d4c1791d2ffdcc5",
+    "semantic_hash": ""
   },
-  "/Users/iteamurr/projects/idle-web/src/core/gameManager.js": {
-    "mtime": 1781811389.1718996,
-    "ast_hash": "c2b029e8773adb29ec217b581d1fcac9",
-    "semantic_hash": "c2b029e8773adb29ec217b581d1fcac9"
-  },
-  "/Users/iteamurr/projects/idle-web/src/core/heroLevelManager.js": {
-    "mtime": 1781808429.104657,
-    "ast_hash": "50ff2cdb0a5e12c8e80148769b288892",
-    "semantic_hash": "50ff2cdb0a5e12c8e80148769b288892"
-  },
-  "/Users/iteamurr/projects/idle-web/src/core/saveManager.js": {
-    "mtime": 1781821165.4094343,
-    "ast_hash": "5584659e48647e46387f2d3eca08f61c",
-    "semantic_hash": "5584659e48647e46387f2d3eca08f61c"
-  },
-  "/Users/iteamurr/projects/idle-web/src/core/speedManager.js": {
-    "mtime": 1781693621.2010994,
-    "ast_hash": "89d842fe1cfdc0ea33f40826468cc758",
-    "semantic_hash": "89d842fe1cfdc0ea33f40826468cc758"
-  },
-  "/Users/iteamurr/projects/idle-web/src/core/tokenTreeManager.js": {
-    "mtime": 1781715205.8687341,
-    "ast_hash": "1bb96f81e08da9de56e149c328ca9485",
-    "semantic_hash": "1bb96f81e08da9de56e149c328ca9485"
-  },
-  "/Users/iteamurr/projects/idle-web/src/core/upgradeManager.js": {
-    "mtime": 1781811133.9790921,
-    "ast_hash": "2bca168ec1b7ce8617ccc9808940381b",
-    "semantic_hash": "2bca168ec1b7ce8617ccc9808940381b"
-  },
-  "/Users/iteamurr/projects/idle-web/src/items/enchantmentData.js": {
-    "mtime": 1781730557.0804672,
-    "ast_hash": "66fadf45f751bfffef25e52de94c3241",
-    "semantic_hash": "66fadf45f751bfffef25e52de94c3241"
-  },
-  "/Users/iteamurr/projects/idle-web/src/items/equipmentManager.js": {
-    "mtime": 1781823710.6943226,
-    "ast_hash": "47854e29d00000577e793068f4c75cf5",
-    "semantic_hash": "47854e29d00000577e793068f4c75cf5"
-  },
-  "/Users/iteamurr/projects/idle-web/src/items/itemBox.js": {
-    "mtime": 1781699171.9842865,
-    "ast_hash": "48ebf9facce9a3449f929a9443239fd8",
-    "semantic_hash": "48ebf9facce9a3449f929a9443239fd8"
-  },
-  "/Users/iteamurr/projects/idle-web/src/items/itemData.js": {
-    "mtime": 1781823683.5641675,
-    "ast_hash": "377d031fd0bf3beb8adc938dc627fa33",
-    "semantic_hash": "377d031fd0bf3beb8adc938dc627fa33"
-  },
-  "/Users/iteamurr/projects/idle-web/src/items/itemIconLibrary.js": {
-    "mtime": 1781688840.3426774,
-    "ast_hash": "e279919ea0c828603f5702b17723e4b6",
-    "semantic_hash": "e279919ea0c828603f5702b17723e4b6"
-  },
-  "/Users/iteamurr/projects/idle-web/src/main.js": {
-    "mtime": 1781823808.1614542,
-    "ast_hash": "0d483452e68c00d55cf6227022bbf543",
-    "semantic_hash": "0d483452e68c00d55cf6227022bbf543"
-  },
-  "/Users/iteamurr/projects/idle-web/src/quests/questDefinitions.js": {
-    "mtime": 1781713655.8529308,
-    "ast_hash": "571e5150aa2ffc7e380246069c938087",
-    "semantic_hash": "571e5150aa2ffc7e380246069c938087"
-  },
-  "/Users/iteamurr/projects/idle-web/src/quests/questManager.js": {
-    "mtime": 1781803364.2347338,
-    "ast_hash": "71a942f4e89ab6558494046358a5566d",
-    "semantic_hash": "71a942f4e89ab6558494046358a5566d"
-  },
-  "/Users/iteamurr/projects/idle-web/src/ui/adminPanel.js": {
-    "mtime": 1781726258.7911592,
-    "ast_hash": "fd1a16246c35c5243aa30678d9576025",
-    "semantic_hash": "fd1a16246c35c5243aa30678d9576025"
-  },
-  "/Users/iteamurr/projects/idle-web/src/ui/anvilButton.js": {
-    "mtime": 1781805579.4459453,
-    "ast_hash": "2479b70a3f884a2a42e3f759d9225f59",
-    "semantic_hash": "2479b70a3f884a2a42e3f759d9225f59"
-  },
-  "/Users/iteamurr/projects/idle-web/src/ui/ascendButton.js": {
-    "mtime": 1781811396.07226,
-    "ast_hash": "535b77f0e2415494548a26b14585af39",
-    "semantic_hash": "535b77f0e2415494548a26b14585af39"
-  },
-  "/Users/iteamurr/projects/idle-web/src/ui/autoForge.js": {
-    "mtime": 1781805421.9707696,
-    "ast_hash": "5d69c87530f049624072fc6b39b89bda",
-    "semantic_hash": "5d69c87530f049624072fc6b39b89bda"
-  },
-  "/Users/iteamurr/projects/idle-web/src/ui/autoForgeSettings.js": {
-    "mtime": 1781696500.8511913,
-    "ast_hash": "778c3959041471751f1aeb0394c9212e",
-    "semantic_hash": "778c3959041471751f1aeb0394c9212e"
-  },
-  "/Users/iteamurr/projects/idle-web/src/ui/bossChallengeButton.js": {
-    "mtime": 1781693152.2968028,
-    "ast_hash": "d8f00a2917e97185030f94fe2de12265",
-    "semantic_hash": "d8f00a2917e97185030f94fe2de12265"
-  },
-  "/Users/iteamurr/projects/idle-web/src/ui/classesPanel.js": {
-    "mtime": 1781823840.847974,
-    "ast_hash": "878d482a76948bf73dfe2e51173cc3e9",
-    "semantic_hash": "878d482a76948bf73dfe2e51173cc3e9"
-  },
-  "/Users/iteamurr/projects/idle-web/src/ui/combatDisplay.js": {
-    "mtime": 1781727738.3885505,
-    "ast_hash": "768963110e174637a626b577ae0444ba",
-    "semantic_hash": "768963110e174637a626b577ae0444ba"
-  },
-  "/Users/iteamurr/projects/idle-web/src/ui/combatEffects.js": {
-    "mtime": 1781821973.3339126,
-    "ast_hash": "2c49ef1e238a4d74899a706182151a5b",
-    "semantic_hash": "2c49ef1e238a4d74899a706182151a5b"
-  },
-  "/Users/iteamurr/projects/idle-web/src/ui/enemyInfoPanel.js": {
-    "mtime": 1781806175.1389067,
-    "ast_hash": "22d8d0adfc2f57660d77a3a0c95651a6",
-    "semantic_hash": "22d8d0adfc2f57660d77a3a0c95651a6"
-  },
-  "/Users/iteamurr/projects/idle-web/src/ui/essencePanel.js": {
-    "mtime": 1781726249.3454728,
-    "ast_hash": "c20c7a5984da3b454272d0cae74d7034",
-    "semantic_hash": "c20c7a5984da3b454272d0cae74d7034"
-  },
-  "/Users/iteamurr/projects/idle-web/src/ui/forgeState.js": {
-    "mtime": 1781690459.9558797,
-    "ast_hash": "5c248347f04d424656a3e2c28a198c14",
-    "semantic_hash": "5c248347f04d424656a3e2c28a198c14"
-  },
-  "/Users/iteamurr/projects/idle-web/src/ui/gearInfoPanel.js": {
-    "mtime": 1781824212.1335478,
-    "ast_hash": "4547821a2c19d9c382084e72b2720c38",
-    "semantic_hash": "4547821a2c19d9c382084e72b2720c38"
-  },
-  "/Users/iteamurr/projects/idle-web/src/ui/gearPanel.js": {
-    "mtime": 1781824188.5228279,
-    "ast_hash": "77d5175b99273df997d29f089bbd3c4f",
-    "semantic_hash": "77d5175b99273df997d29f089bbd3c4f"
-  },
-  "/Users/iteamurr/projects/idle-web/src/ui/heroLevelPanel.js": {
-    "mtime": 1781809523.3534768,
-    "ast_hash": "65ab7a84e72f80f074d42c8cbda7ace8",
-    "semantic_hash": "65ab7a84e72f80f074d42c8cbda7ace8"
-  },
-  "/Users/iteamurr/projects/idle-web/src/ui/heroStats.js": {
-    "mtime": 1781808805.2632668,
-    "ast_hash": "bed71c5bf9181b9f81e0237bbd8bb439",
-    "semantic_hash": "bed71c5bf9181b9f81e0237bbd8bb439"
-  },
-  "/Users/iteamurr/projects/idle-web/src/ui/lockpickPanel.js": {
-    "mtime": 1781803349.1853569,
-    "ast_hash": "9ad639503e19a34230f4f36cfa905d3d",
-    "semantic_hash": "9ad639503e19a34230f4f36cfa905d3d"
-  },
-  "/Users/iteamurr/projects/idle-web/src/ui/lockpicksDisplay.js": {
-    "mtime": 1781729280.3608732,
-    "ast_hash": "4022b23fba5c69b4956ed696038716e6",
-    "semantic_hash": "4022b23fba5c69b4956ed696038716e6"
-  },
-  "/Users/iteamurr/projects/idle-web/src/ui/mapPanel.js": {
-    "mtime": 1781812469.154497,
-    "ast_hash": "5e56463e3d8a5ff5b7645134a181a4d3",
-    "semantic_hash": "5e56463e3d8a5ff5b7645134a181a4d3"
-  },
-  "/Users/iteamurr/projects/idle-web/src/ui/newItemPanel.js": {
-    "mtime": 1781823913.4074252,
-    "ast_hash": "f306b2943b66d044962286dbe0941fba",
-    "semantic_hash": "f306b2943b66d044962286dbe0941fba"
-  },
-  "/Users/iteamurr/projects/idle-web/src/ui/questsPanel.js": {
-    "mtime": 1781715041.2332714,
-    "ast_hash": "a2729df323f7fc9e677832c6c5ae3304",
-    "semantic_hash": "a2729df323f7fc9e677832c6c5ae3304"
-  },
-  "/Users/iteamurr/projects/idle-web/src/ui/scrapsDisplay.js": {
-    "mtime": 1781808761.3740702,
-    "ast_hash": "047759472e92f33e7fb1452b0bde8b57",
-    "semantic_hash": "047759472e92f33e7fb1452b0bde8b57"
-  },
-  "/Users/iteamurr/projects/idle-web/src/ui/sidebarToggle.js": {
-    "mtime": 1781728815.4703374,
-    "ast_hash": "df81cd655b85ba67f5653eaa7db66545",
-    "semantic_hash": "df81cd655b85ba67f5653eaa7db66545"
-  },
-  "/Users/iteamurr/projects/idle-web/src/ui/tabs.js": {
-    "mtime": 1781809154.726424,
-    "ast_hash": "e3aed38265a7205dc70079e227b91ffb",
-    "semantic_hash": "e3aed38265a7205dc70079e227b91ffb"
-  },
-  "/Users/iteamurr/projects/idle-web/src/ui/tokenTreePanel.js": {
-    "mtime": 1781715389.1746852,
-    "ast_hash": "09e6867807de23d14958aa0497f56b0f",
-    "semantic_hash": "09e6867807de23d14958aa0497f56b0f"
-  },
-  "/Users/iteamurr/projects/idle-web/src/ui/tutorialOverlay.js": {
-    "mtime": 1781690640.8834782,
-    "ast_hash": "c8291616154acdfbd35e9aaa58f94169",
-    "semantic_hash": "c8291616154acdfbd35e9aaa58f94169"
-  },
-  "/Users/iteamurr/projects/idle-web/src/ui/upgradeShop.js": {
-    "mtime": 1781726254.135266,
-    "ast_hash": "027defddd02758a2d356c3c9dcec9ee1",
-    "semantic_hash": "027defddd02758a2d356c3c9dcec9ee1"
-  },
-  "/Users/iteamurr/projects/idle-web/src/ui/waveDisplay.js": {
-    "mtime": 1781693477.419546,
-    "ast_hash": "e65af084debe4df9cc93a7b8827d085a",
-    "semantic_hash": "e65af084debe4df9cc93a7b8827d085a"
-  },
-  "/Users/iteamurr/projects/idle-web/.claude/CLAUDE.md": {
-    "mtime": 1781811405.6492326,
-    "ast_hash": "fa52bf3a9bbce7afc67d595c20ad1d3d",
-    "semantic_hash": "fa52bf3a9bbce7afc67d595c20ad1d3d"
-  },
-  "/Users/iteamurr/projects/idle-web/.claude/skills/graphify/SKILL.md": {
-    "mtime": 1781725112.532982,
-    "ast_hash": "9789fc1893135c6f4088d1012f2a1f62",
-    "semantic_hash": "9789fc1893135c6f4088d1012f2a1f62"
-  },
-  "/Users/iteamurr/projects/idle-web/.claude/skills/graphify/references/add-watch.md": {
-    "mtime": 1781725058.7516923,
-    "ast_hash": "0df0589623217ca38a12bdcabfb42f4c",
-    "semantic_hash": "0df0589623217ca38a12bdcabfb42f4c"
-  },
-  "/Users/iteamurr/projects/idle-web/.claude/skills/graphify/references/exports.md": {
-    "mtime": 1781725058.7517965,
-    "ast_hash": "c04ddf8f1f5ef5e262ebec491a523c74",
-    "semantic_hash": "c04ddf8f1f5ef5e262ebec491a523c74"
-  },
-  "/Users/iteamurr/projects/idle-web/.claude/skills/graphify/references/extraction-spec.md": {
-    "mtime": 1781725058.7519188,
-    "ast_hash": "24808b03abfeaf5f6435bb69c0125b2c",
-    "semantic_hash": "24808b03abfeaf5f6435bb69c0125b2c"
-  },
-  "/Users/iteamurr/projects/idle-web/.claude/skills/graphify/references/github-and-merge.md": {
-    "mtime": 1781725058.752027,
-    "ast_hash": "cde13df085e4c492aeb7ba298a996d0d",
-    "semantic_hash": "cde13df085e4c492aeb7ba298a996d0d"
-  },
-  "/Users/iteamurr/projects/idle-web/.claude/skills/graphify/references/hooks.md": {
-    "mtime": 1781725058.752127,
-    "ast_hash": "3f545db6ce646650bb9de588f5512a27",
-    "semantic_hash": "3f545db6ce646650bb9de588f5512a27"
-  },
-  "/Users/iteamurr/projects/idle-web/.claude/skills/graphify/references/query.md": {
-    "mtime": 1781725058.7523708,
-    "ast_hash": "7d1ff295a0e0aa1cc9a14e52c3a19202",
-    "semantic_hash": "7d1ff295a0e0aa1cc9a14e52c3a19202"
-  },
-  "/Users/iteamurr/projects/idle-web/.claude/skills/graphify/references/transcribe.md": {
-    "mtime": 1781725058.7524805,
-    "ast_hash": "70f6aa30d6211f3a2c7e9fc45479f50c",
-    "semantic_hash": "70f6aa30d6211f3a2c7e9fc45479f50c"
-  },
-  "/Users/iteamurr/projects/idle-web/.claude/skills/graphify/references/update.md": {
-    "mtime": 1781725058.7525985,
-    "ast_hash": "0662e1a77b21d670132cd5855954bfff",
-    "semantic_hash": "0662e1a77b21d670132cd5855954bfff"
-  },
-  "/Users/iteamurr/projects/idle-web/.claude/skills/run/SKILL.md": {
-    "mtime": 1781712452.858921,
-    "ast_hash": "0fa0e143e2b1a653de8a594b7c77c875",
-    "semantic_hash": "0fa0e143e2b1a653de8a594b7c77c875"
-  },
-  "/Users/iteamurr/projects/idle-web/.claude/skills/verify/SKILL.md": {
-    "mtime": 1781712570.2454062,
-    "ast_hash": "79f6c06d1b86fee792c909837f6fc9ee",
-    "semantic_hash": "79f6c06d1b86fee792c909837f6fc9ee"
-  },
-  "/Users/iteamurr/projects/idle-web/index.html": {
-    "mtime": 1781824275.4593275,
-    "ast_hash": "6ac380f582404ca6a47b691cb4c7c988",
-    "semantic_hash": "6ac380f582404ca6a47b691cb4c7c988"
-  },
-  "/Users/iteamurr/projects/idle-web/prototype_full_ui.html": {
-    "mtime": 1781651091.7331529,
-    "ast_hash": "53fb24e7005f363890c76e56817171a7",
-    "semantic_hash": "53fb24e7005f363890c76e56817171a7"
+  "src/ui/bind.js": {
+    "mtime": 1781861328.3369398,
+    "ast_hash": "934b5a84fb7612cc61002500e2e854f9",
+    "semantic_hash": ""
   }
 }
