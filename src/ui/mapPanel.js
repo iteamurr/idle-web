@@ -1,6 +1,7 @@
 import { gameManager } from '../core/gameManager.js'
 import { enemy } from '../combat/enemy.js'
 import { hero } from '../combat/hero.js'
+import { bind } from './bind.js'
 
 const AREAS = [
   { tier: 'D', name: 'Fields',  startWave: 1,  endLabel: '1–9'   },
@@ -51,6 +52,5 @@ export function initMapPanel() {
     enemy.travelToWave(area.startWave)
   }
 
-  gameManager.onWaveChanged.push(render)
-  render()
+  bind(gameManager, 'waveChanged', render)
 }

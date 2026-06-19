@@ -5,7 +5,7 @@ export function initSidebarToggle() {
   function updateTokensDisplay(n) {
     if (tokensTopCount) tokensTopCount.textContent = n ?? gameManager.tokens
   }
-  gameManager.onTokensChanged.push(updateTokensDisplay)
+  gameManager.on('tokensChanged', updateTokensDisplay)
   updateTokensDisplay()
 
   const tokenChip      = document.getElementById('tokenChip')

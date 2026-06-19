@@ -54,8 +54,8 @@ export function initClassesPanel() {
     container.appendChild(grid)
   }
 
-  classManager.onClassChanged.push(render)
-  gameManager.onEquipChanged.push(render)
+  classManager.on('classChanged', render)
+  gameManager.on('equipChanged', render)
   render()
 }
 
@@ -105,7 +105,7 @@ export function initAbilityBar() {
     update()
   })
 
-  classManager.onClassChanged.push(update)
+  classManager.on('classChanged', update)
   setInterval(update, 250)
   update()
 }

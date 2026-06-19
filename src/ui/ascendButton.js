@@ -31,8 +31,8 @@ export function initAscendButton() {
     enemy.spawnForWave(1)
   })
 
-  gameManager.onWaveChanged.push(update)
-  gameManager.onEssenceChanged.push(updateEssence)
+  gameManager.on('waveChanged', update)
+  gameManager.on('essenceChanged', updateEssence)
 
   update()
   updateEssence(gameManager.essence)

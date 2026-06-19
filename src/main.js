@@ -49,7 +49,7 @@ equipmentManager.setClassManager(classManager)
 
 // wire classManager event subscriptions (raise dead on kill, skeleton clear on prestige)
 classManager.init(gameManager)
-gameManager.onEssenceChanged.push(() => classManager.clearSkeletons())
+gameManager.on('essenceChanged', () => classManager.clearSkeletons())
 
 // apply saved upgrades/class to live systems immediately after load
 hero.recalculateMaxHp()
@@ -79,12 +79,18 @@ initClassesPanel()
 initAbilityBar()
 initCombatEffects()
 
+// equip intent wired here so newItemPanel has no write dependency on equipmentManager
+newItemPanel.onEquipIntent.push(item => {
+  equipmentManager.equip(item)
+  gameManager.fireEquipChanged()
+})
+
 // items closed without decision go to box; clear box on prestige
 newItemPanel.onKept.push(item => itemBox.add(item))
-gameManager.onEssenceChanged.push(() => { itemBox.clearAll(); newItemPanel.dismiss(); autoForge.reset() })
+gameManager.on('essenceChanged', () => { itemBox.clearAll(); newItemPanel.dismiss(); autoForge.reset() })
 
 // on boss wipe: enter farm mode, spawn pre-boss wave enemy; always reset streak
-hero.onDeath.push(() => {
+hero.on('death', () => {
   gameManager.resetStreak()
   if (enemy.isBoss) {
     gameManager.enterFarmMode(gameManager.wave)
@@ -94,7 +100,7 @@ hero.onDeath.push(() => {
 })
 
 // class selection affects live systems; recalc bonuses first so setHpBonus is current
-classManager.onClassChanged.push(() => {
+classManager.on('classChanged', () => {
   equipmentManager.recalculateBonuses()
   gameManager.fireEquipChanged()
   hero.recalculateMaxHp()
@@ -102,29 +108,29 @@ classManager.onClassChanged.push(() => {
 })
 
 // equipment change → recalc hero max HP (setHpBonus may change)
-gameManager.onEquipChanged.push(() => hero.recalculateMaxHp())
+gameManager.on('equipChanged', () => hero.recalculateMaxHp())
 
 // equipment change → auto-deselect class if its set is no longer complete
-gameManager.onEquipChanged.push(() => {
+gameManager.on('equipChanged', () => {
   const cls = classManager.selectedClass
   if (!cls) return
   if (!equipmentManager.isSetComplete(CLASS_ARMOR_TYPE[cls])) classManager.forceDeselect()
 })
 
 // react to upgrade purchases that affect live systems
-upgradeManager.onUpgradesChanged.push(() => {
+upgradeManager.on('upgradesChanged', () => {
   hero.recalculateMaxHp()
   heroAutoAttack.start()
 })
 
 // token tree purchases that affect live systems
-tokenTreeManager.onTreeChanged.push(() => {
+tokenTreeManager.on('treeChanged', () => {
   hero.recalculateMaxHp()
   heroAutoAttack.start()
 })
 
 // stat allocation affects live systems
-gameManager.onHeroLevelChanged.push(() => {
+gameManager.on('heroLevelChanged', () => {
   hero.recalculateMaxHp()
   heroAutoAttack.start()
 })

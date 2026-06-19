@@ -34,7 +34,7 @@ function snapshot() {
 function save() {
   try {
     localStorage.setItem(SAVE_KEY, JSON.stringify(snapshot()))
-  } catch (_) {}
+  } catch {}
 }
 
 function scheduleSave() {
@@ -92,24 +92,24 @@ function load() {
         toughnessLevel: levels.toughness ?? 0,
       })
     }
-  } catch (_) {}
+  } catch {}
 }
 
 function startAutoSave() {
-  gameManager.onScrapsChanged.push(scheduleSave)
-  gameManager.onWaveChanged.push(scheduleSave)
-  gameManager.onEssenceChanged.push(scheduleSave)
-  gameManager.onEquipChanged.push(scheduleSave)
-  questManager.onQuestUpdated.push(scheduleSave)
-  upgradeManager.onUpgradesChanged.push(scheduleSave)
-  tokenTreeManager.onTreeChanged.push(scheduleSave)
-  gameManager.onTokensChanged.push(scheduleSave)
-  gameManager.onHeroLevelChanged.push(scheduleSave)
-  classManager.onClassChanged.push(scheduleSave)
+  gameManager.on('scrapsChanged', scheduleSave)
+  gameManager.on('waveChanged', scheduleSave)
+  gameManager.on('essenceChanged', scheduleSave)
+  gameManager.on('equipChanged', scheduleSave)
+  questManager.on('questUpdated', scheduleSave)
+  upgradeManager.on('upgradesChanged', scheduleSave)
+  tokenTreeManager.on('treeChanged', scheduleSave)
+  gameManager.on('tokensChanged', scheduleSave)
+  gameManager.on('heroLevelChanged', scheduleSave)
+  classManager.on('classChanged', scheduleSave)
 }
 
 function clear() {
-  try { localStorage.removeItem(SAVE_KEY) } catch (_) {}
+  try { localStorage.removeItem(SAVE_KEY) } catch {}
 }
 
 export const saveManager = { load, startAutoSave, clear }

@@ -25,7 +25,7 @@ export function initCombatEffects() {
     })
   }
 
-  classManager.onSkeletonAttack.push(slotIndex => {
+  classManager.on('skeletonAttack', slotIndex => {
     const el = sk[slotIndex]
     if (!el || el.style.display === 'none') return
     _animate(el, 'sk-atk')
@@ -62,7 +62,7 @@ export function initCombatEffects() {
 
   // --- dagger animation on shadowstrike ---
 
-  classManager.onAbilityActivated.push(cls => {
+  classManager.on('abilityActivated', cls => {
     if (cls !== 'rogue') return
     daggers.forEach((el, i) => {
       if (!el) return
@@ -79,7 +79,7 @@ export function initCombatEffects() {
 
   // --- class switch: clear all effects ---
 
-  classManager.onClassChanged.push(() => {
+  classManager.on('classChanged', () => {
     syncSkeletons()
     syncShield()
 

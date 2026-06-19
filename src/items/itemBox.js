@@ -1,14 +1,16 @@
-class ItemBox {
+import { EventEmitter } from '../core/eventEmitter.js'
+
+class ItemBox extends EventEmitter {
   constructor() {
+    super()
     this._slots = new Map() // ItemType → item (best value per type)
-    this.onChanged = []
   }
 
   add(item) {
     const existing = this._slots.get(item.type)
     if (!existing || item.value > existing.value) {
       this._slots.set(item.type, item)
-      this._emit()
+      this.emit('changed')
     }
   }
 
@@ -17,7 +19,7 @@ class ItemBox {
   }
 
   remove(type) {
-    if (this._slots.delete(type)) this._emit()
+    if (this._slots.delete(type)) this.emit('changed')
   }
 
   getAll() {
@@ -27,11 +29,7 @@ class ItemBox {
   clearAll() {
     if (this._slots.size === 0) return
     this._slots.clear()
-    this._emit()
-  }
-
-  _emit() {
-    for (const fn of this.onChanged) fn()
+    this.emit('changed')
   }
 }
 

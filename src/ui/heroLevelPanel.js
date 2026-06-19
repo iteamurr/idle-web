@@ -1,5 +1,6 @@
 import { gameManager }     from '../core/gameManager.js'
 import { heroLevelManager } from '../core/heroLevelManager.js'
+import { bind } from './bind.js'
 
 const STAT_DEFS = [
   { key: 'power',     icon: '⚔', label: 'Power',     fmt: n => `+${n * 4} atk`  },
@@ -75,6 +76,5 @@ export function initHeroLevelPanel() {
 
   function fullUpdate() { update(); updateBar() }
 
-  gameManager.onHeroLevelChanged.push(fullUpdate)
-  fullUpdate()
+  bind(gameManager, 'heroLevelChanged', fullUpdate)
 }

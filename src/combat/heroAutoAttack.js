@@ -5,15 +5,16 @@ import { speedManager } from '../core/speedManager.js'
 import { gameManager } from '../core/gameManager.js'
 import { heroLevelManager } from '../core/heroLevelManager.js'
 import { classManager } from '../core/classManager.js'
+import { EventEmitter } from '../core/eventEmitter.js'
 
 const BASE_DAMAGE = 5
 const BASE_INTERVAL_MS = 1500
 
-class HeroAutoAttack {
+class HeroAutoAttack extends EventEmitter {
   constructor() {
+    super()
     this._timer = null
     this._enemy = null
-    this.onAttack = [] // fires with damage value
   }
 
   // enemy ref injected to avoid circular import at module load time
@@ -43,7 +44,7 @@ class HeroAutoAttack {
     const classMult  = classManager.getDamageMultiplier()
     const dmg = Math.round(baseDmg * tokenTreeManager.getDamageMultiplier() * streakMult * critMult * classMult)
     this._enemy.takeDamage(dmg)
-    for (const fn of this.onAttack) fn(dmg)
+    this.emit('attack', dmg)
   }
 }
 

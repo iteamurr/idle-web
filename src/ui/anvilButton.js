@@ -40,7 +40,7 @@ export function initAnvilButton() {
   })
 
   forgeState.onLockChanged.push(updateState)
-  gameManager.onScrapsChanged.push(updateState)
-  gameManager.onTokensChanged.push(updateState)
+  gameManager.on('scrapsChanged', updateState)
+  gameManager.on('tokensChanged', updateState)
   updateState()
 }

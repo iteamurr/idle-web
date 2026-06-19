@@ -178,7 +178,7 @@ export function initGearPanel() {
     renderGroup('gear-travel', TRAVEL_SLOTS)
   }
 
-  gameManager.onEquipChanged.push(render)
+  gameManager.on('equipChanged', render)
   forgeState.onLockChanged.push(render)
 
   newItemPanel.onItemEquipped.push(type => {

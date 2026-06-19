@@ -43,11 +43,13 @@ export const UPGRADES = {
   },
 }
 
-class UpgradeManager {
+import { EventEmitter } from './eventEmitter.js'
+
+class UpgradeManager extends EventEmitter {
   constructor() {
+    super()
     this._levels = {}
     for (const id of Object.keys(UPGRADES)) this._levels[id] = 0
-    this.onUpgradesChanged = []
   }
 
   getLevel(id) {
@@ -74,7 +76,7 @@ class UpgradeManager {
     const lvl = this.getLevel(id)
     if (lvl >= def.maxLevel) return false
     this._levels[id]++
-    this._emit()
+    this.emit('upgradesChanged')
     return true
   }
 
@@ -98,9 +100,6 @@ class UpgradeManager {
     }
   }
 
-  _emit() {
-    for (const fn of this.onUpgradesChanged) fn()
-  }
 }
 
 export const upgradeManager = new UpgradeManager()

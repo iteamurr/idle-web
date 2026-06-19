@@ -73,7 +73,7 @@ export function openGearInfoPopup(type) {
 }
 
 export function initGearInfoPanel() {
-  gameManager.onEquipChanged.push(() => {
+  gameManager.on('equipChanged', () => {
     if (_selectedType) render()
   })
 }

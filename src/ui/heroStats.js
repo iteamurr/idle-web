@@ -38,7 +38,6 @@ export function initHeroStats() {
 
     const upgradeHp  = upgradeManager.getEffect('heroHp')
     const treeHp     = tokenTreeManager.getHpBonus()
-    const maxHp      = BASE_MAX_HP + upgradeHp + treeHp + lvlHp
 
     const upgradeSpd = upgradeManager.getEffect('attackSpeed')
     const treeSpdMs  = tokenTreeManager.getAttackSpeedBonus()
@@ -75,7 +74,7 @@ export function initHeroStats() {
     if (els.barRegen) els.barRegen.style.width = Math.min(100, (equipRegen / 30) * 100) + '%'
   }
 
-  gameManager.onEquipChanged.push(update)
-  gameManager.onHeroLevelChanged.push(update)
+  gameManager.on('equipChanged', update)
+  gameManager.on('heroLevelChanged', update)
   update()
 }

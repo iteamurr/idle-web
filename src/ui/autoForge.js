@@ -1,10 +1,8 @@
 import { gameManager } from '../core/gameManager.js'
 import { speedManager } from '../core/speedManager.js'
-import { generateRandom, getTierForWave } from '../items/itemData.js'
-import { equipmentManager } from '../items/equipmentManager.js'
 import { newItemPanel } from './newItemPanel.js'
-import { autoForgeSettings } from './autoForgeSettings.js'
 import { itemBox } from '../items/itemBox.js'
+import { shouldDiscard, forgeRandom } from '../items/forgeService.js'
 
 const FORGE_DELAY = 2000
 
@@ -24,14 +22,6 @@ class AutoForge {
   _overlayOpen() {
     const overlay = document.getElementById('overlay')
     return overlay ? overlay.classList.contains('show') : false
-  }
-
-  _shouldDiscard(item) {
-    const equipped = equipmentManager.getSlot(item.type)
-    if (autoForgeSettings.discardTiers.has(item.tier))                               return true
-    if (autoForgeSettings.discardWorse  && equipped && item.value < equipped.value)  return true
-    if (autoForgeSettings.discardEqual  && equipped && item.value === equipped.value) return true
-    return false
   }
 
   _updateReviewBtn() {
@@ -65,9 +55,9 @@ class AutoForge {
 
   _forge() {
     if (!gameManager.spendScrap()) return
-    const item = generateRandom(getTierForWave(gameManager.maxWave))
+    const item = forgeRandom()
     gameManager.fireItemForged()
-    if (!this._shouldDiscard(item)) itemBox.add(item)
+    if (!shouldDiscard(item)) itemBox.add(item)
     this._tryForge()
   }
 
@@ -118,9 +108,9 @@ class AutoForge {
       }
     })
 
-    gameManager.onScrapsChanged.push(() => this._tryForge())
+    gameManager.on('scrapsChanged', () => this._tryForge())
     newItemPanel.onAlwaysClosed.push(() => this._tryForge())
-    itemBox.onChanged.push(() => this._updateReviewBtn())
+    itemBox.on('changed', () => this._updateReviewBtn())
   }
 }
 

@@ -1,5 +1,6 @@
 import { gameManager } from '../core/gameManager.js'
 import { enemy } from '../combat/enemy.js'
+import { bind } from './bind.js'
 
 export function initBossChallengeButton() {
   const btn = document.getElementById('bossChallengeBtn')
@@ -15,6 +16,5 @@ export function initBossChallengeButton() {
     enemy.spawnBoss(gameManager.farmMode.bossWave)
   })
 
-  gameManager.onFarmModeChanged.push(update)
-  update(gameManager.farmMode)
+  bind(gameManager, 'farmModeChanged', update, gameManager.farmMode)
 }

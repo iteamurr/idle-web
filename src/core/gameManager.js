@@ -1,11 +1,13 @@
 import { equipmentManager } from '../items/equipmentManager.js'
 import { upgradeManager } from './upgradeManager.js'
 import { tokenTreeManager } from './tokenTreeManager.js'
+import { EventEmitter } from './eventEmitter.js'
 
 const BASE_MAX_SCRAPS = 10
 
-class GameManager {
+class GameManager extends EventEmitter {
   constructor() {
+    super()
     this.scraps = 0
     this.wave = 1
     this.maxWave = 1
@@ -14,23 +16,8 @@ class GameManager {
     this.tokens = 0
     this.luckyForgeCharges = 0
     this.farmMode = { active: false, bossWave: 0 }
-
-    // callback arrays — push handlers onto these
-    this.onScrapsChanged = []
-    this.onWaveChanged = []
-    this.onEssenceChanged = []
-    this.onEnemyKilled = []
-    this.onItemForged = []
-    this.onEquipChanged = []
-    this.onFarmModeChanged = []
-    this.onChestKilled = []
-    this.onEnemySpawned = []
     this.lockpicks = 3
-    this.onLockpicksChanged = []
-    this.onTokensChanged = []
     this.killStreak = 0
-    this.onStreakChanged = []
-    this.onHeroLevelChanged = []
   }
 
   get maxScraps() {
@@ -55,7 +42,7 @@ class GameManager {
   addScraps(n) {
     const amount = Math.floor(n * this.scrapMultiplier)
     this.scraps = Math.min(this.maxScraps, this.scraps + amount)
-    this._emit(this.onScrapsChanged, this.scraps)
+    this.emit('scrapsChanged', this.scraps)
   }
 
   addScrapsFromKill(n) {
@@ -65,7 +52,7 @@ class GameManager {
   spendScrap() {
     if (this.scraps <= 0) return false
     this.scraps--
-    this._emit(this.onScrapsChanged, this.scraps)
+    this.emit('scrapsChanged', this.scraps)
     return true
   }
 
@@ -75,23 +62,23 @@ class GameManager {
 
   enterFarmMode(bossWave) {
     this.farmMode = { active: true, bossWave }
-    this._emit(this.onFarmModeChanged, this.farmMode)
+    this.emit('farmModeChanged', this.farmMode)
   }
 
   exitFarmMode() {
     this.farmMode = { active: false, bossWave: 0 }
-    this._emit(this.onFarmModeChanged, this.farmMode)
+    this.emit('farmModeChanged', this.farmMode)
   }
 
   setWave(wave) {
     this.wave = wave
-    this._emit(this.onWaveChanged, this.wave)
+    this.emit('waveChanged', this.wave)
   }
 
   nextWave() {
     this.wave++
     if (this.wave > this.maxWave) this.maxWave = this.wave
-    this._emit(this.onWaveChanged, this.wave)
+    this.emit('waveChanged', this.wave)
   }
 
   getStreakDamageBonus() {
@@ -104,71 +91,71 @@ class GameManager {
 
   fireEnemyKilled(scrapsEarned) {
     this.killStreak++
-    this._emit(this.onStreakChanged, this.killStreak)
-    this._emit(this.onEnemyKilled, this.wave, scrapsEarned)
+    this.emit('streakChanged', this.killStreak)
+    this.emit('enemyKilled', this.wave, scrapsEarned)
   }
 
   fireEnemySpawned() {
-    this._emit(this.onEnemySpawned)
+    this.emit('enemySpawned')
   }
 
   fireItemForged() {
-    this._emit(this.onItemForged)
+    this.emit('itemForged')
   }
 
   fireEquipChanged() {
-    this._emit(this.onEquipChanged)
+    this.emit('equipChanged')
   }
 
   fireChestKilled(wave) {
-    this._emit(this.onChestKilled, wave)
+    this.emit('chestKilled', wave)
   }
 
   addTokens(n) {
     this.tokens += n
-    this._emit(this.onTokensChanged, this.tokens)
+    this.emit('tokensChanged', this.tokens)
   }
 
   spendTokens(n) {
     this.tokens = Math.max(0, this.tokens - n)
-    this._emit(this.onTokensChanged, this.tokens)
+    this.emit('tokensChanged', this.tokens)
   }
 
   fireTokensChanged() {
-    this._emit(this.onTokensChanged, this.tokens)
+    this.emit('tokensChanged', this.tokens)
   }
 
   consumeLuckyForge() {
     if (this.luckyForgeCharges <= 0) return false
     this.luckyForgeCharges--
-    this._emit(this.onTokensChanged, this.tokens)
+    this.emit('tokensChanged', this.tokens)
     return true
   }
 
   spendEssence(n) {
     this.essence = Math.max(0, this.essence - n)
-    this._emit(this.onEssenceChanged, this.essence)
+    this.emit('essenceChanged', this.essence)
   }
 
   resetStreak() {
     this.killStreak = 0
-    this._emit(this.onStreakChanged, 0)
+    this.emit('streakChanged', 0)
   }
 
   setScraps(n) {
     this.scraps = Math.min(this.maxScraps, Math.max(0, n))
-    this._emit(this.onScrapsChanged, this.scraps)
+    this.emit('scrapsChanged', this.scraps)
   }
 
   addLockpicks(n) {
     this.lockpicks = Math.min(10, this.lockpicks + n)
-    this._emit(this.onLockpicksChanged, this.lockpicks)
+    this.emit('lockpicksChanged', this.lockpicks)
   }
 
   spendLockpick() {
     if (this.lockpicks <= 0) return false
     this.lockpicks--
-    this._emit(this.onLockpicksChanged, this.lockpicks)
+    this.emit('lockpicksChanged', this.lockpicks)
     return true
   }
 
@@ -182,16 +169,12 @@ class GameManager {
     this.lockpicks = 0
     this.killStreak = 0
     equipmentManager.clearAll()
-    this._emit(this.onStreakChanged, 0)
-    this._emit(this.onEssenceChanged, this.essence)
-    this._emit(this.onWaveChanged, this.wave)
-    this._emit(this.onScrapsChanged, this.scraps)
-    this._emit(this.onLockpicksChanged, this.lockpicks)
-    this._emit(this.onEquipChanged)
-  }
-
-  _emit(listeners, ...args) {
-    for (const fn of listeners) fn(...args)
+    this.emit('streakChanged', 0)
+    this.emit('essenceChanged', this.essence)
+    this.emit('waveChanged', this.wave)
+    this.emit('scrapsChanged', this.scraps)
+    this.emit('lockpicksChanged', this.lockpicks)
+    this.emit('equipChanged')
   }
 }
 

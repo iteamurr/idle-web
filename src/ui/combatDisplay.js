@@ -37,24 +37,24 @@ export function initCombatDisplay() {
     updateEnemyLabel()
   }
 
-  hero.onHpChanged.push((hp, maxHp) => {
+  hero.on('hpChanged', (hp, maxHp) => {
     heroBar.style.width = (hp / maxHp * 100) + '%'
   })
 
-  enemy.onHpChanged.push((hp, maxHp) => {
+  enemy.on('hpChanged', (hp, maxHp) => {
     enemyBar.style.width = maxHp > 0 ? (hp / maxHp * 100) + '%' : '100%'
     if (enemySprite) enemySprite.textContent = enemy.sprite
     applyBossVisuals()
   })
 
-  heroAutoAttack.onAttack.push(dmg => {
+  heroAutoAttack.on('attack', dmg => {
     atkFlash.textContent = `-${dmg}`
     atkFlash.classList.remove('show')
     void atkFlash.offsetWidth
     atkFlash.classList.add('show')
   })
 
-  gameManager.onEnemyKilled.push((wave, scraps) => {
+  gameManager.on('enemyKilled', (wave, scraps) => {
     if (scrapFlash) {
       const multiplied = Math.floor(scraps * gameManager.scrapMultiplier)
       scrapFlash.textContent = `+${multiplied} ⚙`
@@ -76,9 +76,9 @@ export function initCombatDisplay() {
     updateEnemyLabel()
   }
 
-  enemy.onHpChanged.push(updateEnemyAffix)
+  enemy.on('hpChanged', updateEnemyAffix)
 
-  gameManager.onStreakChanged.push(streak => {
+  gameManager.on('streakChanged', streak => {
     if (!streakBadge) return
     if (streak >= 5) {
       const flames = streak >= 50 ? '💥' : streak >= 20 ? '🔥🔥🔥' : streak >= 10 ? '🔥🔥' : '🔥'
@@ -89,8 +89,8 @@ export function initCombatDisplay() {
     }
   })
 
-  gameManager.onWaveChanged.push(updateEnemyLabel)
-  gameManager.onFarmModeChanged.push(applyBossVisuals)
+  gameManager.on('waveChanged', updateEnemyLabel)
+  gameManager.on('farmModeChanged', applyBossVisuals)
   updateEnemyLabel()
   updateEnemyAffix()
 }

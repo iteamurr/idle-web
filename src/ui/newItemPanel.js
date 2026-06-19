@@ -12,7 +12,8 @@ const STAT_LABELS = {
 class NewItemPanel {
   constructor() {
     this._item = null
-    this.onItemEquipped  = [] // fires with equipped item type
+    this.onEquipIntent   = [] // fires with item when user clicks equip; caller does the actual equip
+    this.onItemEquipped  = [] // fires with equipped item type (for UI flash)
     this.onClosed        = [] // one-shot: fires on equip or drop
     this.onKept          = [] // one-shot: fires when dismissed with ✕
     this.onAlwaysClosed  = [] // permanent: fires on every close (equip/drop/keep)
@@ -67,7 +68,7 @@ class NewItemPanel {
     this._itemStatVal.textContent = `+${item.value}`
     this._itemStatLbl.textContent = lbl
     this._equippedStatVal.textContent = equippedVal !== null ? `+${equippedVal}` : '—'
-    this._equippedStatLbl.textContent = `Current`
+    this._equippedStatLbl.textContent = 'Current'
 
     this._itemStatVal.className = 'item-stat-val'
     if (equippedVal !== null) {
@@ -89,10 +90,9 @@ class NewItemPanel {
 
   _equip() {
     if (!this._item) return
-    const type = this._item.type
-    equipmentManager.equip(this._item)
-    gameManager.fireEquipChanged()
-    for (const fn of this.onItemEquipped) fn(type)
+    const item = this._item
+    for (const fn of this.onEquipIntent) fn(item)
+    for (const fn of this.onItemEquipped) fn(item.type)
     this._close()
   }
 

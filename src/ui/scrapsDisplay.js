@@ -1,4 +1,5 @@
 import { gameManager } from '../core/gameManager.js'
+import { bind } from './bind.js'
 
 export function initScrapsDisplay() {
   const bar   = document.getElementById('scrapsBar')
@@ -12,9 +13,7 @@ export function initScrapsDisplay() {
     if (topCount) topCount.textContent = `${scraps}/${max}`
   }
 
-  gameManager.onScrapsChanged.push(update)
+  bind(gameManager, 'scrapsChanged', update, gameManager.scraps)
   // also refresh when bag bonus changes (equip changes maxScraps)
-  gameManager.onEquipChanged.push(() => update(gameManager.scraps))
-
-  update(gameManager.scraps)
+  gameManager.on('equipChanged', () => update(gameManager.scraps))
 }

@@ -63,7 +63,7 @@ export function initUpgradeShop() {
   if (!container) return
 
   const refresh = () => render(container)
-  gameManager.onEssenceChanged.push(refresh)
-  upgradeManager.onUpgradesChanged.push(refresh)
+  gameManager.on('essenceChanged', refresh)
+  upgradeManager.on('upgradesChanged', refresh)
   refresh()
 }

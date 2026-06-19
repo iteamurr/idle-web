@@ -1,4 +1,5 @@
 import { gameManager } from '../core/gameManager.js'
+import { bind } from './bind.js'
 
 let _autoOpen = true
 
@@ -18,6 +19,5 @@ export function initLockpicksDisplay() {
     autoBtn.classList.toggle('active', _autoOpen)
   })
 
-  gameManager.onLockpicksChanged.push(update)
-  update(gameManager.lockpicks)
+  bind(gameManager, 'lockpicksChanged', update, gameManager.lockpicks)
 }

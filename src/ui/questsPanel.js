@@ -48,6 +48,6 @@ export function initQuestsPanel(tabs) {
     if (quests.some(q => q.claimable)) tabs.showQuestBadge()
   }
 
-  questManager.onQuestUpdated.push(render)
+  questManager.on('questUpdated', render)
   render(questManager.getActiveQuests())
 }

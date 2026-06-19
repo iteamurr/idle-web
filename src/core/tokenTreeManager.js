@@ -98,10 +98,12 @@ export const TOKEN_TREE = {
   },
 }
 
-class TokenTreeManager {
+import { EventEmitter } from './eventEmitter.js'
+
+class TokenTreeManager extends EventEmitter {
   constructor() {
+    super()
     this._purchased = new Set()
-    this.onTreeChanged = []
   }
 
   isPurchased(id) {
@@ -134,7 +136,7 @@ class TokenTreeManager {
       this._purchased.add(id)
     }
 
-    this._emit()
+    this.emit('treeChanged')
     return true
   }
 
@@ -194,9 +196,6 @@ class TokenTreeManager {
     }
   }
 
-  _emit() {
-    for (const fn of this.onTreeChanged) fn()
-  }
 }
 
 export const tokenTreeManager = new TokenTreeManager()

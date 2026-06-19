@@ -21,8 +21,8 @@ export function initWaveDisplay() {
     if (banner) banner.style.display = gameManager.farmMode.active && !enemy.isBoss ? 'block' : 'none'
   }
 
-  gameManager.onWaveChanged.push(update)
-  gameManager.onFarmModeChanged.push(update)
-  enemy.onHpChanged.push(update)
+  gameManager.on('waveChanged', update)
+  gameManager.on('farmModeChanged', update)
+  enemy.on('hpChanged', update)
   update()
 }

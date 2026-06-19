@@ -25,7 +25,7 @@ function nodeCenter(row, col) {
 
 function buildSVGLines() {
   const lines = []
-  for (const [id, node] of Object.entries(TOKEN_TREE)) {
+  for (const [, node] of Object.entries(TOKEN_TREE)) {
     const to = nodeCenter(node.row, node.col)
     for (const reqId of node.requires) {
       const req = TOKEN_TREE[reqId]
@@ -141,7 +141,7 @@ export function initTokenTreePanel() {
     })
   }
 
-  tokenTreeManager.onTreeChanged.push(render)
-  gameManager.onTokensChanged.push(render)
+  tokenTreeManager.on('treeChanged', render)
+  gameManager.on('tokensChanged', render)
   render()
 }

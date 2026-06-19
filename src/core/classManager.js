@@ -2,6 +2,7 @@ import { equipmentManager } from '../items/equipmentManager.js'
 import { tokenTreeManager } from './tokenTreeManager.js'
 import { heroLevelManager } from './heroLevelManager.js'
 import { CLASS_ARMOR_TYPE } from '../items/itemData.js'
+import { EventEmitter } from './eventEmitter.js'
 
 const BASE_DAMAGE = 5
 const SKELETON_ATTACK_INTERVAL = 2000
@@ -60,12 +61,10 @@ export const CLASS_DEFS = {
   },
 }
 
-class ClassManager {
+class ClassManager extends EventEmitter {
   constructor() {
+    super()
     this.selectedClass = null
-    this.onClassChanged = []
-    this.onAbilityActivated = []  // fires with class id when ability is used
-    this.onSkeletonAttack = []    // fires with slot index when a skeleton attacks
 
     // warrior
     this._shieldActive = false
@@ -90,7 +89,7 @@ class ClassManager {
   }
 
   init(gameManager) {
-    gameManager.onEnemyKilled.push(() => {
+    gameManager.on('enemyKilled', () => {
       if (this.selectedClass === 'deathknight') this.raiseDeadCheck()
     })
   }
@@ -102,14 +101,14 @@ class ClassManager {
     if (id !== null && !equipmentManager.isSetComplete(CLASS_ARMOR_TYPE[id])) return
     this._reset()
     this.selectedClass = id
-    this._emit(this.onClassChanged)
+    this.emit('classChanged')
   }
 
   forceDeselect() {
     if (this.selectedClass === null) return
     this._reset()
     this.selectedClass = null
-    this._emit(this.onClassChanged)
+    this.emit('classChanged')
   }
 
   _reset() {
@@ -149,7 +148,7 @@ class ClassManager {
     const def = this._def
     if (this._shadowstrikeCharges > 0) {
       this._shadowstrikeCharges--
-      this._emit(this.onClassChanged)
+      this.emit('classChanged')
       return def.abilityMultiplier
     }
     if (Math.random() < def.critChance) return def.critMultiplier
@@ -170,8 +169,8 @@ class ClassManager {
     if (this.selectedClass === 'warrior')          this._activateShield()
     else if (this.selectedClass === 'rogue')        this._activateShadowstrike()
     else if (this.selectedClass === 'deathknight') this.raiseArmy()
-    this._emit(this.onClassChanged)
-    this._emit(this.onAbilityActivated, this.selectedClass)
+    this.emit('classChanged')
+    this.emit('abilityActivated', this.selectedClass)
     return true
   }
 
@@ -181,7 +180,7 @@ class ClassManager {
     this._shieldTimer = setTimeout(() => {
       this._shieldActive = false
       this._shieldTimer = null
-      this._emit(this.onClassChanged)
+      this.emit('classChanged')
     }, this._def.abilityDuration)
   }
 
@@ -213,11 +212,11 @@ class ClassManager {
         + heroLevelManager.getAttackBonus()
       const dmg = Math.max(1, Math.round(baseDmg * CLASS_DEFS.deathknight.skeletonDamageRatio))
       this._enemy.takeDamage(dmg)
-      this._emit(this.onSkeletonAttack, slotIndex)
+      this.emit('skeletonAttack', slotIndex)
     }, SKELETON_ATTACK_INTERVAL)
     this._skeletonIntervals.push(handle)
     this._skeletonCount++
-    this._emit(this.onClassChanged)
+    this.emit('classChanged')
   }
 
   clearSkeletons() {
@@ -243,9 +242,6 @@ class ClassManager {
     }
   }
 
-  _emit(listeners, ...args) {
-    for (const fn of listeners) fn(...args)
-  }
 }
 
 export const classManager = new ClassManager()

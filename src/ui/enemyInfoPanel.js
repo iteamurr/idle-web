@@ -1,5 +1,6 @@
 import { enemy } from '../combat/enemy.js'
 import { gameManager } from '../core/gameManager.js'
+import { bind } from './bind.js'
 
 function render() {
   const el = document.getElementById('enemyInfoPanel')
@@ -31,6 +32,5 @@ function render() {
 }
 
 export function initEnemyInfoPanel() {
-  gameManager.onEnemySpawned.push(render)
-  render()
+  bind(gameManager, 'enemySpawned', render)
 }

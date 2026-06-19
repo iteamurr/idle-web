@@ -2,30 +2,30 @@ import { gameManager } from '../core/gameManager.js'
 import { QUEST_CHAINS } from './questDefinitions.js'
 import { generateRandom } from '../items/itemData.js'
 import { itemBox } from '../items/itemBox.js'
+import { EventEmitter } from '../core/eventEmitter.js'
 
 // all chains always visible; stepIndex tracks progress per chain
-class QuestManager {
+class QuestManager extends EventEmitter {
   constructor() {
+    super()
     this._stepIndex = QUEST_CHAINS.map(() => 0)
     this._kills  = 0
     this._forges = 0
-
-    this.onQuestUpdated = []
   }
 
   init() {
-    gameManager.onEnemyKilled.push(() => {
+    gameManager.on('enemyKilled', () => {
       this._kills++
       this._checkProgress()
     })
-    gameManager.onItemForged.push(() => {
+    gameManager.on('itemForged', () => {
       this._forges++
       this._checkProgress()
     })
-    gameManager.onWaveChanged.push(() => {
+    gameManager.on('waveChanged', () => {
       this._checkProgress()
     })
-    gameManager.onEssenceChanged.push(() => {
+    gameManager.on('essenceChanged', () => {
       // prestige: reset per-run counters, then re-check for essence chain
       this._kills  = 0
       this._forges = 0
@@ -96,7 +96,7 @@ class QuestManager {
     }
 
     this._stepIndex[chainIdx]++
-    this._emit()
+    this.emit('questUpdated', this.getActiveQuests())
   }
 
   getSerializableState() {
@@ -124,11 +124,7 @@ class QuestManager {
     return 0
   }
 
-  _checkProgress() { this._emit() }
-
-  _emit() {
-    for (const fn of this.onQuestUpdated) fn(this.getActiveQuests())
-  }
+  _checkProgress() { this.emit('questUpdated', this.getActiveQuests()) }
 }
 
 export const questManager = new QuestManager()

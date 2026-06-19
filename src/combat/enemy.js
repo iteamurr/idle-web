@@ -2,6 +2,7 @@ import { gameManager } from '../core/gameManager.js'
 import { hero } from './hero.js'
 import { speedManager } from '../core/speedManager.js'
 import { heroLevelManager } from '../core/heroLevelManager.js'
+import { EventEmitter } from '../core/eventEmitter.js'
 
 const ATTACK_INTERVAL_MS = 2000
 
@@ -25,8 +26,9 @@ function affixChance(wave) {
   return 0.30
 }
 
-class Enemy {
+class Enemy extends EventEmitter {
   constructor() {
+    super()
     this.hp = 0
     this.maxHp = 0
     this.attack = 0
@@ -36,7 +38,6 @@ class Enemy {
     this.affix = null
     this._timer = null
     this._regenTimer = null
-    this.onHpChanged = []
   }
 
   spawnForWave(wave) {
@@ -55,7 +56,7 @@ class Enemy {
       this.attack = baseAtk
     }
     this.hp = this.maxHp
-    this._emit(this.onHpChanged, this.hp, this.maxHp)
+    this.emit('hpChanged', this.hp, this.maxHp)
     this._startAttackLoop()
     this._startRegenTick()
     gameManager.fireEnemySpawned()
@@ -70,7 +71,7 @@ class Enemy {
     this.maxHp = Math.round(10 * Math.pow(1.15, wave - 1) * 0.5)
     this.attack = 0
     this.hp = this.maxHp
-    this._emit(this.onHpChanged, this.hp, this.maxHp)
+    this.emit('hpChanged', this.hp, this.maxHp)
     gameManager.fireEnemySpawned()
   }
 
@@ -83,7 +84,7 @@ class Enemy {
     this.maxHp = Math.round(baseHp  * 5)
     this.attack = Math.round(baseAtk * 1.5)
     this.hp = this.maxHp
-    this._emit(this.onHpChanged, this.hp, this.maxHp)
+    this.emit('hpChanged', this.hp, this.maxHp)
     gameManager.fireEnemySpawned()
     this._startAttackLoop()
   }
@@ -104,7 +105,7 @@ class Enemy {
   takeDamage(amount) {
     if (this.hp <= 0) return
     this.hp = Math.max(0, this.hp - amount)
-    this._emit(this.onHpChanged, this.hp, this.maxHp)
+    this.emit('hpChanged', this.hp, this.maxHp)
     if (this.hp <= 0) this._die()
   }
 
@@ -208,7 +209,7 @@ class Enemy {
     this._regenTimer = setInterval(() => {
       if (this.hp > 0 && this.hp < this.maxHp) {
         this.hp = Math.min(this.maxHp, this.hp + Math.max(1, Math.round(this.maxHp * 0.01)))
-        this._emit(this.onHpChanged, this.hp, this.maxHp)
+        this.emit('hpChanged', this.hp, this.maxHp)
       }
     }, interval)
   }
@@ -220,9 +221,6 @@ class Enemy {
     }
   }
 
-  _emit(listeners, ...args) {
-    for (const fn of listeners) fn(...args)
-  }
 }
 
 export const enemy = new Enemy()

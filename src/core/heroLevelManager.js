@@ -21,7 +21,7 @@ class HeroLevelManager {
       this.statPoints++
       leveled = true
     }
-    gameManager._emit(gameManager.onHeroLevelChanged)
+    gameManager.emit('heroLevelChanged')
     return leveled
   }
 
@@ -29,7 +29,7 @@ class HeroLevelManager {
     if (this.statPoints <= 0 || !(stat in this.stats)) return
     this.stats[stat]++
     this.statPoints--
-    gameManager._emit(gameManager.onHeroLevelChanged)
+    gameManager.emit('heroLevelChanged')
   }
 
   getAttackBonus()      { return this.stats.power     * 4  }
