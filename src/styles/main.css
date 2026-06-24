@@ -94,6 +94,12 @@ body {
     text-shadow: 0 0 8px rgba(224, 64, 64, 0.6);
     animation: boss-chip-pulse 1.5s ease-in-out infinite;
   }
+
+  &.pre-boss {
+    border-color: #e08820;
+    color: #e08820;
+    text-shadow: 0 0 8px rgba(224, 136, 32, 0.5);
+  }
 }
 @keyframes boss-chip-pulse {
   0%,
@@ -2209,6 +2215,12 @@ body {
 }
 .map-locked {
   opacity: 0.38;
+}
+.map-emoji {
+  font-size: 12px;
+  flex-shrink: 0;
+  width: 16px;
+  text-align: center;
 }
 .map-tier {
   font-weight: bold;

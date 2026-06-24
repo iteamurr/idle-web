@@ -145,8 +145,8 @@
     "semantic_hash": ""
   },
   "src/ui/mapPanel.js": {
-    "mtime": 1782233401.6158564,
-    "ast_hash": "88711bd1566a77c2f77b8fd1e2efe235",
+    "mtime": 1782335990.2776437,
+    "ast_hash": "719a6b43e5157723ca021f1590418a02",
     "semantic_hash": ""
   },
   "src/ui/newItemPanel.js": {
@@ -185,8 +185,8 @@
     "semantic_hash": ""
   },
   "src/ui/waveDisplay.js": {
-    "mtime": 1781882523.7979093,
-    "ast_hash": "a2d12b7000ce0853b073955819c97d7e",
+    "mtime": 1782336304.6918726,
+    "ast_hash": "ede4547083a214de123d609b8611a3c6",
     "semantic_hash": ""
   },
   ".claude/CLAUDE.md": {
@@ -250,8 +250,8 @@
     "semantic_hash": "79f6c06d1b86fee792c909837f6fc9ee"
   },
   "index.html": {
-    "mtime": 1781902949.8743992,
-    "ast_hash": "4e5f407b89b7e58ad24731d24e61131c",
+    "mtime": 1782335915.7289443,
+    "ast_hash": "a23f6849f78030f889f4aaafaafe8f03",
     "semantic_hash": ""
   },
   "src/ui/heroStats.js": {

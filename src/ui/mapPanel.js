@@ -4,11 +4,32 @@ import { hero } from '../combat/hero.js'
 import { bind } from './bind.js'
 
 const AREAS = [
-  { tier: 'D', name: 'Fields', startWave: 1, endLabel: '1–9', requiredAscensions: 0 },
-  { tier: 'C', name: 'Forest', startWave: 10, endLabel: '10–19', requiredAscensions: 1 },
-  { tier: 'B', name: 'Caverns', startWave: 20, endLabel: '20–39', requiredAscensions: 3 },
-  { tier: 'A', name: 'Ruins', startWave: 40, endLabel: '40–69', requiredAscensions: 6 },
-  { tier: 'S', name: 'Abyss', startWave: 70, endLabel: '70+', requiredAscensions: 10 },
+  { tier: 'D', name: 'Fields', emoji: '🌾', startWave: 1, endLabel: '1–9', requiredAscensions: 0 },
+  {
+    tier: 'C',
+    name: 'Forest',
+    emoji: '🌲',
+    startWave: 10,
+    endLabel: '10–19',
+    requiredAscensions: 1,
+  },
+  {
+    tier: 'B',
+    name: 'Caverns',
+    emoji: '🪨',
+    startWave: 20,
+    endLabel: '20–39',
+    requiredAscensions: 3,
+  },
+  {
+    tier: 'A',
+    name: 'Ruins',
+    emoji: '🏚',
+    startWave: 40,
+    endLabel: '40–69',
+    requiredAscensions: 6,
+  },
+  { tier: 'S', name: 'Abyss', emoji: '🌋', startWave: 70, endLabel: '70+', requiredAscensions: 10 },
 ]
 
 export function initMapPanel() {
@@ -36,6 +57,7 @@ export function initMapPanel() {
       const needed = a.requiredAscensions - gameManager.ascensions
       const lockLabel = unlocked ? '' : `<span class="map-lock">🔒 ${needed}↑</span>`
       return `<div class="${cls}" data-idx="${i}" ${unlocked ? 'role="button" tabindex="0"' : ''}>
+        <span class="map-emoji">${a.emoji}</span>
         <span class="map-tier" style="color:var(--tier-${a.tier.toLowerCase()})">[${a.tier}]</span>
         <span class="map-name">${a.name}</span>
         <span class="map-range">${a.endLabel}</span>
