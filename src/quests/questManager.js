@@ -111,6 +111,7 @@ class QuestManager extends EventEmitter {
       stepIndex: [...this._stepIndex],
       kills: this._kills,
       forges: this._forges,
+      lastAscensions: this._lastAscensions,
     }
   }
 
@@ -121,6 +122,7 @@ class QuestManager extends EventEmitter {
     }
     if (typeof data.kills === 'number') this._kills = data.kills
     if (typeof data.forges === 'number') this._forges = data.forges
+    if (typeof data.lastAscensions === 'number') this._lastAscensions = data.lastAscensions
   }
 
   _getProgress(condition) {
