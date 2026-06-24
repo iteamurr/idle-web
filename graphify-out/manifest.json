@@ -15,18 +15,18 @@
     "semantic_hash": ""
   },
   "src/combat/hero.js": {
-    "mtime": 1781882523.5855489,
-    "ast_hash": "fa5d2661e469fca7d60960ea55eac9d4",
+    "mtime": 1782233526.9454448,
+    "ast_hash": "71714cf13002f1ab7299b56abb55bb0c",
     "semantic_hash": ""
   },
   "src/combat/heroAutoAttack.js": {
-    "mtime": 1781882609.394207,
-    "ast_hash": "316bde763ae780932eafdec339743b83",
+    "mtime": 1782233308.8057115,
+    "ast_hash": "eaf436157629dc549883f18d1236ebe1",
     "semantic_hash": ""
   },
   "src/core/gameManager.js": {
-    "mtime": 1781881869.5726037,
-    "ast_hash": "cc899056a6077827cb341bbf1ddf2ac7",
+    "mtime": 1782233166.8433998,
+    "ast_hash": "6c8b3b73461386111ba5a987b767a5ff",
     "semantic_hash": ""
   },
   "src/core/saveManager.js": {
@@ -40,13 +40,13 @@
     "semantic_hash": ""
   },
   "src/core/tokenTreeManager.js": {
-    "mtime": 1781882523.6224213,
-    "ast_hash": "958a7dae0acf28b102574e23b19a297f",
+    "mtime": 1782334591.0660295,
+    "ast_hash": "edd4da85308f561ed3c41bec48452cb6",
     "semantic_hash": ""
   },
   "src/core/upgradeManager.js": {
-    "mtime": 1781882523.626879,
-    "ast_hash": "0c572836d71ca17ecfeb2160699d9a6f",
+    "mtime": 1782233131.0016837,
+    "ast_hash": "f89c482eaf78ab5066585f770f85b9c4",
     "semantic_hash": ""
   },
   "src/items/enchantmentData.js": {
@@ -75,13 +75,13 @@
     "semantic_hash": ""
   },
   "src/quests/questDefinitions.js": {
-    "mtime": 1781882523.6466925,
-    "ast_hash": "cf9d7797a856d905fec84bec8b126a00",
+    "mtime": 1782333841.9047313,
+    "ast_hash": "7a7d00e980eaa598913a227bf7eb0513",
     "semantic_hash": ""
   },
   "src/quests/questManager.js": {
-    "mtime": 1781882523.6513343,
-    "ast_hash": "201a0322c9ec662b8305bf72b8bbc975",
+    "mtime": 1782334944.991516,
+    "ast_hash": "446e0fd0709ec646ea6b892253b5615c",
     "semantic_hash": ""
   },
   "src/ui/adminPanel.js": {
@@ -145,8 +145,8 @@
     "semantic_hash": ""
   },
   "src/ui/mapPanel.js": {
-    "mtime": 1781882523.7731073,
-    "ast_hash": "53ee57d5bfa84e876e7a413def37956d",
+    "mtime": 1782233401.6158564,
+    "ast_hash": "88711bd1566a77c2f77b8fd1e2efe235",
     "semantic_hash": ""
   },
   "src/ui/newItemPanel.js": {
@@ -155,8 +155,8 @@
     "semantic_hash": ""
   },
   "src/ui/questsPanel.js": {
-    "mtime": 1781882523.7800448,
-    "ast_hash": "c3bc1f4874d3d0f37a92ba78e3668fdc",
+    "mtime": 1782333856.1774995,
+    "ast_hash": "f6c82def4ea9e107e211ea677e473565",
     "semantic_hash": ""
   },
   "src/ui/scrapsDisplay.js": {
@@ -170,8 +170,8 @@
     "semantic_hash": ""
   },
   "src/ui/tokenTreePanel.js": {
-    "mtime": 1781882523.7899601,
-    "ast_hash": "ebd628ba893670e0350e6f018c8e05e6",
+    "mtime": 1782334011.8099928,
+    "ast_hash": "d3b3d2a75f1d5c1f0dc217ebe8b1607d",
     "semantic_hash": ""
   },
   "src/ui/tutorialOverlay.js": {
@@ -250,7 +250,7 @@
     "semantic_hash": "79f6c06d1b86fee792c909837f6fc9ee"
   },
   "index.html": {
-    "mtime": 1781885805.4184875,
+    "mtime": 1781902949.8743992,
     "ast_hash": "4e5f407b89b7e58ad24731d24e61131c",
     "semantic_hash": ""
   },
@@ -275,8 +275,8 @@
     "semantic_hash": ""
   },
   "src/core/heroLevelManager.js": {
-    "mtime": 1781882523.6125782,
-    "ast_hash": "bc8178e2acce4eb5137cf3ef42f16e61",
+    "mtime": 1782233363.575646,
+    "ast_hash": "2fcd927615dc6f0dcc88022223328a85",
     "semantic_hash": ""
   },
   "src/ui/heroLevelPanel.js": {
@@ -340,8 +340,8 @@
     "semantic_hash": ""
   },
   ".claude/skills/ship/SKILL.md": {
-    "mtime": 1781882460.262057,
-    "ast_hash": "0dac3a7a98aec86c5360b610a1107ea5",
+    "mtime": 1782334997.313463,
+    "ast_hash": "a9db242f7aac6f02f88ad5341fb55593",
     "semantic_hash": ""
   }
 }
