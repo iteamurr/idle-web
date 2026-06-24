@@ -1,7 +1,6 @@
 import { gameManager } from '../core/gameManager.js'
+import { heroLevelManager } from '../core/heroLevelManager.js'
 import { QUEST_CHAINS } from './questDefinitions.js'
-import { generateRandom } from '../items/itemData.js'
-import { itemBox } from '../items/itemBox.js'
 import { EventEmitter } from '../core/eventEmitter.js'
 
 // all chains always visible; stepIndex tracks progress per chain
@@ -11,6 +10,7 @@ class QuestManager extends EventEmitter {
     this._stepIndex = QUEST_CHAINS.map(() => 0)
     this._kills = 0
     this._forges = 0
+    this._lastAscensions = 0
   }
 
   init() {
@@ -26,9 +26,12 @@ class QuestManager extends EventEmitter {
       this._checkProgress()
     })
     gameManager.on('essenceChanged', () => {
-      // prestige: reset per-run counters, then re-check for essence chain
-      this._kills = 0
-      this._forges = 0
+      // only reset run counters on actual prestige (ascensions increment)
+      if (gameManager.ascensions > this._lastAscensions) {
+        this._lastAscensions = gameManager.ascensions
+        this._kills = 0
+        this._forges = 0
+      }
       this._checkProgress()
     })
   }
@@ -84,21 +87,23 @@ class QuestManager extends EventEmitter {
     const step = this._resolveStep(chain, stepIdx)
     if (this._getProgress(step.condition) < step.condition.target) return
 
-    if (step.reward.type === 'scraps') {
-      gameManager.addScraps(step.reward.value)
-    } else if (step.reward.type === 'tokens') {
+    if (step.reward.type === 'tokens') {
       gameManager.addTokens(step.reward.value)
-    } else if (step.reward.type === 'guaranteedTier') {
-      const item = generateRandom(step.reward.value)
-      import('../ui/newItemPanel.js').then((m) =>
-        m.newItemPanel.show(item, { keepHandler: (kept) => itemBox.add(kept) })
-      )
-    } else if (step.reward.type === 'lockpicks') {
-      gameManager.addLockpicks(step.reward.value)
+    } else if (step.reward.type === 'essence') {
+      gameManager.essence += step.reward.value
+      gameManager.emit('essenceChanged', gameManager.essence)
+    } else if (step.reward.type === 'statPoint') {
+      heroLevelManager.statPoints += step.reward.value
+      gameManager.emit('heroLevelChanged')
     }
 
     this._stepIndex[chainIdx]++
     this.emit('questUpdated', this.getActiveQuests())
+  }
+
+  getChainStep(chainId) {
+    const idx = QUEST_CHAINS.findIndex((c) => c.id === chainId)
+    return idx >= 0 ? this._stepIndex[idx] : 0
   }
 
   getSerializableState() {
@@ -122,7 +127,7 @@ class QuestManager extends EventEmitter {
     if (condition.type === 'wave') return gameManager.wave
     if (condition.type === 'kills') return this._kills
     if (condition.type === 'forges') return this._forges
-    if (condition.type === 'essence') return gameManager.essence
+    if (condition.type === 'ascensions') return gameManager.ascensions
     return 0
   }
 

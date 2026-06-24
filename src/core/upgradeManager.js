@@ -25,21 +25,29 @@ export const UPGRADES = {
     costs: [2, 4, 7],
     effect: (level) => level * 100,
   },
-  scrapCap: {
-    name: 'Hoarder',
-    desc: 'Increase base scrap capacity',
-    effectLabel: (level) => `+${level * 5} scrap cap`,
-    maxLevel: 4,
-    costs: [1, 2, 4, 6],
-    effect: (level) => level * 5,
-  },
-  startScraps: {
-    name: 'Salvager',
-    desc: 'Begin each run with bonus scraps',
-    effectLabel: (level) => `+${level * 3} starting scraps`,
-    maxLevel: 3,
-    costs: [2, 3, 5],
+  flatDamage: {
+    name: "Veteran's Edge",
+    desc: 'Permanent flat attack damage',
+    effectLabel: (level) => `+${level * 3} attack damage`,
+    maxLevel: 5,
+    costs: [1, 2, 3, 5, 8],
     effect: (level) => level * 3,
+  },
+  regenRate: {
+    name: 'Battle Hardened',
+    desc: 'Increase HP regen speed',
+    effectLabel: (level) => `+${level * 25}% regen rate`,
+    maxLevel: 3,
+    costs: [2, 4, 7],
+    effect: (level) => level * 25,
+  },
+  xpBonus: {
+    name: 'Scholar',
+    desc: 'Gain more XP from kills',
+    effectLabel: (level) => `+${level * 15}% XP gain`,
+    maxLevel: 3,
+    costs: [2, 4, 6],
+    effect: (level) => level * 15,
   },
 }
 

@@ -1,208 +1,234 @@
 import { gameManager } from './gameManager.js'
+import { EventEmitter } from './eventEmitter.js'
+import { questManager } from '../quests/questManager.js'
 
-// Tree layout: forgeBoost at root, 3 branches below
-// Branch A (left): blade → swift → berserk
-// Branch B (center): vault → hoarder → surplus
-// Branch C (right): toughness → resilience → legacy
+// Tree layout: diamond with 4 convergence points
+// Row 0: blade, ironSkin (two entry nodes)
+// Row 1: swift, critEdge (needs both row-0), bulwark
+// Row 2: berserk (swift+critEdge), restoration (bulwark+critEdge)
+// Row 3: bloodthirst, legacy (needs both row-2), vampiric
 
 export const TOKEN_TREE = {
-  forgeBoost: {
-    label: 'Lucky Forge',
-    icon: '🔥',
-    cost: 2,
-    requires: [],
-    type: 'consumable', // can be bought multiple times
-    desc: 'Next forge is guaranteed S-tier',
-    row: 0,
-    col: 1,
-  },
   blade: {
     label: 'Sharpened Blade',
     icon: '⚔️',
-    cost: 2,
+    costs: [2, 3, 4],
+    maxLevel: 3,
     requires: [],
-    type: 'passive',
-    desc: '+5 attack damage',
-    row: 1,
+    questGate: null,
+    desc: (lvl) => `+${lvl * 4} attack damage`,
+    row: 0,
     col: 0,
+  },
+  ironSkin: {
+    label: 'Iron Skin',
+    icon: '🛡',
+    costs: [3, 4, 5],
+    maxLevel: 3,
+    requires: [],
+    questGate: null,
+    desc: (lvl) => `+${lvl * 2} flat defense`,
+    row: 0,
+    col: 2,
   },
   swift: {
     label: 'Swift Strikes',
     icon: '⚡',
-    cost: 4,
+    costs: [4, 6],
+    maxLevel: 2,
     requires: ['blade'],
-    type: 'passive',
-    desc: '−150ms attack interval',
-    row: 2,
+    questGate: { chainId: 'chain-kills', minStep: 1 },
+    desc: (lvl) => `−${lvl * 100}ms attack interval`,
+    row: 1,
     col: 0,
+  },
+  critEdge: {
+    label: 'Critical Edge',
+    icon: '🎯',
+    costs: [3, 5],
+    maxLevel: 2,
+    requires: ['blade', 'ironSkin'],
+    questGate: null,
+    desc: (lvl) => `+${lvl * 3}% crit chance`,
+    row: 1,
+    col: 1,
+  },
+  bulwark: {
+    label: 'Bulwark',
+    icon: '🏰',
+    costs: [5, 7],
+    maxLevel: 2,
+    requires: ['ironSkin'],
+    questGate: { chainId: 'chain-wave', minStep: 1 },
+    desc: (lvl) => `+${lvl * 15} max HP`,
+    row: 1,
+    col: 2,
   },
   berserk: {
     label: 'Berserker',
     icon: '💢',
-    cost: 8,
-    requires: ['swift'],
-    type: 'passive',
-    desc: '+25% to all attack damage',
-    row: 3,
+    costs: [8, 12],
+    maxLevel: 2,
+    requires: ['swift', 'critEdge'],
+    questGate: { chainId: 'chain-kills', minStep: 2 },
+    desc: (lvl) => `+${lvl * 15}% damage multiplier`,
+    row: 2,
     col: 0,
   },
-  vault: {
-    label: 'Vault',
-    icon: '📦',
-    cost: 3,
-    requires: [],
-    type: 'passive',
-    desc: '+5 scrap cap',
-    row: 1,
-    col: 1,
-  },
-  hoarder: {
-    label: 'Hoarder',
-    icon: '💰',
-    cost: 5,
-    requires: ['vault'],
-    type: 'passive',
-    desc: '+5 more scrap cap',
+  restoration: {
+    label: 'Restoration',
+    icon: '💚',
+    costs: [6, 9],
+    maxLevel: 2,
+    requires: ['bulwark', 'critEdge'],
+    questGate: { chainId: 'chain-forges', minStep: 1 },
+    desc: (lvl) => `+${lvl * 20}% HP regen rate`,
     row: 2,
-    col: 1,
+    col: 2,
   },
-  surplus: {
-    label: 'Surplus',
-    icon: '⚙',
-    cost: 8,
-    requires: ['hoarder'],
-    type: 'passive',
-    desc: '+1 scrap per kill',
+  bloodthirst: {
+    label: 'Bloodthirst',
+    icon: '🩸',
+    costs: [5, 8],
+    maxLevel: 2,
+    requires: ['berserk'],
+    questGate: { chainId: 'chain-kills', minStep: 2 },
+    desc: (lvl) => `${lvl * 3}% lifesteal on hit`,
     row: 3,
-    col: 1,
-  },
-  toughness: {
-    label: 'Toughness',
-    icon: '🛡',
-    cost: 4,
-    requires: [],
-    type: 'passive',
-    desc: '+15 max HP',
-    row: 1,
-    col: 2,
-  },
-  resilience: {
-    label: 'Resilience',
-    icon: '💪',
-    cost: 6,
-    requires: ['toughness'],
-    type: 'passive',
-    desc: '+15 more max HP',
-    row: 2,
-    col: 2,
+    col: 0,
   },
   legacy: {
     label: 'Legacy',
     icon: '✨',
-    cost: 10,
-    requires: ['resilience'],
-    type: 'passive',
-    desc: '+5% scrap bonus per essence',
+    costs: [10, 14],
+    maxLevel: 2,
+    requires: ['berserk', 'restoration'],
+    questGate: { chainId: 'chain-ascend', minStep: 1 },
+    desc: (lvl) => `+${lvl * 3}% scrap bonus per essence`,
+    row: 3,
+    col: 1,
+  },
+  vampiric: {
+    label: 'Vampiric',
+    icon: '🧛',
+    costs: [9, 13],
+    maxLevel: 2,
+    requires: ['restoration'],
+    questGate: { chainId: 'chain-forges', minStep: 2 },
+    desc: (lvl) => `lifesteal heals ${lvl * 50}% more`,
     row: 3,
     col: 2,
   },
 }
 
-import { EventEmitter } from './eventEmitter.js'
-
 class TokenTreeManager extends EventEmitter {
   constructor() {
     super()
-    this._purchased = new Set()
+    this._levels = new Map()
+  }
+
+  getLevel(id) {
+    return this._levels.get(id) ?? 0
   }
 
   isPurchased(id) {
-    return this._purchased.has(id)
+    return this.getLevel(id) >= 1
+  }
+
+  isMaxed(id) {
+    const node = TOKEN_TREE[id]
+    if (!node) return true
+    return this.getLevel(id) >= node.maxLevel
+  }
+
+  getCost(id) {
+    const node = TOKEN_TREE[id]
+    if (!node) return Infinity
+    return node.costs[this.getLevel(id)]
   }
 
   prereqsMet(id) {
     const node = TOKEN_TREE[id]
     if (!node) return false
-    return node.requires.every((r) => this._purchased.has(r))
+    return node.requires.every((r) => this.getLevel(r) >= 1)
+  }
+
+  questGateMet(id) {
+    const node = TOKEN_TREE[id]
+    if (!node || !node.questGate) return true
+    return questManager.getChainStep(node.questGate.chainId) >= node.questGate.minStep
   }
 
   canBuy(id) {
+    if (this.isMaxed(id)) return false
     const node = TOKEN_TREE[id]
     if (!node) return false
-    if (gameManager.tokens < node.cost) return false
-    if (node.type === 'passive' && this._purchased.has(id)) return false
-    return this.prereqsMet(id)
+    if (gameManager.tokens < this.getCost(id)) return false
+    if (!this.prereqsMet(id)) return false
+    if (!this.questGateMet(id)) return false
+    return true
   }
 
   buy(id) {
     if (!this.canBuy(id)) return false
-    const node = TOKEN_TREE[id]
-    gameManager.spendTokens(node.cost)
-
-    if (id === 'forgeBoost') {
-      gameManager.luckyForgeCharges++
-      gameManager.fireTokensChanged()
-    } else {
-      this._purchased.add(id)
-    }
-
+    gameManager.spendTokens(this.getCost(id))
+    this._levels.set(id, this.getLevel(id) + 1)
     this.emit('treeChanged')
     return true
   }
 
-  // effect accessors — read by game systems
+  // effect getters — all scale with level
   getAttackBonus() {
-    return this._purchased.has('blade') ? 5 : 0
+    return this.getLevel('blade') * 4
   }
-
-  // multiplier applied to total damage (1.0 = no bonus)
   getDamageMultiplier() {
-    return this._purchased.has('berserk') ? 1.25 : 1.0
+    return 1 + this.getLevel('berserk') * 0.15
   }
-
   getAttackSpeedBonus() {
-    return this._purchased.has('swift') ? 150 : 0
+    return this.getLevel('swift') * 100
   }
-
-  getScrapCapBonus() {
-    let bonus = 0
-    if (this._purchased.has('vault')) bonus += 5
-    if (this._purchased.has('hoarder')) bonus += 5
-    return bonus
-  }
-
-  getSurplusBonus() {
-    return this._purchased.has('surplus') ? 1 : 0
-  }
-
   getHpBonus() {
-    let bonus = 0
-    if (this._purchased.has('toughness')) bonus += 15
-    if (this._purchased.has('resilience')) bonus += 15
-    return bonus
+    return this.getLevel('bulwark') * 15
+  }
+  getDefenseBonus() {
+    return this.getLevel('ironSkin') * 2
   }
 
+  getLifestealRatio() {
+    const b = this.getLevel('bloodthirst')
+    if (!b) return 0
+    return b * 0.03 * (1 + this.getLevel('vampiric') * 0.5)
+  }
+
+  getRegenRateBonus() {
+    return this.getLevel('restoration') * 20
+  }
+  getCritBonus() {
+    return this.getLevel('critEdge') * 3
+  }
   getLegacyMultiplierBonus(essence) {
-    return this._purchased.has('legacy') ? essence * 0.05 : 0
+    return this.getLevel('legacy') * essence * 0.03
   }
 
   getSerializableState() {
-    return { purchased: [...this._purchased] }
+    return { levels: Object.fromEntries(this._levels) }
   }
 
   loadState(data) {
     if (!data) return
+    // migrate old Set-based format
     if (Array.isArray(data.purchased)) {
-      this._purchased = new Set(data.purchased.filter((id) => TOKEN_TREE[id]))
+      for (const id of data.purchased) {
+        if (TOKEN_TREE[id]) this._levels.set(id, 1)
+      }
     }
-    // migrate old tokenShop vault/toughness levels
-    if (data.vaultLevel > 0) {
-      for (let i = 0; i < data.vaultLevel && i < 1; i++) this._purchased.add('vault')
-      if (data.vaultLevel >= 2) this._purchased.add('hoarder')
-    }
-    if (data.toughnessLevel > 0) {
-      this._purchased.add('toughness')
-      if (data.toughnessLevel >= 2) this._purchased.add('resilience')
+    // current format
+    if (data.levels && typeof data.levels === 'object') {
+      for (const [id, lvl] of Object.entries(data.levels)) {
+        if (TOKEN_TREE[id] && typeof lvl === 'number') {
+          this._levels.set(id, Math.min(lvl, TOKEN_TREE[id].maxLevel))
+        }
+      }
     }
   }
 }

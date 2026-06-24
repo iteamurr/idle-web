@@ -4,11 +4,11 @@ import { hero } from '../combat/hero.js'
 import { bind } from './bind.js'
 
 const AREAS = [
-  { tier: 'D', name: 'Fields', startWave: 1, endLabel: '1–9' },
-  { tier: 'C', name: 'Forest', startWave: 10, endLabel: '10–19' },
-  { tier: 'B', name: 'Caverns', startWave: 20, endLabel: '20–39' },
-  { tier: 'A', name: 'Ruins', startWave: 40, endLabel: '40–69' },
-  { tier: 'S', name: 'Abyss', startWave: 70, endLabel: '70+' },
+  { tier: 'D', name: 'Fields', startWave: 1, endLabel: '1–9', requiredAscensions: 0 },
+  { tier: 'C', name: 'Forest', startWave: 10, endLabel: '10–19', requiredAscensions: 1 },
+  { tier: 'B', name: 'Caverns', startWave: 20, endLabel: '20–39', requiredAscensions: 3 },
+  { tier: 'A', name: 'Ruins', startWave: 40, endLabel: '40–69', requiredAscensions: 6 },
+  { tier: 'S', name: 'Abyss', startWave: 70, endLabel: '70+', requiredAscensions: 10 },
 ]
 
 export function initMapPanel() {
@@ -20,20 +20,26 @@ export function initMapPanel() {
     return 0
   }
 
+  function isUnlocked(a) {
+    // permanently unlocked after enough ascensions, or reached this run
+    return gameManager.ascensions >= a.requiredAscensions || gameManager.maxWave >= a.startWave
+  }
+
   function render() {
-    const maxWave = gameManager.maxWave
     const cur = activeIdx()
     el.innerHTML = AREAS.map((a, i) => {
-      const unlocked = maxWave >= a.startWave
+      const unlocked = isUnlocked(a)
       const active = i === cur
       const cls = ['map-row', active ? 'map-active' : '', unlocked ? '' : 'map-locked']
         .filter(Boolean)
         .join(' ')
+      const needed = a.requiredAscensions - gameManager.ascensions
+      const lockLabel = unlocked ? '' : `<span class="map-lock">🔒 ${needed}↑</span>`
       return `<div class="${cls}" data-idx="${i}" ${unlocked ? 'role="button" tabindex="0"' : ''}>
         <span class="map-tier" style="color:var(--tier-${a.tier.toLowerCase()})">[${a.tier}]</span>
         <span class="map-name">${a.name}</span>
         <span class="map-range">${a.endLabel}</span>
-        ${unlocked ? '' : '<span class="map-lock">🔒</span>'}
+        ${lockLabel}
       </div>`
     }).join('')
 
@@ -45,9 +51,8 @@ export function initMapPanel() {
   function travel(idx) {
     const area = AREAS[idx]
     if (!area) return
-    if (gameManager.maxWave < area.startWave) return
+    if (!isUnlocked(area)) return
     if (enemy.isChest) return
-    if (area.startWave >= gameManager.wave) return
     gameManager.exitFarmMode()
     hero.restore()
     enemy.travelToWave(area.startWave)

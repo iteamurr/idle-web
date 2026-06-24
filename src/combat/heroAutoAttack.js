@@ -4,6 +4,7 @@ import { tokenTreeManager } from '../core/tokenTreeManager.js'
 import { speedManager } from '../core/speedManager.js'
 import { heroLevelManager } from '../core/heroLevelManager.js'
 import { classManager } from '../core/classManager.js'
+import { hero } from './hero.js'
 import { EventEmitter } from '../core/eventEmitter.js'
 
 const BASE_DAMAGE = 5
@@ -44,11 +45,23 @@ class HeroAutoAttack extends EventEmitter {
       BASE_DAMAGE +
       equipmentManager.attackBonus +
       tokenTreeManager.getAttackBonus() +
-      heroLevelManager.getAttackBonus()
-    const critMult = classManager.rollCrit()
+      heroLevelManager.getAttackBonus() +
+      upgradeManager.getEffect('flatDamage')
+
+    // class crit first; fall back to token crit (1.5x, weaker than rogue's 2.5x)
+    let critMult = classManager.rollCrit()
+    if (critMult === 1.0) {
+      const baseCrit = tokenTreeManager.getCritBonus() / 100
+      if (baseCrit > 0 && Math.random() < baseCrit) critMult = 1.5
+    }
+
     const classMult = classManager.getDamageMultiplier()
     const dmg = Math.round(baseDmg * tokenTreeManager.getDamageMultiplier() * critMult * classMult)
     this._enemy.takeDamage(dmg)
+
+    const lifesteal = tokenTreeManager.getLifestealRatio()
+    if (lifesteal > 0 && dmg > 0) hero.heal(Math.floor(dmg * lifesteal))
+
     this.emit('attack', dmg)
   }
 }

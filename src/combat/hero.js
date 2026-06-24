@@ -32,7 +32,13 @@ class Hero extends EventEmitter {
   takeDamage(raw) {
     if (classManager.checkShieldBlock()) return
     if (classManager.checkTenacity()) return
-    const dmg = Math.max(1, raw - equipmentManager.defenseBonus - classManager.getDefenseBonus())
+    const dmg = Math.max(
+      1,
+      raw -
+        equipmentManager.defenseBonus -
+        classManager.getDefenseBonus() -
+        tokenTreeManager.getDefenseBonus()
+    )
     this.hp = Math.max(0, this.hp - dmg)
     this.emit('hpChanged', this.hp, this.maxHp)
     if (this.hp <= 0) this.die()
@@ -58,8 +64,11 @@ class Hero extends EventEmitter {
     if (this._regenTimer) clearInterval(this._regenTimer)
     const interval = Math.max(50, Math.round(1000 / speedManager.multiplier))
     this._regenTimer = setInterval(() => {
-      const regen = equipmentManager.hpRegenBonus
-      if (regen > 0 && this.hp < this.maxHp) this.heal(regen)
+      const base = equipmentManager.hpRegenBonus
+      if (base <= 0 || this.hp >= this.maxHp) return
+      const ratePct = upgradeManager.getEffect('regenRate') + tokenTreeManager.getRegenRateBonus()
+      const regen = Math.max(1, Math.round(base * (1 + ratePct / 100)))
+      this.heal(regen)
     }, interval)
   }
 }

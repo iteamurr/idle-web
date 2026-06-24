@@ -1,4 +1,5 @@
 import { gameManager } from './gameManager.js'
+import { upgradeManager } from './upgradeManager.js'
 
 class HeroLevelManager {
   constructor() {
@@ -13,7 +14,8 @@ class HeroLevelManager {
   }
 
   addXp(amount) {
-    this.xp += amount
+    const bonus = upgradeManager.getEffect('xpBonus')
+    this.xp += amount * (1 + bonus / 100)
     let leveled = false
     while (this.xp >= this.xpForLevel(this.level)) {
       this.xp -= this.xpForLevel(this.level)

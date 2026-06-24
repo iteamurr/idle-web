@@ -21,12 +21,7 @@ class GameManager extends EventEmitter {
   }
 
   get maxScraps() {
-    return (
-      BASE_MAX_SCRAPS +
-      (equipmentManager.maxScrapsBonus ?? 0) +
-      upgradeManager.getEffect('scrapCap') +
-      tokenTreeManager.getScrapCapBonus()
-    )
+    return BASE_MAX_SCRAPS + (equipmentManager.maxScrapsBonus ?? 0)
   }
 
   get prestigeThreshold() {
@@ -52,7 +47,7 @@ class GameManager extends EventEmitter {
   }
 
   addScrapsFromKill(n) {
-    this.addScraps(n + tokenTreeManager.getSurplusBonus())
+    this.addScraps(n)
   }
 
   spendScrap() {
@@ -156,7 +151,7 @@ class GameManager extends EventEmitter {
     this.ascensions++
     this.wave = 1 + upgradeManager.getEffect('startWave')
     this.maxWave = this.wave
-    this.scraps = upgradeManager.getEffect('startScraps')
+    this.scraps = 0
     this.lockpicks = 0
     equipmentManager.clearAll()
     this.emit('essenceChanged', this.essence)

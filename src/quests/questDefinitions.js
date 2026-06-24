@@ -1,7 +1,5 @@
-import { ItemTier } from '../items/itemData.js'
-
-// condition.type: 'wave' | 'kills' | 'forges' | 'essence'
-// reward.type: 'scraps' | 'tokens' | 'guaranteedTier' | 'lockpicks'
+// condition.type: 'wave' | 'kills' | 'forges' | 'ascensions'
+// reward.type: 'tokens' | 'statPoint' | 'essence'
 //
 // infiniteScaling: config for procedural steps beyond the last defined one
 //   seed:         last defined target (geometric chains start here)
@@ -18,7 +16,7 @@ export const QUEST_CHAINS = [
       {
         name: 'Reach Wave 10',
         condition: { type: 'wave', target: 10 },
-        reward: { type: 'scraps', value: 5 },
+        reward: { type: 'tokens', value: 1 },
       },
       {
         name: 'Reach Wave 25',
@@ -28,12 +26,12 @@ export const QUEST_CHAINS = [
       {
         name: 'Reach Wave 50',
         condition: { type: 'wave', target: 50 },
-        reward: { type: 'tokens', value: 2 },
+        reward: { type: 'statPoint', value: 1 },
       },
       {
         name: 'Reach Wave 100',
         condition: { type: 'wave', target: 100 },
-        reward: { type: 'tokens', value: 3 },
+        reward: { type: 'essence', value: 1 },
       },
     ],
     infiniteScaling: {
@@ -56,17 +54,17 @@ export const QUEST_CHAINS = [
       {
         name: 'Forge 5 Items',
         condition: { type: 'forges', target: 5 },
-        reward: { type: 'guaranteedTier', value: ItemTier.C },
+        reward: { type: 'tokens', value: 1 },
       },
       {
         name: 'Forge 15 Items',
         condition: { type: 'forges', target: 15 },
-        reward: { type: 'guaranteedTier', value: ItemTier.B },
+        reward: { type: 'tokens', value: 1 },
       },
       {
         name: 'Forge 30 Items',
         condition: { type: 'forges', target: 30 },
-        reward: { type: 'guaranteedTier', value: ItemTier.A },
+        reward: { type: 'statPoint', value: 1 },
       },
     ],
     infiniteScaling: {
@@ -75,9 +73,9 @@ export const QUEST_CHAINS = [
       round: 5,
       nameTemplate: (t) => `Forge ${t} Items`,
       rewardCycle: [
-        { type: 'guaranteedTier', value: ItemTier.S },
+        { type: 'tokens', value: 2 },
         { type: 'tokens', value: 3 },
-        { type: 'guaranteedTier', value: ItemTier.S },
+        { type: 'tokens', value: 3 },
         { type: 'tokens', value: 4 },
       ],
     },
@@ -89,7 +87,7 @@ export const QUEST_CHAINS = [
       {
         name: 'Kill 30 Enemies',
         condition: { type: 'kills', target: 30 },
-        reward: { type: 'scraps', value: 3 },
+        reward: { type: 'tokens', value: 1 },
       },
       {
         name: 'Kill 75 Enemies',
@@ -99,7 +97,7 @@ export const QUEST_CHAINS = [
       {
         name: 'Kill 150 Enemies',
         condition: { type: 'kills', target: 150 },
-        reward: { type: 'tokens', value: 2 },
+        reward: { type: 'statPoint', value: 1 },
       },
     ],
     infiniteScaling: {
@@ -116,23 +114,23 @@ export const QUEST_CHAINS = [
     },
   },
   {
-    id: 'chain-essence',
+    id: 'chain-ascend',
     icon: '🔮',
     steps: [
       {
         name: 'Ascend Once',
-        condition: { type: 'essence', target: 1 },
+        condition: { type: 'ascensions', target: 1 },
         reward: { type: 'tokens', value: 2 },
       },
       {
         name: 'Ascend 3 Times',
-        condition: { type: 'essence', target: 3 },
+        condition: { type: 'ascensions', target: 3 },
         reward: { type: 'tokens', value: 3 },
       },
       {
         name: 'Ascend 7 Times',
-        condition: { type: 'essence', target: 7 },
-        reward: { type: 'guaranteedTier', value: ItemTier.S },
+        condition: { type: 'ascensions', target: 7 },
+        reward: { type: 'essence', value: 1 },
       },
     ],
     infiniteScaling: {
@@ -143,7 +141,7 @@ export const QUEST_CHAINS = [
       rewardCycle: [
         { type: 'tokens', value: 4 },
         { type: 'tokens', value: 5 },
-        { type: 'guaranteedTier', value: ItemTier.S },
+        { type: 'tokens', value: 6 },
       ],
     },
   },

@@ -2,21 +2,26 @@ import { tokenTreeManager, TOKEN_TREE } from '../core/tokenTreeManager.js'
 import { gameManager } from '../core/gameManager.js'
 
 // Grid layout: 4 rows × 3 cols
-// Node circle sits in top portion of cell; label sits below it
 const NODE_SIZE = 38
 const CELL_W = 64
-const CELL_H = 72 // extra height for label under node
+const CELL_H = 80 // extra height for label + level pips
 const COLS = 3
 const ROWS = 4
 const PAD_X = 8
 const PAD_Y = 8
-const LABEL_OFFSET = 4 // gap between node bottom and label top
+const LABEL_OFFSET = 4
 
 const PANEL_W = COLS * CELL_W + PAD_X * 2 // 208
-const PANEL_H = ROWS * CELL_H + PAD_Y * 2 // 304
+const PANEL_H = ROWS * CELL_H + PAD_Y * 2 // 336
+
+const CHAIN_NAMES = {
+  'chain-kills': 'Kill quest',
+  'chain-wave': 'Wave quest',
+  'chain-forges': 'Forge quest',
+  'chain-ascend': 'Ascend quest',
+}
 
 function nodeCenter(row, col) {
-  // center the circle in the upper 60% of the cell
   return {
     x: PAD_X + col * CELL_W + CELL_W / 2,
     y: PAD_Y + row * CELL_H + NODE_SIZE / 2 + 4,
@@ -38,53 +43,70 @@ function buildSVGLines() {
   return lines.join('')
 }
 
+// maxed → upgradeable → available → quest-locked → locked
 function nodeState(id) {
-  if (tokenTreeManager.isPurchased(id)) return 'purchased'
-  if (tokenTreeManager.canBuy(id)) return 'available'
-  if (tokenTreeManager.prereqsMet(id)) return 'prereq-met'
-  return 'locked'
+  if (tokenTreeManager.isMaxed(id)) return 'maxed'
+  if (!tokenTreeManager.prereqsMet(id)) return 'locked'
+  if (!tokenTreeManager.questGateMet(id)) return 'quest-locked'
+  if (tokenTreeManager.getLevel(id) > 0) return 'upgradeable'
+  return 'available'
 }
 
-// shorten long names to fit ~64px cell width at 8px font
 const SHORT_LABELS = {
-  forgeBoost: 'Lucky Forge',
+  critEdge: 'Crit',
   blade: 'Blade',
   swift: 'Swift',
   berserk: 'Berserk',
-  vault: 'Vault',
-  hoarder: 'Hoarder',
-  surplus: 'Surplus',
-  toughness: 'Tough.',
-  resilience: 'Resil.',
+  ironSkin: 'Iron Skin',
+  bulwark: 'Bulwark',
   legacy: 'Legacy',
+  bloodthirst: 'Bloodthst.',
+  restoration: 'Restor.',
+  vampiric: 'Vampiric',
 }
 
 function renderNode(id, node) {
   const state = nodeState(id)
+  const level = tokenTreeManager.getLevel(id)
   const c = nodeCenter(node.row, node.col)
   const nx = c.x - NODE_SIZE / 2
   const ny = c.y - NODE_SIZE / 2
   const labelY = ny + NODE_SIZE + LABEL_OFFSET
 
-  let cls = 'tree-node'
-  if (state === 'purchased') cls += ' node-purchased'
-  else if (state === 'available') cls += ' node-available'
-  else if (state === 'prereq-met') cls += ' node-prereq'
-  else cls += ' node-locked'
-
-  const clickable = state === 'available' ? `data-node="${id}"` : ''
+  const clsMap = {
+    maxed: 'node-maxed',
+    upgradeable: 'node-upgradeable',
+    available: 'node-available',
+    'quest-locked': 'node-quest-locked',
+    locked: 'node-locked',
+  }
+  const cls = `tree-node ${clsMap[state]}`
+  const clickable = tokenTreeManager.canBuy(id) ? `data-node="${id}"` : ''
   const label = SHORT_LABELS[id] ?? node.label
+
+  const badge =
+    state === 'maxed'
+      ? '<span class="node-check">✓</span>'
+      : state === 'quest-locked'
+        ? '<span class="node-check">🔒</span>'
+        : `<span class="node-cost">${tokenTreeManager.getCost(id)}</span>`
+
+  // filled dots = current level, empty dots = remaining levels
+  const pips = Array.from(
+    { length: node.maxLevel },
+    (_, i) => `<span class="node-pip${i < level ? ' pip-filled' : ''}"></span>`
+  ).join('')
 
   return `
     <div class="${cls}" style="left:${nx}px;top:${ny}px;width:${NODE_SIZE}px;height:${NODE_SIZE}px"
       ${clickable} data-id="${id}">
       <span class="node-icon">${node.icon}</span>
-      ${state !== 'purchased' ? `<span class="node-cost">${node.cost}</span>` : ''}
-      ${state === 'purchased' ? '<span class="node-check">✓</span>' : ''}
+      ${badge}
     </div>
     <div class="node-label${state === 'locked' ? ' node-label-locked' : ''}"
       style="position:absolute;left:${nx - 4}px;top:${labelY}px;width:${NODE_SIZE + 8}px;">
       ${label}
+      <div class="node-pips">${pips}</div>
     </div>`
 }
 
@@ -127,10 +149,29 @@ export function initTokenTreePanel() {
       el.addEventListener('mouseenter', () => {
         if (!infoEl) return
         const state = nodeState(id)
-        const costLine = state === 'purchased' ? 'Purchased' : `Cost: ${node.cost} 🪙`
-        infoEl.querySelector('.tree-info-name').textContent = node.label
-        infoEl.querySelector('.tree-info-desc').textContent = `${node.desc} — ${costLine}`
+        const level = tokenTreeManager.getLevel(id)
+        const nextLevel = Math.min(level + 1, node.maxLevel)
+
+        let costLine
+        if (state === 'maxed') {
+          costLine = `Maxed — ${node.desc(node.maxLevel)}`
+        } else if (state === 'quest-locked') {
+          const gateName = CHAIN_NAMES[node.questGate.chainId] ?? node.questGate.chainId
+          costLine = `🔒 Requires: ${gateName} step ${node.questGate.minStep}`
+        } else if (state === 'locked') {
+          const prereqLabels = node.requires.map(
+            (r) => SHORT_LABELS[r] ?? TOKEN_TREE[r]?.label ?? r
+          )
+          costLine = `Requires: ${prereqLabels.join(', ')}`
+        } else {
+          costLine = `Next (Lv ${nextLevel}): ${node.desc(nextLevel)} — Cost: ${tokenTreeManager.getCost(id)} 🪙`
+        }
+
+        infoEl.querySelector('.tree-info-name').textContent =
+          `${node.label} ${level}/${node.maxLevel}`
+        infoEl.querySelector('.tree-info-desc').textContent = costLine
       })
+
       el.addEventListener('mouseleave', () => {
         if (!infoEl) return
         infoEl.querySelector('.tree-info-name').textContent = ''
