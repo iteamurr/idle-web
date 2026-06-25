@@ -1,5 +1,6 @@
 import { tokenTreeManager, TOKEN_TREE } from '../core/tokenTreeManager.js'
 import { gameManager } from '../core/gameManager.js'
+import { questManager } from '../quests/questManager.js'
 
 // Grid layout: 4 rows × 3 cols
 const NODE_SIZE = 38
@@ -187,5 +188,6 @@ export function initTokenTreePanel() {
 
   tokenTreeManager.on('treeChanged', render)
   gameManager.on('tokensChanged', render)
+  questManager.on('questUpdated', render)
   render()
 }

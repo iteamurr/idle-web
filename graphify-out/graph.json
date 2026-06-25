@@ -1611,7 +1611,7 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "core_tokentreemanager_token_tree",
-      "community": 17,
+      "community": 9,
       "norm_label": "token_tree"
     },
     {
@@ -3761,77 +3761,77 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "ui_tokentreepanel",
-      "community": 17,
+      "community": 9,
       "norm_label": "tokentreepanel.js"
     },
     {
       "label": "CHAIN_NAMES",
       "file_type": "code",
       "source_file": "src/ui/tokenTreePanel.js",
-      "source_location": "L17",
+      "source_location": "L18",
       "_origin": "ast",
       "id": "ui_tokentreepanel_chain_names",
-      "community": 17,
+      "community": 9,
       "norm_label": "chain_names"
     },
     {
       "label": "nodeCenter()",
       "file_type": "code",
       "source_file": "src/ui/tokenTreePanel.js",
-      "source_location": "L24",
+      "source_location": "L25",
       "_origin": "ast",
       "id": "ui_tokentreepanel_nodecenter",
-      "community": 17,
+      "community": 9,
       "norm_label": "nodecenter()"
     },
     {
       "label": "buildSVGLines()",
       "file_type": "code",
       "source_file": "src/ui/tokenTreePanel.js",
-      "source_location": "L31",
+      "source_location": "L32",
       "_origin": "ast",
       "id": "ui_tokentreepanel_buildsvglines",
-      "community": 17,
+      "community": 9,
       "norm_label": "buildsvglines()"
     },
     {
       "label": "nodeState()",
       "file_type": "code",
       "source_file": "src/ui/tokenTreePanel.js",
-      "source_location": "L47",
+      "source_location": "L48",
       "_origin": "ast",
       "id": "ui_tokentreepanel_nodestate",
-      "community": 17,
+      "community": 9,
       "norm_label": "nodestate()"
     },
     {
       "label": "SHORT_LABELS",
       "file_type": "code",
       "source_file": "src/ui/tokenTreePanel.js",
-      "source_location": "L55",
+      "source_location": "L56",
       "_origin": "ast",
       "id": "ui_tokentreepanel_short_labels",
-      "community": 17,
+      "community": 9,
       "norm_label": "short_labels"
     },
     {
       "label": "renderNode()",
       "file_type": "code",
       "source_file": "src/ui/tokenTreePanel.js",
-      "source_location": "L68",
+      "source_location": "L69",
       "_origin": "ast",
       "id": "ui_tokentreepanel_rendernode",
-      "community": 17,
+      "community": 9,
       "norm_label": "rendernode()"
     },
     {
       "label": "initTokenTreePanel()",
       "file_type": "code",
       "source_file": "src/ui/tokenTreePanel.js",
-      "source_location": "L113",
+      "source_location": "L114",
       "_origin": "ast",
       "id": "ui_tokentreepanel_inittokentreepanel",
-      "community": 17,
+      "community": 9,
       "norm_label": "inittokentreepanel()"
     },
     {
@@ -4923,7 +4923,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 17,
+      "community": 9,
       "norm_label": "render (tokentreepanel)",
       "id": "ui_tokentreepanel_render"
     },
@@ -10670,9 +10670,9 @@
       "source_file": "src/core/prng.js",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "core_prng",
-      "target": "core_prng_getprngseed",
-      "confidence_score": 1.0
+      "target": "core_prng_getprngseed"
     },
     {
       "relation": "contains",
@@ -10680,9 +10680,9 @@
       "source_file": "src/core/prng.js",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "core_prng",
-      "target": "core_prng_prng",
-      "confidence_score": 1.0
+      "target": "core_prng_prng"
     },
     {
       "relation": "contains",
@@ -10690,9 +10690,9 @@
       "source_file": "src/core/prng.js",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "core_prng",
-      "target": "core_prng_seedprng",
-      "confidence_score": 1.0
+      "target": "core_prng_seedprng"
     },
     {
       "relation": "imports_from",
@@ -10701,9 +10701,9 @@
       "source_file": "src/core/saveManager.js",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "core_savemanager",
-      "target": "core_prng",
-      "confidence_score": 1.0
+      "target": "core_prng"
     },
     {
       "relation": "imports_from",
@@ -10712,9 +10712,9 @@
       "source_file": "src/items/itemData.js",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "items_itemdata",
-      "target": "core_prng",
-      "confidence_score": 1.0
+      "target": "core_prng"
     },
     {
       "relation": "imports_from",
@@ -10723,9 +10723,9 @@
       "source_file": "src/ui/anvilButton.js",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_anvilbutton",
-      "target": "core_prng",
-      "confidence_score": 1.0
+      "target": "core_prng"
     },
     {
       "relation": "imports",
@@ -10734,9 +10734,9 @@
       "source_file": "src/core/saveManager.js",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "core_savemanager",
-      "target": "core_prng_seedprng",
-      "confidence_score": 1.0
+      "target": "core_prng_seedprng"
     },
     {
       "relation": "calls",
@@ -10745,9 +10745,9 @@
       "source_file": "src/core/saveManager.js",
       "source_location": "L62",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "core_savemanager_load",
-      "target": "core_prng_seedprng",
-      "confidence_score": 1.0
+      "target": "core_prng_seedprng"
     },
     {
       "relation": "imports",
@@ -10756,9 +10756,9 @@
       "source_file": "src/core/saveManager.js",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "core_savemanager",
-      "target": "core_prng_getprngseed",
-      "confidence_score": 1.0
+      "target": "core_prng_getprngseed"
     },
     {
       "relation": "calls",
@@ -10767,9 +10767,9 @@
       "source_file": "src/core/saveManager.js",
       "source_location": "L25",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "core_savemanager_snapshot",
-      "target": "core_prng_getprngseed",
-      "confidence_score": 1.0
+      "target": "core_prng_getprngseed"
     },
     {
       "relation": "imports",
@@ -10778,9 +10778,9 @@
       "source_file": "src/items/itemData.js",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "items_itemdata",
-      "target": "core_prng_prng",
-      "confidence_score": 1.0
+      "target": "core_prng_prng"
     },
     {
       "relation": "calls",
@@ -10811,9 +10811,9 @@
       "source_file": "src/items/itemData.js",
       "source_location": "L136",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "items_itemdata_randint",
-      "target": "core_prng_prng",
-      "confidence_score": 1.0
+      "target": "core_prng_prng"
     },
     {
       "relation": "calls",
@@ -10833,9 +10833,9 @@
       "source_file": "src/ui/anvilButton.js",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_anvilbutton",
-      "target": "core_prng_prng",
-      "confidence_score": 1.0
+      "target": "core_prng_prng"
     },
     {
       "relation": "contains",
@@ -12889,9 +12889,9 @@
       "source_file": "src/items/itemData.js",
       "source_location": "L124",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "items_itemdata",
-      "target": "items_itemdata_rolltierforwave",
-      "confidence_score": 1.0
+      "target": "items_itemdata_rolltierforwave"
     },
     {
       "relation": "contains",
@@ -12909,9 +12909,9 @@
       "source_file": "src/items/itemData.js",
       "source_location": "L122",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "items_itemdata",
-      "target": "items_itemdata_tier_keys",
-      "confidence_score": 1.0
+      "target": "items_itemdata_tier_keys"
     },
     {
       "relation": "contains",
@@ -12919,9 +12919,9 @@
       "source_file": "src/items/itemData.js",
       "source_location": "L115",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "items_itemdata",
-      "target": "items_itemdata_tier_table",
-      "confidence_score": 1.0
+      "target": "items_itemdata_tier_table"
     },
     {
       "relation": "imports_from",
@@ -13095,9 +13095,9 @@
       "source_file": "src/ui/anvilButton.js",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_anvilbutton",
-      "target": "items_itemdata_itemtype",
-      "confidence_score": 1.0
+      "target": "items_itemdata_itemtype"
     },
     {
       "relation": "imports",
@@ -13183,9 +13183,9 @@
       "source_file": "src/items/itemData.js",
       "source_location": "L169",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "items_itemdata_generaterandom",
-      "target": "items_itemdata_rolltierforwave",
-      "confidence_score": 1.0
+      "target": "items_itemdata_rolltierforwave"
     },
     {
       "relation": "imports",
@@ -13194,9 +13194,9 @@
       "source_file": "src/ui/anvilButton.js",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ui_anvilbutton",
-      "target": "items_itemdata_rolltierforwave",
-      "confidence_score": 1.0
+      "target": "items_itemdata_rolltierforwave"
     },
     {
       "relation": "calls",
@@ -14010,6 +14010,17 @@
       "target": "quests_questmanager"
     },
     {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/ui/tokenTreePanel.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "ui_tokentreepanel",
+      "target": "quests_questmanager",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "src/quests/questManager.js",
@@ -14129,6 +14140,17 @@
       "confidence_score": 1.0,
       "source": "ui_questspanel",
       "target": "quests_questmanager_questmanager"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/ui/tokenTreePanel.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "ui_tokentreepanel",
+      "target": "quests_questmanager_questmanager",
+      "confidence_score": 1.0
     },
     {
       "relation": "calls",
@@ -18697,5 +18719,5 @@
       "source_file": ".claude/CLAUDE.md"
     }
   ],
-  "built_at_commit": "35884ae04417208f02d6984015177549fe2d6cb2"
+  "built_at_commit": "b48848a1c53b6f2e41ca67e631054061dae42f30"
 }
