@@ -2364,17 +2364,24 @@ body {
   min-width: 0;
 }
 .gi-name {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
   font-size: 10px;
   color: var(--cream);
   font-weight: bold;
-  white-space: nowrap;
+}
+.gi-name > span:first-child {
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .gi-stat {
   font-size: 9px;
   color: var(--brown-pale);
-  margin-top: 1px;
+  font-weight: normal;
+  flex-shrink: 0;
 }
 .gi-ench {
   font-size: 9px;
@@ -2533,14 +2540,24 @@ body {
   gap: 2px;
 }
 .tree-info-name {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
   font-size: 10px;
   color: var(--gold);
   font-weight: bold;
+}
+.info-meta {
+  font-size: 9px;
+  font-weight: normal;
+  color: var(--brown-light);
+  letter-spacing: 0.02em;
 }
 .tree-info-desc {
   font-size: 9px;
   color: var(--brown-light);
   line-height: 1.3;
+  white-space: pre-line;
 }
 
 /* ─── ESSENCE PANEL ─── */

@@ -170,8 +170,8 @@
     "semantic_hash": ""
   },
   "src/ui/tokenTreePanel.js": {
-    "mtime": 1782334011.8099928,
-    "ast_hash": "d3b3d2a75f1d5c1f0dc217ebe8b1607d",
+    "mtime": 1782403705.6391032,
+    "ast_hash": "d78d5a6408af0ce4ff34c75e85b0aa65",
     "semantic_hash": ""
   },
   "src/ui/tutorialOverlay.js": {
@@ -265,13 +265,13 @@
     "semantic_hash": ""
   },
   "src/ui/enemyInfoPanel.js": {
-    "mtime": 1781882523.7449257,
-    "ast_hash": "8ea3fa531add8bef79e6b1f724461c47",
+    "mtime": 1782403500.2818596,
+    "ast_hash": "5f4825985d5df6df7c12f3669c77fcb4",
     "semantic_hash": ""
   },
   "src/ui/gearInfoPanel.js": {
-    "mtime": 1781882523.750541,
-    "ast_hash": "24b91cad433d36a3ba718e5a39867b62",
+    "mtime": 1782403709.0117717,
+    "ast_hash": "a028f176d3e84eade51d39b1b78e0b0c",
     "semantic_hash": ""
   },
   "src/core/heroLevelManager.js": {

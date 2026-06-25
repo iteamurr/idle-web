@@ -49,21 +49,22 @@ function render() {
   }
 
   const ench = item.enchantment
-  const enchPrefix = ench ? `<span style="color:${ench.color}">(${ench.icon})</span> ` : ''
+  const enchIcon = ench ? `<span style="color:${ench.color}">${ench.icon} </span>` : ''
   const enchRow = ench
-    ? `<div class="gi-ench"><span style="color:${ench.color}">${ench.icon} ${ench.label}</span> <span class="gi-ench-desc">(${enchEffect(item)})</span></div>`
+    ? `<div class="gi-ench"><span style="color:${ench.color}">${ench.label}</span><span class="gi-ench-desc"> · ${enchEffect(item)}</span></div>`
     : ''
-  const armorRow =
-    (item.armorType ?? null)
-      ? `<div class="gi-armor-type"><span class="armor-type-badge armor-${item.armorType}" style="position:static">${item.armorType[0].toUpperCase()}</span> <span class="gi-ench-desc armor-${item.armorType}">${item.armorType} armor</span></div>`
-      : ''
+  const armorRow = item.armorType
+    ? `<div class="gi-armor-type"><span class="armor-type-badge armor-${item.armorType}" style="position:static">${item.armorType[0].toUpperCase()}</span> <span class="gi-ench-desc armor-${item.armorType}">${item.armorType[0].toUpperCase()}${item.armorType.slice(1)} armor</span></div>`
+    : ''
 
   el.innerHTML = `
     <div class="gi-header">${icon} ${label}</div>
     <div class="gi-row">
       <div class="gi-info">
-        <div class="gi-name">${enchPrefix}${item.name}</div>
-        <div class="gi-stat">${item.value} ${STAT_LABEL[type]}</div>
+        <div class="gi-name">
+          <span>${enchIcon}${item.name}</span>
+          <span class="gi-stat">${item.value} ${STAT_LABEL[type]}</span>
+        </div>
         ${armorRow}
         ${enchRow}
       </div>

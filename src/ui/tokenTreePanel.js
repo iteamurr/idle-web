@@ -152,29 +152,30 @@ export function initTokenTreePanel() {
         const level = tokenTreeManager.getLevel(id)
         const nextLevel = Math.min(level + 1, node.maxLevel)
 
-        let costLine
+        let descLine
         if (state === 'maxed') {
-          costLine = `Maxed — ${node.desc(node.maxLevel)}`
+          descLine = node.desc(node.maxLevel)
         } else if (state === 'quest-locked') {
           const gateName = CHAIN_NAMES[node.questGate.chainId] ?? node.questGate.chainId
-          costLine = `🔒 Requires: ${gateName} step ${node.questGate.minStep}`
+          descLine = `🔒 Requires: ${gateName} step ${node.questGate.minStep}\n${node.desc(1)}`
         } else if (state === 'locked') {
           const prereqLabels = node.requires.map(
             (r) => SHORT_LABELS[r] ?? TOKEN_TREE[r]?.label ?? r
           )
-          costLine = `Requires: ${prereqLabels.join(', ')}`
+          descLine = `Requires: ${prereqLabels.join(', ')}\n${node.desc(1)}`
         } else {
-          costLine = `Next (Lv ${nextLevel}): ${node.desc(nextLevel)} — Cost: ${tokenTreeManager.getCost(id)} 🪙`
+          descLine = node.desc(nextLevel)
         }
 
-        infoEl.querySelector('.tree-info-name').textContent =
-          `${node.label} ${level}/${node.maxLevel}`
-        infoEl.querySelector('.tree-info-desc').textContent = costLine
+        const costSpan = state !== 'maxed' ? `${tokenTreeManager.getCost(id)}🪙` : ''
+        infoEl.querySelector('.tree-info-name').innerHTML =
+          `<span><span class="info-meta">${level}/${node.maxLevel} · </span>${node.label}</span><span class="info-meta">${costSpan}</span>`
+        infoEl.querySelector('.tree-info-desc').textContent = descLine
       })
 
       el.addEventListener('mouseleave', () => {
         if (!infoEl) return
-        infoEl.querySelector('.tree-info-name').textContent = ''
+        infoEl.querySelector('.tree-info-name').innerHTML = ''
         infoEl.querySelector('.tree-info-desc').textContent = ''
       })
 
