@@ -1,6 +1,6 @@
 import { gameManager } from '../core/gameManager.js'
 import { equipmentManager } from './equipmentManager.js'
-import { generateRandom, getTierForWave } from './itemData.js'
+import { generateRandom } from './itemData.js'
 import { autoForgeSettings } from '../ui/autoForgeSettings.js'
 
 export function shouldDiscard(item) {
@@ -12,5 +12,5 @@ export function shouldDiscard(item) {
 }
 
 export function forgeRandom() {
-  return generateRandom(getTierForWave(gameManager.maxWave))
+  return generateRandom(gameManager.maxWave)
 }

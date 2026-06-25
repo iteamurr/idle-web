@@ -1,9 +1,8 @@
 import { gameManager } from '../core/gameManager.js'
 import { enemy } from './enemy.js'
-import { generateRandom, getTierForWave } from '../items/itemData.js'
+import { generateRandom } from '../items/itemData.js'
 import { itemBox } from '../items/itemBox.js'
 
-const TIERS = ['D', 'C', 'B', 'A', 'S']
 export const MAX_PICKS = 3
 
 class LockpickGame {
@@ -56,9 +55,8 @@ class LockpickGame {
   resolve(toBox = false) {
     gameManager.nextWave()
     enemy.spawnNext()
-    const tierIdx = TIERS.indexOf(getTierForWave(this.wave))
-    const rewardTier = TIERS[Math.min(tierIdx + 1, TIERS.length - 1)]
-    const item = generateRandom(rewardTier)
+    // ponytail: +20 wave bonus keeps chests better than forge at same wave
+    const item = generateRandom(this.wave + 20)
     if (toBox) {
       itemBox.add(item)
     } else {

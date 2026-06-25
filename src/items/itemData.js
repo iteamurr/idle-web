@@ -1,3 +1,5 @@
+import { prng } from '../core/prng.js'
+
 export const itemIcons = {
   leftHand: '⚔',
   rightHand: '🛡',
@@ -109,8 +111,29 @@ export function getTierForWave(wave) {
   return ItemTier.S
 }
 
+// ponytail: weights gate available tiers by wave floor; S is always 0.1% to stay super rare
+const TIER_TABLE = [
+  { minWave: 70, w: [53.9, 25, 15, 5.9, 0.1] },
+  { minWave: 40, w: [55, 25, 15, 5, 0] },
+  { minWave: 20, w: [65, 25, 10, 0, 0] },
+  { minWave: 10, w: [80, 20, 0, 0, 0] },
+  { minWave: 0, w: [100, 0, 0, 0, 0] },
+]
+const TIER_KEYS = ['D', 'C', 'B', 'A', 'S']
+
+export function rollTierForWave(wave) {
+  const row = TIER_TABLE.find((r) => wave >= r.minWave)
+  const total = row.w.reduce((a, b) => a + b, 0)
+  let r = prng() * total
+  for (let i = 0; i < TIER_KEYS.length; i++) {
+    if (r < row.w[i]) return TIER_KEYS[i]
+    r -= row.w[i]
+  }
+  return TIER_KEYS[TIER_KEYS.length - 1]
+}
+
 function randInt(min, max) {
-  return Math.floor(Math.random() * (max - min + 1)) + min
+  return Math.floor(prng() * (max - min + 1)) + min
 }
 
 function getStatKey(type) {
@@ -126,7 +149,7 @@ export function generate(type, tier) {
   const [min, max] = STAT_RANGES[statKey][tier]
   const value = randInt(min, max)
   const armorType = ARMOR_SLOTS.includes(type)
-    ? ARMOR_TYPES[Math.floor(Math.random() * ARMOR_TYPES.length)]
+    ? ARMOR_TYPES[Math.floor(prng() * ARMOR_TYPES.length)]
     : null
   return {
     type,
@@ -140,8 +163,8 @@ export function generate(type, tier) {
   }
 }
 
-export function generateRandom(tier) {
+export function generateRandom(wave) {
   const types = Object.values(ItemType)
-  const type = types[Math.floor(Math.random() * types.length)]
-  return generate(type, tier)
+  const type = types[Math.floor(prng() * types.length)]
+  return generate(type, rollTierForWave(wave))
 }

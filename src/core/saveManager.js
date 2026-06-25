@@ -1,4 +1,5 @@
 import { gameManager } from './gameManager.js'
+import { seedPrng, getPrngSeed } from './prng.js'
 import { equipmentManager } from '../items/equipmentManager.js'
 import { questManager } from '../quests/questManager.js'
 import { upgradeManager } from './upgradeManager.js'
@@ -21,6 +22,7 @@ function snapshot() {
       tokens: gameManager.tokens,
       luckyForgeCharges: gameManager.luckyForgeCharges,
       lockpicks: gameManager.lockpicks,
+      prngSeed: getPrngSeed(),
     },
     equipment: equipmentManager.getSerializableState(),
     quests: questManager.getSerializableState(),
@@ -57,6 +59,7 @@ function load() {
     if (typeof g.tokens === 'number') gameManager.tokens = g.tokens
     if (typeof g.luckyForgeCharges === 'number') gameManager.luckyForgeCharges = g.luckyForgeCharges
     if (typeof g.lockpicks === 'number') gameManager.lockpicks = g.lockpicks
+    if (typeof g.prngSeed === 'number') seedPrng(g.prngSeed)
     gameManager.maxWave = typeof g.maxWave === 'number' ? g.maxWave : gameManager.wave
 
     equipmentManager.loadState(data.equipment)

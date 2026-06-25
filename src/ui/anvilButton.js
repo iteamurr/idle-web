@@ -1,5 +1,6 @@
 import { gameManager } from '../core/gameManager.js'
-import { generate, generateRandom, ItemTier, getTierForWave } from '../items/itemData.js'
+import { generate, generateRandom, ItemTier, ItemType, rollTierForWave } from '../items/itemData.js'
+import { prng } from '../core/prng.js'
 import { newItemPanel } from './newItemPanel.js'
 import { forgeState } from './forgeState.js'
 import { itemBox } from '../items/itemBox.js'
@@ -25,12 +26,13 @@ export function initAnvilButton() {
 
     let item
     if (!locked && gameManager.luckyForgeCharges > 0) {
-      item = generateRandom(ItemTier.S)
+      const types = Object.values(ItemType)
+      item = generate(types[Math.floor(prng() * types.length)], ItemTier.S)
       gameManager.consumeLuckyForge()
     } else {
       item = locked
-        ? generate(locked, getTierForWave(gameManager.maxWave))
-        : generateRandom(getTierForWave(gameManager.maxWave))
+        ? generate(locked, rollTierForWave(gameManager.maxWave))
+        : generateRandom(gameManager.maxWave)
     }
 
     if (locked) forgeState.clearLock()
