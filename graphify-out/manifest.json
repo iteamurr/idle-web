@@ -85,8 +85,8 @@
     "semantic_hash": ""
   },
   "src/ui/adminPanel.js": {
-    "mtime": 1781882523.7175424,
-    "ast_hash": "933752a0bbdb7b4af92889de12532ed9",
+    "mtime": 1782496474.0603547,
+    "ast_hash": "261ae6f0aa6ffb71e0d7da1562801412",
     "semantic_hash": ""
   },
   "src/ui/anvilButton.js": {
@@ -175,8 +175,8 @@
     "semantic_hash": ""
   },
   "src/ui/tutorialOverlay.js": {
-    "mtime": 1781882523.7928472,
-    "ast_hash": "65315ea4a1e264ee763fe3bde86acfde",
+    "mtime": 1782496416.4238284,
+    "ast_hash": "9c1592989917b54de5475816962286f9",
     "semantic_hash": ""
   },
   "src/ui/upgradeShop.js": {
@@ -250,7 +250,7 @@
     "semantic_hash": "79f6c06d1b86fee792c909837f6fc9ee"
   },
   "index.html": {
-    "mtime": 1782476897.9189117,
+    "mtime": 1782496463.2330048,
     "ast_hash": "fef06d3e61a0862cf8fb58e870280026",
     "semantic_hash": ""
   },

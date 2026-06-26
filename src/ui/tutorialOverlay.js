@@ -10,7 +10,6 @@ const STEPS = [
 export function initTutorial() {
   if (localStorage.getItem(TUTORIAL_KEY)) return
 
-  const frame = document.querySelector('.phone-frame') || document.body
   let step = 0
 
   const backdrop = document.createElement('div')
@@ -42,14 +41,27 @@ export function initTutorial() {
     text.textContent = s.text
     btn.textContent = index < STEPS.length - 1 ? 'Got it →' : 'Got it!'
 
+    card.style.transform = ''
+
     const target = document.getElementById(s.targetId)
     if (target) {
-      const frameRect = frame.getBoundingClientRect()
       const rect = target.getBoundingClientRect()
-      const relTop = rect.bottom - frameRect.top + 8
-      const relLeft = rect.left - frameRect.left
-      card.style.top = relTop + 'px'
-      card.style.left = Math.max(8, Math.min(relLeft, frameRect.width - 220)) + 'px'
+      const cardH = card.offsetHeight || 90 // matches .tutorial-card CSS
+      const cardW = 210
+      const margin = 8
+      const vw = window.innerWidth
+      const vh = window.innerHeight
+
+      // prefer below, fall back to above
+      let top = rect.bottom + margin
+      if (top + cardH > vh - margin) top = rect.top - cardH - margin
+      top = Math.max(margin, Math.min(top, vh - cardH - margin))
+
+      let left = rect.left
+      left = Math.max(margin, Math.min(left, vw - cardW - margin))
+
+      card.style.top = top + 'px'
+      card.style.left = left + 'px'
     } else {
       card.style.top = '40%'
       card.style.left = '50%'

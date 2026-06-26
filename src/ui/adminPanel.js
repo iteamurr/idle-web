@@ -15,6 +15,11 @@ function applySpeed(multiplier) {
 }
 
 export function initAdminPanel() {
+  const panel = document.getElementById('adminPanel')
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '`') panel?.classList.toggle('admin-visible')
+  })
+
   // ── Speed buttons ──
   const speedBtns = document.querySelectorAll('.admin-speed-btn')
   speedBtns.forEach((btn) => {

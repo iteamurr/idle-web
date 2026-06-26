@@ -2780,6 +2780,7 @@ body {
 
 /* ─── ADMIN PANEL ─── */
 .admin-panel {
+  display: none;
   position: fixed;
   left: 16px;
   top: 50%;
@@ -2794,6 +2795,9 @@ body {
   gap: 8px;
   font-family: 'Georgia', 'Times New Roman', serif;
   z-index: 1000;
+}
+.admin-panel.admin-visible {
+  display: flex;
 }
 .admin-title {
   font-size: 10px;
