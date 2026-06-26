@@ -2,7 +2,7 @@ import { gameManager } from './gameManager.js'
 import { EventEmitter } from './eventEmitter.js'
 
 export const SKILL_TREE = {
-  // === WARRIOR — Iron Shield ===
+  // === WARRIOR — ability tree ===
   warrior_base: {
     class: 'warrior',
     label: 'Iron Shield',
@@ -12,63 +12,98 @@ export const SKILL_TREE = {
     requires: [],
     row: 0,
     col: 1,
+    cooldown: (lvl) => [35000, 28000, 22000][lvl - 1],
     desc: (lvl) =>
-      ['Shield duration +2s', 'Cooldown −10s', 'Reflect 15% damage while shielded'][lvl - 1],
+      [
+        'Immune to all damage for 5s • 🕐 35s',
+        'Immune to all damage for 7s • 🕐 28s',
+        'Immune 10s + reflect 15% damage • 🕐 22s',
+      ][lvl - 1],
   },
   warrior_s2l: {
     class: 'warrior',
     label: 'War Cry',
     icon: '📣',
-    costs: [4],
-    maxLevel: 1,
+    costs: [3, 5, 8],
+    maxLevel: 3,
     requires: ['warrior_base'],
     row: 1,
     col: 0,
-    desc: () => 'After shield ends, +80% attack speed for 5s',
+    cooldown: (lvl) => [25000, 20000, 15000][lvl - 1],
+    desc: (lvl) =>
+      [
+        'Attack speed +80% for 5s • 🕐 25s',
+        'Attack speed +80% for 8s • 🕐 20s',
+        'Attack speed +100% for 10s • 🕐 15s',
+      ][lvl - 1],
   },
   warrior_s2r: {
     class: 'warrior',
-    label: 'Iron Will',
+    label: 'Shield Bash',
     icon: '🪨',
-    costs: [4],
-    maxLevel: 1,
+    costs: [3, 5, 8],
+    maxLevel: 3,
     requires: ['warrior_base'],
     row: 1,
     col: 2,
-    desc: () => '25% passive chance to block any incoming hit',
+    cooldown: (lvl) => [18000, 15000, 12000][lvl - 1],
+    desc: (lvl) =>
+      [
+        'Next 2 attacks deal 3× damage • 🕐 18s',
+        'Next 3 attacks deal 3× damage • 🕐 15s',
+        'Next 4 attacks deal 4× damage • 🕐 12s',
+      ][lvl - 1],
   },
   warrior_s3l: {
     class: 'warrior',
-    label: 'Bloodlust',
+    label: 'Berserker',
     icon: '🔥',
-    costs: [6],
-    maxLevel: 1,
+    costs: [6, 8, 10],
+    maxLevel: 3,
     requires: ['warrior_s2l'],
     row: 2,
     col: 0,
-    desc: () => 'War Cry duration extends to 10s',
+    cooldown: (lvl) => [30000, 24000, 18000][lvl - 1],
+    desc: (lvl) =>
+      [
+        'Deal +50% damage for 8s • 🕐 30s',
+        'Deal +75% damage for 10s • 🕐 24s',
+        'Deal +100% damage for 12s • 🕐 18s',
+      ][lvl - 1],
   },
   warrior_s3c: {
     class: 'warrior',
-    label: 'Unbreakable',
+    label: 'Rallying Cry',
     icon: '👑',
-    costs: [8],
-    maxLevel: 1,
+    costs: [8, 10, 12],
+    maxLevel: 3,
     requires: ['warrior_s2l', 'warrior_s2r'],
     row: 2,
     col: 1,
-    desc: () => 'Iron Shield cooldown −15s permanently',
+    cooldown: (lvl) => [40000, 32000, 25000][lvl - 1],
+    desc: (lvl) =>
+      [
+        'Restore 20% of max HP • 🕐 40s',
+        'Restore 35% of max HP • 🕐 32s',
+        'Restore 50% of max HP • 🕐 25s',
+      ][lvl - 1],
   },
   warrior_s3r: {
     class: 'warrior',
-    label: 'Fortress',
+    label: 'Iron Wall',
     icon: '🏰',
-    costs: [6],
-    maxLevel: 1,
+    costs: [6, 8, 10],
+    maxLevel: 3,
     requires: ['warrior_s2r'],
     row: 2,
     col: 2,
-    desc: () => 'Iron Will block chance increases to 50%',
+    cooldown: (lvl) => [25000, 20000, 16000][lvl - 1],
+    desc: (lvl) =>
+      [
+        'Block the next 2 incoming hits • 🕐 25s',
+        'Block the next 3 incoming hits • 🕐 20s',
+        'Block the next 5 incoming hits • 🕐 16s',
+      ][lvl - 1],
   },
 
   // === ROGUE — ability tree ===
@@ -290,39 +325,14 @@ class SkillTreeManager extends EventEmitter {
   // --- warrior ---
 
   getCooldownReduction(cls) {
-    if (cls === 'warrior') {
-      return (
-        (this.getLevel('warrior_base') >= 2 ? 10000 : 0) +
-        (this.getLevel('warrior_s3c') ? 15000 : 0)
-      )
-    }
     if (cls === 'deathknight') {
       return (this.getLevel('dk_base') >= 3 ? 15000 : 0) + (this.getLevel('dk_s3c') ? 20000 : 0)
     }
     return 0
   }
 
-  getDurationBonus(cls) {
-    if (cls !== 'warrior') return 0
-    return this.getLevel('warrior_base') >= 1 ? 2000 : 0
-  }
-
-  getReflectRatio(cls) {
-    if (cls !== 'warrior') return 0
+  getWarriorReflectRatio() {
     return this.getLevel('warrior_base') >= 3 ? 0.15 : 0
-  }
-
-  getWarCryDuration() {
-    if (!this.getLevel('warrior_s2l')) return 0
-    return this.getLevel('warrior_s3l') ? 10000 : 5000
-  }
-
-  getWarCrySpeedBonus() {
-    return this.getLevel('warrior_s2l') ? 800 : 0
-  }
-
-  getIronWillChance() {
-    return this.getLevel('warrior_s2r') * 0.25 + this.getLevel('warrior_s3r') * 0.25
   }
 
   // --- death knight ---

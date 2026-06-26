@@ -4,6 +4,7 @@ import { speedManager } from '../core/speedManager.js'
 
 const CIRC = 75.4
 const NS = 'http://www.w3.org/2000/svg'
+const WARRIOR_IDS = Object.keys(SKILL_TREE).filter((id) => SKILL_TREE[id].class === 'warrior')
 const ROGUE_IDS = Object.keys(SKILL_TREE).filter((id) => SKILL_TREE[id].class === 'rogue')
 
 function makeSvgRing(icon, label) {
@@ -67,8 +68,9 @@ export function initSkillBar() {
     const cls = classManager.getSelectedClass()
     if (!cls) return
 
-    if (cls === 'rogue') {
-      const purchased = ROGUE_IDS.filter((id) => skillTreeManager.getLevel(id) > 0)
+    const multiIds = cls === 'warrior' ? WARRIOR_IDS : cls === 'rogue' ? ROGUE_IDS : null
+    if (multiIds) {
+      const purchased = multiIds.filter((id) => skillTreeManager.getLevel(id) > 0)
       for (const id of purchased) {
         const node = SKILL_TREE[id]
         const { svg, fill, text, badgeBg, badgeText } = makeSvgRing(node.icon, node.label)
@@ -162,7 +164,8 @@ export function initSkillBar() {
 
   classManager.on('classChanged', rebuildIfNeeded)
   skillTreeManager.on('treeChanged', () => {
-    if (classManager.getSelectedClass() === 'rogue') buildRings()
+    const cls = classManager.getSelectedClass()
+    if (cls === 'rogue' || cls === 'warrior') buildRings()
   })
 
   buildRings()

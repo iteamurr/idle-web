@@ -42,9 +42,10 @@ import { initSkillTreePanel } from './ui/skillTreePanel.js'
 // load save before any UI init so UI reads correct state
 saveManager.load()
 
-// inject enemy refs to break circular imports
+// inject refs to break circular imports
 heroAutoAttack.setEnemy(enemy)
 classManager.setEnemy(enemy)
+classManager.setHero(hero)
 
 // inject classManager into equipmentManager (avoids circular import)
 equipmentManager.setClassManager(classManager)

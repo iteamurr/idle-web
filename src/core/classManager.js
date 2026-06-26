@@ -19,13 +19,10 @@ export const CLASS_DEFS = {
     damageMultiplier: 1.0,
     attackSpeedBonus: 0,
     tenacityChance: 0.15,
-    abilityName: 'Iron Shield',
-    abilityCooldown: 45000,
-    abilityDuration: 5000,
     critChance: 0,
     critMultiplier: 1,
     passive: 'Tenacity — 15% chance to resist any incoming hit',
-    active: 'Iron Shield — immune to all damage for 5s (45s cooldown)',
+    active: 'Iron Shield — immune to all damage (skill tree)',
   },
   rogue: {
     name: 'Rogue',
@@ -75,8 +72,14 @@ class ClassManager extends EventEmitter {
     // warrior
     this._shieldActive = false
     this._shieldTimer = null
-    this._warCryActive = false
-    this._warCryTimer = null
+    this._warCryUntil = 0
+    this._warCryLevel = 0
+    this._bashCharges = 0
+    this._bashMult = 3
+    this._berserkerUntil = 0
+    this._berserkerLevel = 0
+    this._ironWallCharges = 0
+    this._hero = null
 
     // rogue — per-ability cooldowns + buff state
     this._skillCooldowns = new Map()
@@ -106,6 +109,10 @@ class ClassManager extends EventEmitter {
 
   setEnemy(enemy) {
     this._enemy = enemy
+  }
+
+  setHero(hero) {
+    this._hero = hero
   }
 
   init(gameManager) {
@@ -150,11 +157,13 @@ class ClassManager extends EventEmitter {
       clearTimeout(this._shieldTimer)
       this._shieldTimer = null
     }
-    this._warCryActive = false
-    if (this._warCryTimer) {
-      clearTimeout(this._warCryTimer)
-      this._warCryTimer = null
-    }
+    this._warCryUntil = 0
+    this._warCryLevel = 0
+    this._bashCharges = 0
+    this._bashMult = 3
+    this._berserkerUntil = 0
+    this._berserkerLevel = 0
+    this._ironWallCharges = 0
     this._skillCooldowns.clear()
     this._shadowstrikeCharges = 0
     this._shadowstrikeMult = 2.5
@@ -186,11 +195,17 @@ class ClassManager extends EventEmitter {
     return base + boneArmor
   }
   getDamageMultiplier() {
-    return this._def?.damageMultiplier ?? 1.0
+    const base = this._def?.damageMultiplier ?? 1.0
+    const berserker =
+      this._berserkerUntil > Date.now() && this._berserkerLevel > 0
+        ? ([1.5, 1.75, 2.0][this._berserkerLevel - 1] ?? 1.5)
+        : 1
+    return base * berserker
   }
   getAttackSpeedBonus() {
     const base = this._def?.attackSpeedBonus ?? 0
-    const warCry = this._warCryActive ? skillTreeManager.getWarCrySpeedBonus() : 0
+    const warCry =
+      this._warCryUntil > Date.now() ? ([800, 800, 1000][this._warCryLevel - 1] ?? 800) : 0
     return base + warCry
   }
 
@@ -202,8 +217,12 @@ class ClassManager extends EventEmitter {
 
   checkShieldBlock() {
     if (this._shieldActive) return true
-    const ironWill = skillTreeManager.getIronWillChance()
-    return ironWill > 0 && Math.random() < ironWill
+    if (this._ironWallCharges > 0) {
+      this._ironWallCharges--
+      this.emit('classChanged')
+      return true
+    }
+    return false
   }
 
   checkTenacity() {
@@ -212,6 +231,14 @@ class ClassManager extends EventEmitter {
   }
 
   rollCrit() {
+    if (this.selectedClass === 'warrior') {
+      if (this._bashCharges > 0) {
+        this._bashCharges--
+        this.emit('classChanged')
+        return this._bashMult
+      }
+      return 1.0
+    }
     if (this.selectedClass !== 'rogue') return 1.0
     const def = this._def
     if (this._markedCharges > 0) {
@@ -266,6 +293,11 @@ class ClassManager extends EventEmitter {
       if (lvl === 0) return 0
       return SKILL_TREE['rogue_base'].cooldown(lvl) / speedManager.multiplier
     }
+    if (this.selectedClass === 'warrior') {
+      const lvl = skillTreeManager.getLevel('warrior_base')
+      if (lvl === 0) return 0
+      return SKILL_TREE['warrior_base'].cooldown(lvl) / speedManager.multiplier
+    }
     return this.getEffectiveCooldown() / speedManager.multiplier
   }
 
@@ -290,6 +322,8 @@ class ClassManager extends EventEmitter {
     this._barrierUntil = scale(this._barrierUntil)
     this._killingFrenzyUntil = scale(this._killingFrenzyUntil)
     this._reaperUntil = scale(this._reaperUntil)
+    this._warCryUntil = scale(this._warCryUntil)
+    this._berserkerUntil = scale(this._berserkerUntil)
   }
 
   activateSkill(nodeId) {
@@ -306,6 +340,24 @@ class ClassManager extends EventEmitter {
 
   _fireSkillEffect(nodeId, lvl) {
     switch (nodeId) {
+      case 'warrior_base':
+        this._activateShield(lvl)
+        break
+      case 'warrior_s2l':
+        this._activateWarCry(lvl)
+        break
+      case 'warrior_s2r':
+        this._activateShieldBash(lvl)
+        break
+      case 'warrior_s3l':
+        this._activateBerserker(lvl)
+        break
+      case 'warrior_s3c':
+        this._activateRallyingCry(lvl)
+        break
+      case 'warrior_s3r':
+        this._activateIronWall(lvl)
+        break
       case 'rogue_base':
         this._activateShadowstrike(lvl)
         break
@@ -328,7 +380,8 @@ class ClassManager extends EventEmitter {
   }
 
   activateAbility() {
-    if (!this.selectedClass || this.selectedClass === 'rogue') return false
+    if (!this.selectedClass || this.selectedClass === 'rogue' || this.selectedClass === 'warrior')
+      return false
     if (this.getAbilityCooldownRemaining() > 0) return false
     this._abilityCooldownEnd = Date.now() + this.getEffectiveCooldown() / speedManager.multiplier
     if (this.selectedClass === 'warrior') this._activateShield()
@@ -338,26 +391,41 @@ class ClassManager extends EventEmitter {
     return true
   }
 
-  _activateShield() {
+  _activateShield(lvl) {
     this._shieldActive = true
     if (this._shieldTimer) clearTimeout(this._shieldTimer)
-    const dur = this._def.abilityDuration + skillTreeManager.getDurationBonus('warrior')
+    const dur = ([5000, 7000, 10000][lvl - 1] ?? 5000) / speedManager.multiplier
     this._shieldTimer = setTimeout(() => {
       this._shieldActive = false
       this._shieldTimer = null
-      // War Cry: boost attack speed after shield ends
-      const warCryDur = skillTreeManager.getWarCryDuration()
-      if (warCryDur > 0) {
-        this._warCryActive = true
-        if (this._warCryTimer) clearTimeout(this._warCryTimer)
-        this._warCryTimer = setTimeout(() => {
-          this._warCryActive = false
-          this._warCryTimer = null
-          this.emit('classChanged')
-        }, warCryDur)
-      }
       this.emit('classChanged')
     }, dur)
+  }
+
+  _activateWarCry(lvl) {
+    const dur = ([5000, 8000, 10000][lvl - 1] ?? 5000) / speedManager.multiplier
+    this._warCryUntil = Date.now() + dur
+    this._warCryLevel = lvl
+  }
+
+  _activateShieldBash(lvl) {
+    this._bashCharges = [2, 3, 4][lvl - 1]
+    this._bashMult = [3, 3, 4][lvl - 1]
+  }
+
+  _activateBerserker(lvl) {
+    const dur = ([8000, 10000, 12000][lvl - 1] ?? 8000) / speedManager.multiplier
+    this._berserkerUntil = Date.now() + dur
+    this._berserkerLevel = lvl
+  }
+
+  _activateRallyingCry(lvl) {
+    const ratio = [0.2, 0.35, 0.5][lvl - 1] ?? 0.2
+    if (this._hero) this._hero.heal(Math.round(this._hero.maxHp * ratio))
+  }
+
+  _activateIronWall(lvl) {
+    this._ironWallCharges = [2, 3, 5][lvl - 1]
   }
 
   _activateShadowstrike(lvl) {
@@ -395,6 +463,12 @@ class ClassManager extends EventEmitter {
   isSkillActive(nodeId) {
     const now = Date.now()
     switch (nodeId) {
+      case 'warrior_base':
+        return this._shieldActive
+      case 'warrior_s2l':
+        return this._warCryUntil > now
+      case 'warrior_s3l':
+        return this._berserkerUntil > now
       case 'rogue_s2l':
         return this._frenzyUntil > now
       case 'rogue_s3l':
@@ -409,6 +483,8 @@ class ClassManager extends EventEmitter {
   }
 
   getChargesFor(nodeId) {
+    if (nodeId === 'warrior_s2r') return this._bashCharges
+    if (nodeId === 'warrior_s3r') return this._ironWallCharges
     if (nodeId === 'rogue_base') return this._shadowstrikeCharges
     if (nodeId === 'rogue_s2r') return this._markedCharges
     return null
@@ -427,7 +503,7 @@ class ClassManager extends EventEmitter {
   }
 
   getShieldReflectRatio() {
-    return this._shieldActive ? skillTreeManager.getReflectRatio('warrior') : 0
+    return this._shieldActive ? skillTreeManager.getWarriorReflectRatio() : 0
   }
 
   // --- skeleton mechanics ---
