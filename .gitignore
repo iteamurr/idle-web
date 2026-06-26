@@ -1,9 +1,11 @@
+# Claude Code project config
+.claude/
+
 # Screenshots taken by the run skill
 screenshots/
 
 # graphify build artifacts (regenerable)
-graphify-out/cache/
-graphify-out/20*/
+graphify-out/
 
 # macOS
 .DS_Store

@@ -31,6 +31,14 @@ function enchEffect(item) {
   return delta ? `+${delta} ${STAT_LABEL[item.type]}` : (ENCHANTMENTS[id]?.desc ?? '')
 }
 
+// ponytail: minimal escape for localStorage-derived strings injected into innerHTML
+const esc = (s) =>
+  String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+
 let _selectedType = null
 
 function render() {
@@ -49,12 +57,14 @@ function render() {
   }
 
   const ench = item.enchantment
-  const enchIcon = ench ? `<span style="color:${ench.color}">${ench.icon} </span>` : ''
+  const enchColor = ench ? esc(ench.color) : ''
+  const enchIcon = ench ? `<span style="color:${enchColor}">${esc(ench.icon)} </span>` : ''
   const enchRow = ench
-    ? `<div class="gi-ench"><span style="color:${ench.color}">${ench.label}</span><span class="gi-ench-desc"> · ${enchEffect(item)}</span></div>`
+    ? `<div class="gi-ench"><span style="color:${enchColor}">${esc(ench.label)}</span><span class="gi-ench-desc"> · ${esc(enchEffect(item))}</span></div>`
     : ''
-  const armorRow = item.armorType
-    ? `<div class="gi-armor-type"><span class="armor-type-badge armor-${item.armorType}" style="position:static">${item.armorType[0].toUpperCase()}</span> <span class="gi-ench-desc armor-${item.armorType}">${item.armorType[0].toUpperCase()}${item.armorType.slice(1)} armor</span></div>`
+  const at = item.armorType ? esc(item.armorType) : ''
+  const armorRow = at
+    ? `<div class="gi-armor-type"><span class="armor-type-badge armor-${at}" style="position:static">${at[0].toUpperCase()}</span> <span class="gi-ench-desc armor-${at}">${at[0].toUpperCase()}${at.slice(1)} armor</span></div>`
     : ''
 
   el.innerHTML = `
@@ -62,7 +72,7 @@ function render() {
     <div class="gi-row">
       <div class="gi-info">
         <div class="gi-name">
-          <span>${enchIcon}${item.name}</span>
+          <span>${enchIcon}${esc(item.name)}</span>
           <span class="gi-stat">${item.value} ${STAT_LABEL[type]}</span>
         </div>
         ${armorRow}

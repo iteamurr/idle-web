@@ -38,7 +38,9 @@ function snapshot() {
 function save() {
   try {
     localStorage.setItem(SAVE_KEY, JSON.stringify(snapshot()))
-  } catch {}
+  } catch (e) {
+    console.warn('[save] write failed:', e)
+  }
 }
 
 function scheduleSave() {
@@ -102,7 +104,9 @@ function load() {
         toughnessLevel: levels.toughness ?? 0,
       })
     }
-  } catch {}
+  } catch (e) {
+    console.warn('[save] load failed:', e)
+  }
 }
 
 function startAutoSave() {
