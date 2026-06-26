@@ -1,6 +1,6 @@
 import { equipmentManager } from '../items/equipmentManager.js'
 import { tokenTreeManager } from './tokenTreeManager.js'
-import { skillTreeManager } from './skillTreeManager.js'
+import { skillTreeManager, SKILL_TREE } from './skillTreeManager.js'
 import { heroLevelManager } from './heroLevelManager.js'
 import { CLASS_ARMOR_TYPE } from '../items/itemData.js'
 import { EventEmitter } from './eventEmitter.js'
@@ -78,15 +78,26 @@ class ClassManager extends EventEmitter {
     this._warCryActive = false
     this._warCryTimer = null
 
-    // rogue
+    // rogue — per-ability cooldowns + buff state
+    this._skillCooldowns = new Map()
     this._shadowstrikeCharges = 0
-    this._quickDrawUsed = false
+    this._shadowstrikeMult = 2.5
+    this._frenzyUntil = 0
+    this._frenzyLevel = 0
+    this._markedCharges = 0
+    this._markedMult = 5
+    this._barrierHp = 0
+    this._barrierUntil = 0
+    this._killingFrenzyUntil = 0
+    this._killingFrenzyLevel = 0
+    this._reaperUntil = 0
+    this._reaperLevel = 0
 
     // death knight
     this._skeletonCount = 0
     this._skeletonIntervals = []
 
-    // shared ability cooldown
+    // warrior/DK single ability cooldown
     this._abilityCooldownEnd = 0
 
     // injected to avoid circular import
@@ -104,12 +115,12 @@ class ClassManager extends EventEmitter {
         const { chance, ms } = skillTreeManager.getSoulHarvestConfig()
         if (ms > 0 && Math.random() < chance) this.reduceCooldown(ms)
       }
-      if (this.selectedClass === 'rogue' && !this._quickDrawUsed && this._shadowstrikeCharges > 0) {
-        const reduction = skillTreeManager.getQuickDrawReduction()
-        if (reduction > 0) {
-          this.reduceCooldown(reduction)
-          this._quickDrawUsed = true
-        }
+      if (this.selectedClass === 'rogue' && this._killingFrenzyUntil > Date.now()) {
+        const lvl = this._killingFrenzyLevel
+        const maxCharges = [2, 3, 4][skillTreeManager.getLevel('rogue_base') - 1] ?? 2
+        if (lvl >= 3) this._shadowstrikeCharges = maxCharges
+        else this._shadowstrikeCharges = Math.min(this._shadowstrikeCharges + lvl, maxCharges)
+        this.emit('classChanged')
       }
     })
   }
@@ -144,8 +155,19 @@ class ClassManager extends EventEmitter {
       clearTimeout(this._warCryTimer)
       this._warCryTimer = null
     }
+    this._skillCooldowns.clear()
     this._shadowstrikeCharges = 0
-    this._quickDrawUsed = false
+    this._shadowstrikeMult = 2.5
+    this._frenzyUntil = 0
+    this._frenzyLevel = 0
+    this._markedCharges = 0
+    this._markedMult = 5
+    this._barrierHp = 0
+    this._barrierUntil = 0
+    this._killingFrenzyUntil = 0
+    this._killingFrenzyLevel = 0
+    this._reaperUntil = 0
+    this._reaperLevel = 0
     this._abilityCooldownEnd = 0
   }
 
@@ -192,12 +214,21 @@ class ClassManager extends EventEmitter {
   rollCrit() {
     if (this.selectedClass !== 'rogue') return 1.0
     const def = this._def
+    if (this._markedCharges > 0) {
+      this._markedCharges--
+      this.emit('classChanged')
+      return this._markedMult
+    }
     if (this._shadowstrikeCharges > 0) {
       this._shadowstrikeCharges--
       this.emit('classChanged')
-      return skillTreeManager.getStrikeMultiplier('rogue')
+      return this._shadowstrikeMult
     }
-    if (Math.random() < def.critChance) return def.critMultiplier
+    const now = Date.now()
+    const reaperActive = this._reaperUntil > now && this._reaperLevel > 0
+    const critChance = def.critChance + (reaperActive ? [0.3, 0.5, 0.7][this._reaperLevel - 1] : 0)
+    const critMult = reaperActive ? [4, 5, 6][this._reaperLevel - 1] : def.critMultiplier
+    if (Math.random() < critChance) return critMult
     return 1.0
   }
 
@@ -211,7 +242,12 @@ class ClassManager extends EventEmitter {
 
   // --- ability ---
 
+  getSkillCooldownRemaining(nodeId) {
+    return Math.max(0, (this._skillCooldowns.get(nodeId) ?? 0) - Date.now())
+  }
+
   getAbilityCooldownRemaining() {
+    if (this.selectedClass === 'rogue') return this.getSkillCooldownRemaining('rogue_base')
     return Math.max(0, this._abilityCooldownEnd - Date.now())
   }
 
@@ -225,21 +261,77 @@ class ClassManager extends EventEmitter {
   }
 
   getRealCooldown() {
+    if (this.selectedClass === 'rogue') {
+      const lvl = skillTreeManager.getLevel('rogue_base')
+      if (lvl === 0) return 0
+      return SKILL_TREE['rogue_base'].cooldown(lvl) / speedManager.multiplier
+    }
     return this.getEffectiveCooldown() / speedManager.multiplier
   }
 
-  rescaleCooldown(oldMult, newMult) {
+  reduceCooldown(ms) {
     const rem = this._abilityCooldownEnd - Date.now()
-    if (rem <= 0) return
-    this._abilityCooldownEnd = Date.now() + (rem * oldMult) / newMult
+    if (rem > 0) this._abilityCooldownEnd = Date.now() + Math.max(0, rem - ms)
+  }
+
+  rescaleSkillCooldowns(oldMult, newMult) {
+    const now = Date.now()
+    const scale = (ts) => {
+      const rem = ts - now
+      return rem > 0 ? now + (rem * oldMult) / newMult : ts
+    }
+    for (const [id, end] of this._skillCooldowns) {
+      const rem = end - now
+      if (rem > 0) this._skillCooldowns.set(id, now + (rem * oldMult) / newMult)
+    }
+    const rem = this._abilityCooldownEnd - now
+    if (rem > 0) this._abilityCooldownEnd = now + (rem * oldMult) / newMult
+    this._frenzyUntil = scale(this._frenzyUntil)
+    this._barrierUntil = scale(this._barrierUntil)
+    this._killingFrenzyUntil = scale(this._killingFrenzyUntil)
+    this._reaperUntil = scale(this._reaperUntil)
+  }
+
+  activateSkill(nodeId) {
+    const lvl = skillTreeManager.getLevel(nodeId)
+    if (lvl === 0) return false
+    const nodeDef = SKILL_TREE[nodeId]
+    if (!nodeDef?.cooldown) return false
+    const cd = nodeDef.cooldown(lvl) / speedManager.multiplier
+    this._skillCooldowns.set(nodeId, Date.now() + cd)
+    this._fireSkillEffect(nodeId, lvl)
+    this.emit('classChanged')
+    return true
+  }
+
+  _fireSkillEffect(nodeId, lvl) {
+    switch (nodeId) {
+      case 'rogue_base':
+        this._activateShadowstrike(lvl)
+        break
+      case 'rogue_s2l':
+        this._activateBattleFrenzy(lvl)
+        break
+      case 'rogue_s2r':
+        this._activateMarkedForDeath(lvl)
+        break
+      case 'rogue_s3l':
+        this._activateShadowBarrier(lvl)
+        break
+      case 'rogue_s3c':
+        this._activateKillingFrenzy(lvl)
+        break
+      case 'rogue_s3r':
+        this._activateReapersTouch(lvl)
+        break
+    }
   }
 
   activateAbility() {
-    if (!this.selectedClass) return false
+    if (!this.selectedClass || this.selectedClass === 'rogue') return false
     if (this.getAbilityCooldownRemaining() > 0) return false
     this._abilityCooldownEnd = Date.now() + this.getEffectiveCooldown() / speedManager.multiplier
     if (this.selectedClass === 'warrior') this._activateShield()
-    else if (this.selectedClass === 'rogue') this._activateShadowstrike()
     else if (this.selectedClass === 'deathknight') this.raiseArmy()
     this.emit('classChanged')
     this.emit('abilityActivated', this.selectedClass)
@@ -268,9 +360,70 @@ class ClassManager extends EventEmitter {
     }, dur)
   }
 
-  _activateShadowstrike() {
-    this._shadowstrikeCharges = this._def.abilityCharges + skillTreeManager.getBonusCharges('rogue')
-    this._quickDrawUsed = false
+  _activateShadowstrike(lvl) {
+    this._shadowstrikeCharges = [2, 3, 4][lvl - 1]
+    this._shadowstrikeMult = [2.5, 3.0, 4.0][lvl - 1]
+  }
+
+  _activateBattleFrenzy(lvl) {
+    const dur = [5000, 7000, 10000][lvl - 1] / speedManager.multiplier
+    this._frenzyUntil = Date.now() + dur
+    this._frenzyLevel = lvl
+  }
+
+  _activateMarkedForDeath(lvl) {
+    this._markedCharges = [2, 3, 4][lvl - 1]
+    this._markedMult = [5, 7, 10][lvl - 1]
+  }
+
+  _activateShadowBarrier(lvl) {
+    this._barrierHp = [30, 60, 100][lvl - 1]
+    this._barrierUntil = Date.now() + [6000, 9000, 12000][lvl - 1] / speedManager.multiplier
+  }
+
+  _activateKillingFrenzy(lvl) {
+    this._killingFrenzyUntil = Date.now() + 10000 / speedManager.multiplier
+    this._killingFrenzyLevel = lvl
+  }
+
+  _activateReapersTouch(lvl) {
+    const dur = [6000, 8000, 10000][lvl - 1] / speedManager.multiplier
+    this._reaperUntil = Date.now() + dur
+    this._reaperLevel = lvl
+  }
+
+  isSkillActive(nodeId) {
+    const now = Date.now()
+    switch (nodeId) {
+      case 'rogue_s2l':
+        return this._frenzyUntil > now
+      case 'rogue_s3l':
+        return this._barrierHp > 0 && this._barrierUntil > now
+      case 'rogue_s3c':
+        return this._killingFrenzyUntil > now
+      case 'rogue_s3r':
+        return this._reaperUntil > now
+      default:
+        return false
+    }
+  }
+
+  getChargesFor(nodeId) {
+    if (nodeId === 'rogue_base') return this._shadowstrikeCharges
+    if (nodeId === 'rogue_s2r') return this._markedCharges
+    return null
+  }
+
+  getBattleFrenzyMultiplier() {
+    if (!this._frenzyUntil || Date.now() > this._frenzyUntil) return 1
+    return 1 + ([0.6, 0.8, 1.0][this._frenzyLevel - 1] ?? 0.6)
+  }
+
+  consumeBarrier(dmg) {
+    if (this._barrierHp <= 0 || Date.now() > this._barrierUntil) return dmg
+    const absorbed = Math.min(dmg, this._barrierHp)
+    this._barrierHp -= absorbed
+    return dmg - absorbed
   }
 
   getShieldReflectRatio() {

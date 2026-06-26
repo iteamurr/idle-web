@@ -64,8 +64,9 @@ export function initCombatDisplay() {
     applyBossVisuals()
   })
 
-  heroAutoAttack.on('attack', (dmg) => {
-    atkFlash.textContent = `-${dmg}`
+  heroAutoAttack.on('attack', (dmg, isCrit) => {
+    atkFlash.textContent = isCrit ? `⚡ -${dmg}` : `-${dmg}`
+    atkFlash.classList.toggle('crit', isCrit)
     atkFlash.classList.remove('show')
     void atkFlash.offsetWidth
     atkFlash.classList.add('show')

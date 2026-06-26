@@ -15,13 +15,13 @@
     "semantic_hash": ""
   },
   "src/combat/hero.js": {
-    "mtime": 1782233526.9454448,
-    "ast_hash": "71714cf13002f1ab7299b56abb55bb0c",
+    "mtime": 1782478697.3716002,
+    "ast_hash": "6cce0afde3e5e2af0f2f7ce48d6915ea",
     "semantic_hash": ""
   },
   "src/combat/heroAutoAttack.js": {
-    "mtime": 1782233308.8057115,
-    "ast_hash": "eaf436157629dc549883f18d1236ebe1",
+    "mtime": 1782478723.1783886,
+    "ast_hash": "ce454eb003fa839552b1a34484794c16",
     "semantic_hash": ""
   },
   "src/core/gameManager.js": {
@@ -115,8 +115,8 @@
     "semantic_hash": ""
   },
   "src/ui/combatDisplay.js": {
-    "mtime": 1781885448.2219675,
-    "ast_hash": "c6eb32bb655500012cf9ca348bbab1c6",
+    "mtime": 1782477592.2192702,
+    "ast_hash": "1b4c01f7051b8f99586cdcca1013e71e",
     "semantic_hash": ""
   },
   "src/ui/essencePanel.js": {
@@ -250,8 +250,8 @@
     "semantic_hash": "79f6c06d1b86fee792c909837f6fc9ee"
   },
   "index.html": {
-    "mtime": 1782407714.0731301,
-    "ast_hash": "55f461a44f44e72355d0e5cb70df8fec",
+    "mtime": 1782476897.9189117,
+    "ast_hash": "fef06d3e61a0862cf8fb58e870280026",
     "semantic_hash": ""
   },
   "src/ui/heroStats.js": {
@@ -285,8 +285,8 @@
     "semantic_hash": ""
   },
   "src/core/classManager.js": {
-    "mtime": 1782471637.2652617,
-    "ast_hash": "119de27ebc3441cabf9cf29589308e0f",
+    "mtime": 1782478712.511478,
+    "ast_hash": "1a8288b6ad09b16ca408aa0b52a63643",
     "semantic_hash": ""
   },
   "src/ui/classesPanel.js": {
@@ -350,18 +350,18 @@
     "semantic_hash": ""
   },
   "src/core/skillTreeManager.js": {
-    "mtime": 1782466560.8660417,
-    "ast_hash": "504f97ac0a481454e8b2f6bd6ebf600b",
+    "mtime": 1782477205.0832922,
+    "ast_hash": "8fd7ad5c57b249974182675a2502acab",
     "semantic_hash": ""
   },
   "src/ui/groundPanel.js": {
-    "mtime": 1782408789.9963918,
-    "ast_hash": "b4344e66b58237ed59a936dbf0bd28cf",
+    "mtime": 1782478250.1583881,
+    "ast_hash": "1df9ed12c63b5a10e7c7d5305d81c272",
     "semantic_hash": ""
   },
   "src/ui/skillTreePanel.js": {
-    "mtime": 1782471664.11326,
-    "ast_hash": "b7b7070b90c7697054b83d9c036b327b",
+    "mtime": 1782476949.5898695,
+    "ast_hash": "2d7ace3e09fc9e57d3bcb0b8a582134c",
     "semantic_hash": ""
   }
 }

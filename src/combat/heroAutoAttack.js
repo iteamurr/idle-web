@@ -15,6 +15,7 @@ class HeroAutoAttack extends EventEmitter {
     super()
     this._timer = null
     this._enemy = null
+    this._gen = 0
   }
 
   // enemy ref injected to avoid circular import at module load time
@@ -31,12 +32,19 @@ class HeroAutoAttack extends EventEmitter {
         heroLevelManager.getAttackSpeedBonus() -
         classManager.getAttackSpeedBonus()
     )
-    return Math.max(50, Math.round(base / speedManager.multiplier))
+    const frenzy = classManager.getBattleFrenzyMultiplier()
+    return Math.max(50, Math.round(base / speedManager.multiplier / frenzy))
   }
 
   start() {
-    if (this._timer) clearInterval(this._timer)
-    this._timer = setInterval(() => this._tick(), this._interval)
+    const gen = ++this._gen
+    if (this._timer) clearTimeout(this._timer)
+    const tick = () => {
+      if (gen !== this._gen) return
+      this._tick()
+      this._timer = setTimeout(tick, this._interval)
+    }
+    this._timer = setTimeout(tick, this._interval)
   }
 
   _tick() {
@@ -62,7 +70,7 @@ class HeroAutoAttack extends EventEmitter {
     const lifesteal = tokenTreeManager.getLifestealRatio()
     if (lifesteal > 0 && dmg > 0) hero.heal(Math.floor(dmg * lifesteal))
 
-    this.emit('attack', dmg)
+    this.emit('attack', dmg, critMult > 1.0)
   }
 }
 

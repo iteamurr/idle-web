@@ -32,9 +32,11 @@ class Hero extends EventEmitter {
   takeDamage(raw) {
     if (classManager.checkShieldBlock()) return
     if (classManager.checkTenacity()) return
+    const remaining = classManager.consumeBarrier(raw)
+    if (remaining === 0) return
     const dmg = Math.max(
       1,
-      raw -
+      remaining -
         equipmentManager.defenseBonus -
         classManager.getDefenseBonus() -
         tokenTreeManager.getDefenseBonus()

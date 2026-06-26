@@ -71,7 +71,7 @@ export const SKILL_TREE = {
     desc: () => 'Iron Will block chance increases to 50%',
   },
 
-  // === ROGUE — Shadowstrike ===
+  // === ROGUE — ability tree ===
   rogue_base: {
     class: 'rogue',
     label: 'Shadowstrike',
@@ -81,62 +81,98 @@ export const SKILL_TREE = {
     requires: [],
     row: 0,
     col: 1,
-    desc: (lvl) => ['+1 Shadowstrike charge', 'Cooldown −8s', 'Strike multiplier ×3.5'][lvl - 1],
+    cooldown: (lvl) => [30000, 25000, 20000][lvl - 1],
+    desc: (lvl) =>
+      [
+        'Next 2 attacks deal 2.5× damage • 🕐 30s',
+        'Next 3 attacks deal 3× damage • 🕐 25s',
+        'Next 4 attacks deal 4× damage • 🕐 20s',
+      ][lvl - 1],
   },
   rogue_s2l: {
     class: 'rogue',
-    label: 'Lethal Precision',
-    icon: '🎯',
-    costs: [4],
-    maxLevel: 1,
+    label: 'Battle Frenzy',
+    icon: '⚡',
+    costs: [3, 5, 8],
+    maxLevel: 3,
     requires: ['rogue_base'],
     row: 1,
     col: 0,
-    desc: () => 'Shadowstrike charges deal +50% bonus damage',
+    cooldown: (lvl) => [25000, 20000, 15000][lvl - 1],
+    desc: (lvl) =>
+      [
+        'Attack speed +60% for 5s • 🕐 25s',
+        'Attack speed +80% for 7s • 🕐 20s',
+        'Attack speed +100% for 10s • 🕐 15s',
+      ][lvl - 1],
   },
   rogue_s2r: {
     class: 'rogue',
-    label: 'Quick Draw',
-    icon: '⚡',
-    costs: [4],
-    maxLevel: 1,
+    label: 'Marked for Death',
+    icon: '💀',
+    costs: [3, 5, 8],
+    maxLevel: 3,
     requires: ['rogue_base'],
     row: 1,
     col: 2,
-    desc: () => 'First kill during Shadowstrike reduces CD by 6s',
+    cooldown: (lvl) => [20000, 18000, 15000][lvl - 1],
+    desc: (lvl) =>
+      [
+        'Next 2 attacks deal 5× damage • 🕐 20s',
+        'Next 3 attacks deal 7× damage • 🕐 18s',
+        'Next 4 attacks deal 10× damage • 🕐 15s',
+      ][lvl - 1],
   },
   rogue_s3l: {
     class: 'rogue',
-    label: 'Deathblow',
-    icon: '💀',
-    costs: [6],
-    maxLevel: 1,
+    label: 'Shadow Barrier',
+    icon: '🛡',
+    costs: [4, 6, 9],
+    maxLevel: 3,
     requires: ['rogue_s2l'],
     row: 2,
     col: 0,
-    desc: () => 'Shadowstrike bonus damage increases to +100%',
+    cooldown: (lvl) => [35000, 28000, 22000][lvl - 1],
+    desc: (lvl) =>
+      [
+        'Absorb up to 30 damage for 6s • 🕐 35s',
+        'Absorb up to 60 damage for 9s • 🕐 28s',
+        'Absorb up to 100 damage for 12s • 🕐 22s',
+      ][lvl - 1],
   },
   rogue_s3c: {
     class: 'rogue',
-    label: 'Shadow Dancer',
-    icon: '👑',
-    costs: [8],
-    maxLevel: 1,
+    label: 'Killing Frenzy',
+    icon: '🌀',
+    costs: [4, 6, 10],
+    maxLevel: 3,
     requires: ['rogue_s2l', 'rogue_s2r'],
     row: 2,
     col: 1,
-    desc: () => 'Shadowstrike cooldown −12s permanently',
+    cooldown: (lvl) => [40000, 32000, 25000][lvl - 1],
+    desc: (lvl) =>
+      [
+        'Next kill within 10s restores 1 Shadowstrike charge • 🕐 40s',
+        'Next kill within 10s restores 2 charges • 🕐 32s',
+        'Next kill within 10s restores all charges • 🕐 25s',
+      ][lvl - 1],
   },
   rogue_s3r: {
     class: 'rogue',
-    label: 'Swift Justice',
-    icon: '🌪',
-    costs: [6],
-    maxLevel: 1,
+    label: "Reaper's Touch",
+    icon: '🌙',
+    costs: [4, 6, 9],
+    maxLevel: 3,
     requires: ['rogue_s2r'],
     row: 2,
     col: 2,
-    desc: () => 'Quick Draw reduces CD by 12s instead',
+    cooldown: (lvl) => [30000, 25000, 20000][lvl - 1],
+    desc: (lvl) =>
+      [
+        'Crit chance +30%, crit deals 4× damage for 6s • 🕐 30s',
+        'Crit chance +50%, crit deals 5× damage for 8s • 🕐 25s',
+        'Crit chance +70%, crit deals 6× damage for 10s • 🕐 20s',
+      ][lvl - 1],
   },
 
   // === DEATH KNIGHT — Army of the Dead ===
@@ -260,11 +296,6 @@ class SkillTreeManager extends EventEmitter {
         (this.getLevel('warrior_s3c') ? 15000 : 0)
       )
     }
-    if (cls === 'rogue') {
-      return (
-        (this.getLevel('rogue_base') >= 2 ? 8000 : 0) + (this.getLevel('rogue_s3c') ? 12000 : 0)
-      )
-    }
     if (cls === 'deathknight') {
       return (this.getLevel('dk_base') >= 3 ? 15000 : 0) + (this.getLevel('dk_s3c') ? 20000 : 0)
     }
@@ -292,24 +323,6 @@ class SkillTreeManager extends EventEmitter {
 
   getIronWillChance() {
     return this.getLevel('warrior_s2r') * 0.25 + this.getLevel('warrior_s3r') * 0.25
-  }
-
-  // --- rogue ---
-
-  getBonusCharges(cls) {
-    if (cls !== 'rogue') return 0
-    return this.getLevel('rogue_base') >= 1 ? 1 : 0
-  }
-
-  getStrikeMultiplier(cls) {
-    if (cls !== 'rogue') return 3.0
-    const base = 3.0 + (this.getLevel('rogue_base') >= 3 ? 0.5 : 0)
-    const bonus = this.getLevel('rogue_s2l') * 0.5 + this.getLevel('rogue_s3l') * 0.5
-    return base * (1 + bonus)
-  }
-
-  getQuickDrawReduction() {
-    return this.getLevel('rogue_s2r') * 6000 + this.getLevel('rogue_s3r') * 6000
   }
 
   // --- death knight ---
