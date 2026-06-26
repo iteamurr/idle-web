@@ -52,6 +52,7 @@ export function initSkillTreePanel() {
 
   function render() {
     const cls = classManager.getSelectedClass()
+    if (SKILL_TREE[hoveredId]?.class !== cls) hoveredId = null
 
     const header = `<div class="tree-header">
       <span class="tree-title">SKILL TREE</span>
