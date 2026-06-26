@@ -210,7 +210,7 @@ export const SKILL_TREE = {
       ][lvl - 1],
   },
 
-  // === DEATH KNIGHT — Army of the Dead ===
+  // === DEATH KNIGHT — ability tree ===
   dk_base: {
     class: 'deathknight',
     label: 'Army of the Dead',
@@ -220,62 +220,98 @@ export const SKILL_TREE = {
     requires: [],
     row: 0,
     col: 1,
-    desc: (lvl) => ['+1 max skeleton cap', 'Skeleton damage +20%', 'Army cooldown −15s'][lvl - 1],
+    cooldown: (lvl) => [55000, 45000, 35000][lvl - 1],
+    desc: (lvl) =>
+      [
+        'Raise 3 skeletons, each deals 30% of your damage • 🕐 55s',
+        'Raise 4 skeletons, each deals 35% of your damage • 🕐 45s',
+        'Raise 5 skeletons, each deals 40% of your damage • 🕐 35s',
+      ][lvl - 1],
   },
   dk_s2l: {
     class: 'deathknight',
-    label: 'Soul Harvest',
+    label: 'Soul Drain',
     icon: '🌑',
-    costs: [4],
-    maxLevel: 1,
+    costs: [3, 5, 8],
+    maxLevel: 3,
     requires: ['dk_base'],
     row: 1,
     col: 0,
-    desc: () => 'On enemy kill, 30% chance to reduce Army CD by 5s',
+    cooldown: (lvl) => [18000, 14000, 10000][lvl - 1],
+    desc: (lvl) =>
+      [
+        "Deal 15% of enemy's current HP as damage • 🕐 18s",
+        "Deal 25% of enemy's current HP as damage • 🕐 14s",
+        "Deal 40% of enemy's current HP as damage • 🕐 10s",
+      ][lvl - 1],
   },
   dk_s2r: {
     class: 'deathknight',
     label: 'Bone Armor',
     icon: '🦴',
-    costs: [4],
-    maxLevel: 1,
+    costs: [3, 5, 8],
+    maxLevel: 3,
     requires: ['dk_base'],
     row: 1,
     col: 2,
-    desc: () => 'Each active skeleton grants +8 defense',
+    cooldown: (lvl) => [25000, 20000, 15000][lvl - 1],
+    desc: (lvl) =>
+      [
+        'Absorb up to 40 damage for 8s • 🕐 25s',
+        'Absorb up to 80 damage for 10s • 🕐 20s',
+        'Absorb up to 150 damage for 12s • 🕐 15s',
+      ][lvl - 1],
   },
   dk_s3l: {
     class: 'deathknight',
-    label: 'Endless Hunger',
+    label: 'Death Grip',
     icon: '🔮',
-    costs: [6],
-    maxLevel: 1,
+    costs: [6, 8, 10],
+    maxLevel: 3,
     requires: ['dk_s2l'],
     row: 2,
     col: 0,
-    desc: () => 'Soul Harvest: chance → 60%, CD reduction → 8s',
+    cooldown: (lvl) => [28000, 22000, 16000][lvl - 1],
+    desc: (lvl) =>
+      [
+        'Heal 20% of damage dealt for 8s • 🕐 28s',
+        'Heal 35% of damage dealt for 10s • 🕐 22s',
+        'Heal 50% of damage dealt for 12s • 🕐 16s',
+      ][lvl - 1],
   },
   dk_s3c: {
     class: 'deathknight',
-    label: "Lich's Dominion",
+    label: 'Lich Form',
     icon: '👑',
-    costs: [8],
-    maxLevel: 1,
+    costs: [8, 10, 12],
+    maxLevel: 3,
     requires: ['dk_s2l', 'dk_s2r'],
     row: 2,
     col: 1,
-    desc: () => 'Army of the Dead cooldown −20s permanently',
+    cooldown: (lvl) => [40000, 32000, 25000][lvl - 1],
+    desc: (lvl) =>
+      [
+        'Deal +50% damage for 8s • 🕐 40s',
+        'Deal +75% damage for 10s • 🕐 32s',
+        'Deal +100% damage for 12s • 🕐 25s',
+      ][lvl - 1],
   },
   dk_s3r: {
     class: 'deathknight',
-    label: 'Fortress of Bone',
+    label: 'Plague Aura',
     icon: '🏯',
-    costs: [6],
-    maxLevel: 1,
+    costs: [6, 8, 10],
+    maxLevel: 3,
     requires: ['dk_s2r'],
     row: 2,
     col: 2,
-    desc: () => 'Bone Armor increases to +16 defense per skeleton',
+    cooldown: (lvl) => [28000, 22000, 16000][lvl - 1],
+    desc: (lvl) =>
+      [
+        'Skeleton damage +60% for 10s • 🕐 28s',
+        'Skeleton damage +100% for 12s • 🕐 22s',
+        'Skeleton damage +150% for 15s • 🕐 16s',
+      ][lvl - 1],
   },
 }
 
@@ -322,39 +358,8 @@ class SkillTreeManager extends EventEmitter {
     if (id && this.getLevel(id) === 0) this._levels.set(id, 1)
   }
 
-  // --- death knight ---
-
-  getCooldownReduction(cls) {
-    if (cls === 'deathknight') {
-      return (this.getLevel('dk_base') >= 3 ? 15000 : 0) + (this.getLevel('dk_s3c') ? 20000 : 0)
-    }
-    return 0
-  }
-
   getWarriorReflectRatio() {
     return this.getLevel('warrior_base') >= 3 ? 0.15 : 0
-  }
-
-  // --- death knight ---
-
-  getSkeletonDamageBonus(cls) {
-    if (cls !== 'deathknight') return 0
-    return this.getLevel('dk_base') >= 2 ? 0.2 : 0
-  }
-
-  getBonusRaisedDeadCap(cls) {
-    if (cls !== 'deathknight') return 0
-    return this.getLevel('dk_base') >= 1 ? 1 : 0
-  }
-
-  getSoulHarvestConfig() {
-    const chance = this.getLevel('dk_s2l') * 0.3 + this.getLevel('dk_s3l') * 0.3
-    const ms = this.getLevel('dk_s2l') * 5000 + this.getLevel('dk_s3l') * 3000
-    return { chance, ms }
-  }
-
-  getBoneArmorBonusPerSkeleton() {
-    return this.getLevel('dk_s2r') * 8 + this.getLevel('dk_s3r') * 8
   }
 
   // --- shared ---

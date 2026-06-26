@@ -52,15 +52,9 @@ export const CLASS_DEFS = {
     damageMultiplier: 1.25,
     attackSpeedBonus: 0,
     tenacityChance: 0,
-    abilityName: 'Army of the Dead',
-    abilityCooldown: 60000,
-    abilityDuration: 0,
     raisedDeadChance: 0.35,
-    maxSkeletons: 3,
-    skeletonDamageRatio: 0.3,
-    passive:
-      'Raise Dead — 35% chance on kill to summon a skeleton (max 3), each attacks for 30% of your damage every 2s',
-    active: 'Army of the Dead — immediately raise 3 skeletons (60s cooldown)',
+    passive: 'Raise Dead — 35% chance on kill to summon a skeleton (skill tree)',
+    active: 'Army of the Dead — immediately raise skeletons (skill tree)',
   },
 }
 
@@ -98,8 +92,15 @@ class ClassManager extends EventEmitter {
     // death knight
     this._skeletonCount = 0
     this._skeletonIntervals = []
+    this._dkBarrierHp = 0
+    this._dkBarrierUntil = 0
+    this._deathGripUntil = 0
+    this._deathGripLevel = 0
+    this._lichFormUntil = 0
+    this._lichFormLevel = 0
+    this._plagueUntil = 0
+    this._plagueLevel = 0
 
-    // warrior/DK single ability cooldown
     this._abilityCooldownEnd = 0
 
     // injected to avoid circular import
@@ -118,8 +119,6 @@ class ClassManager extends EventEmitter {
     gameManager.on('enemyKilled', () => {
       if (this.selectedClass === 'deathknight') {
         this.raiseDeadCheck()
-        const { chance, ms } = skillTreeManager.getSoulHarvestConfig()
-        if (ms > 0 && Math.random() < chance) this.reduceCooldown(ms)
       }
       if (this.selectedClass === 'rogue' && this._killingFrenzyUntil > Date.now()) {
         const lvl = this._killingFrenzyLevel
@@ -172,6 +171,14 @@ class ClassManager extends EventEmitter {
     this._killingFrenzyLevel = 0
     this._reaperUntil = 0
     this._reaperLevel = 0
+    this._dkBarrierHp = 0
+    this._dkBarrierUntil = 0
+    this._deathGripUntil = 0
+    this._deathGripLevel = 0
+    this._lichFormUntil = 0
+    this._lichFormLevel = 0
+    this._plagueUntil = 0
+    this._plagueLevel = 0
     this._abilityCooldownEnd = 0
   }
 
@@ -185,9 +192,7 @@ class ClassManager extends EventEmitter {
     return this._def?.hpBonus ?? 0
   }
   getDefenseBonus() {
-    const base = this._def?.defenseBonus ?? 0
-    const boneArmor = skillTreeManager.getBoneArmorBonusPerSkeleton() * this._skeletonCount
-    return base + boneArmor
+    return this._def?.defenseBonus ?? 0
   }
   getDamageMultiplier() {
     const base = this._def?.damageMultiplier ?? 1.0
@@ -195,7 +200,11 @@ class ClassManager extends EventEmitter {
       this._berserkerUntil > Date.now() && this._berserkerLevel > 0
         ? ([1.5, 1.75, 2.0][this._berserkerLevel - 1] ?? 1.5)
         : 1
-    return base * berserker
+    const lichForm =
+      this._lichFormUntil > Date.now() && this._lichFormLevel > 0
+        ? ([1.5, 1.75, 2.0][this._lichFormLevel - 1] ?? 1.5)
+        : 1
+    return base * berserker * lichForm
   }
   getAttackSpeedBonus() {
     const base = this._def?.attackSpeedBonus ?? 0
@@ -271,6 +280,7 @@ class ClassManager extends EventEmitter {
   getAbilityCooldownRemaining() {
     if (this.selectedClass === 'rogue') return this.getSkillCooldownRemaining('rogue_base')
     if (this.selectedClass === 'warrior') return this.getSkillCooldownRemaining('warrior_base')
+    if (this.selectedClass === 'deathknight') return this.getSkillCooldownRemaining('dk_base')
     return Math.max(0, this._abilityCooldownEnd - Date.now())
   }
 
@@ -294,12 +304,12 @@ class ClassManager extends EventEmitter {
       if (lvl === 0) return 0
       return SKILL_TREE['warrior_base'].cooldown(lvl) / speedManager.multiplier
     }
+    if (this.selectedClass === 'deathknight') {
+      const lvl = skillTreeManager.getLevel('dk_base')
+      if (lvl === 0) return 0
+      return SKILL_TREE['dk_base'].cooldown(lvl) / speedManager.multiplier
+    }
     return this.getEffectiveCooldown() / speedManager.multiplier
-  }
-
-  reduceCooldown(ms) {
-    const rem = this._abilityCooldownEnd - Date.now()
-    if (rem > 0) this._abilityCooldownEnd = Date.now() + Math.max(0, rem - ms)
   }
 
   rescaleSkillCooldowns(oldMult, newMult) {
@@ -321,6 +331,10 @@ class ClassManager extends EventEmitter {
     this._shieldUntil = scale(this._shieldUntil)
     this._warCryUntil = scale(this._warCryUntil)
     this._berserkerUntil = scale(this._berserkerUntil)
+    this._dkBarrierUntil = scale(this._dkBarrierUntil)
+    this._deathGripUntil = scale(this._deathGripUntil)
+    this._lichFormUntil = scale(this._lichFormUntil)
+    this._plagueUntil = scale(this._plagueUntil)
   }
 
   activateSkill(nodeId) {
@@ -355,6 +369,24 @@ class ClassManager extends EventEmitter {
       case 'warrior_s3r':
         this._activateIronWall(lvl)
         break
+      case 'dk_base':
+        this.raiseArmy(lvl)
+        break
+      case 'dk_s2l':
+        this._activateSoulDrain(lvl)
+        break
+      case 'dk_s2r':
+        this._activateBoneArmor(lvl)
+        break
+      case 'dk_s3l':
+        this._activateDeathGrip(lvl)
+        break
+      case 'dk_s3c':
+        this._activateLichForm(lvl)
+        break
+      case 'dk_s3r':
+        this._activatePlagueAura(lvl)
+        break
       case 'rogue_base':
         this._activateShadowstrike(lvl)
         break
@@ -377,14 +409,7 @@ class ClassManager extends EventEmitter {
   }
 
   activateAbility() {
-    if (!this.selectedClass || this.selectedClass === 'rogue' || this.selectedClass === 'warrior')
-      return false
-    if (this.getAbilityCooldownRemaining() > 0) return false
-    this._abilityCooldownEnd = Date.now() + this.getEffectiveCooldown() / speedManager.multiplier
-    if (this.selectedClass === 'deathknight') this.raiseArmy()
-    this.emit('classChanged')
-    this.emit('abilityActivated', this.selectedClass)
-    return true
+    return false
   }
 
   _activateShield(lvl) {
@@ -453,6 +478,16 @@ class ClassManager extends EventEmitter {
   isSkillActive(nodeId) {
     const now = Date.now()
     switch (nodeId) {
+      case 'dk_base':
+        return this._skeletonCount > 0
+      case 'dk_s2r':
+        return this._dkBarrierHp > 0 && now < this._dkBarrierUntil
+      case 'dk_s3l':
+        return this._deathGripUntil > now
+      case 'dk_s3c':
+        return this._lichFormUntil > now
+      case 'dk_s3r':
+        return this._plagueUntil > now
       case 'warrior_base':
         return this.isShieldActive
       case 'warrior_s2l':
@@ -486,10 +521,27 @@ class ClassManager extends EventEmitter {
   }
 
   consumeBarrier(dmg) {
+    // DK bone armor checked first
+    if (this._dkBarrierHp > 0 && Date.now() < this._dkBarrierUntil) {
+      const absorbed = Math.min(dmg, this._dkBarrierHp)
+      this._dkBarrierHp -= absorbed
+      return dmg - absorbed
+    }
+    // rogue shadow barrier
     if (this._barrierHp <= 0 || Date.now() > this._barrierUntil) return dmg
     const absorbed = Math.min(dmg, this._barrierHp)
     this._barrierHp -= absorbed
     return dmg - absorbed
+  }
+
+  getDKLifestealBonus() {
+    if (this._deathGripUntil <= Date.now() || this._deathGripLevel === 0) return 0
+    return [0.2, 0.35, 0.5][this._deathGripLevel - 1] ?? 0.2
+  }
+
+  getPlagueAuraMult() {
+    if (this._plagueUntil <= Date.now() || this._plagueLevel === 0) return 1
+    return 1 + ([0.6, 1.0, 1.5][this._plagueLevel - 1] ?? 0.6)
   }
 
   getShieldReflectRatio() {
@@ -499,21 +551,49 @@ class ClassManager extends EventEmitter {
   // --- skeleton mechanics ---
 
   _getMaxSkeletons() {
-    return (
-      CLASS_DEFS.deathknight.maxSkeletons + skillTreeManager.getBonusRaisedDeadCap('deathknight')
-    )
+    const lvl = skillTreeManager.getLevel('dk_base')
+    return [3, 4, 5][lvl - 1] ?? 3
   }
 
   raiseDeadCheck() {
-    const def = CLASS_DEFS.deathknight
     if (this._skeletonCount >= this._getMaxSkeletons()) return
-    if (Math.random() < def.raisedDeadChance) this._raiseSkeleton()
+    if (Math.random() < CLASS_DEFS.deathknight.raisedDeadChance) this._raiseSkeleton()
   }
 
-  raiseArmy() {
+  raiseArmy(lvl) {
     this.clearSkeletons()
-    const max = this._getMaxSkeletons()
+    const max = lvl ? ([3, 4, 5][lvl - 1] ?? 3) : this._getMaxSkeletons()
     for (let i = 0; i < max; i++) this._raiseSkeleton()
+  }
+
+  _activateSoulDrain(lvl) {
+    if (!this._enemy || this._enemy.hp <= 0) return
+    const ratio = [0.15, 0.25, 0.4][lvl - 1] ?? 0.15
+    this._enemy.takeDamage(Math.max(1, Math.floor(this._enemy.hp * ratio)))
+  }
+
+  _activateBoneArmor(lvl) {
+    this._dkBarrierHp = [40, 80, 150][lvl - 1] ?? 40
+    const dur = ([8000, 10000, 12000][lvl - 1] ?? 8000) / speedManager.multiplier
+    this._dkBarrierUntil = Date.now() + dur
+  }
+
+  _activateDeathGrip(lvl) {
+    const dur = ([8000, 10000, 12000][lvl - 1] ?? 8000) / speedManager.multiplier
+    this._deathGripUntil = Date.now() + dur
+    this._deathGripLevel = lvl
+  }
+
+  _activateLichForm(lvl) {
+    const dur = ([8000, 10000, 12000][lvl - 1] ?? 8000) / speedManager.multiplier
+    this._lichFormUntil = Date.now() + dur
+    this._lichFormLevel = lvl
+  }
+
+  _activatePlagueAura(lvl) {
+    const dur = ([10000, 12000, 15000][lvl - 1] ?? 10000) / speedManager.multiplier
+    this._plagueUntil = Date.now() + dur
+    this._plagueLevel = lvl
   }
 
   _raiseSkeleton() {
@@ -525,10 +605,9 @@ class ClassManager extends EventEmitter {
         equipmentManager.attackBonus +
         tokenTreeManager.getAttackBonus() +
         heroLevelManager.getAttackBonus()
-      const ratio =
-        CLASS_DEFS.deathknight.skeletonDamageRatio *
-        (1 + skillTreeManager.getSkeletonDamageBonus('deathknight'))
-      const dmg = Math.max(1, Math.round(baseDmg * ratio))
+      const lvl = skillTreeManager.getLevel('dk_base')
+      const baseRatio = [0.3, 0.35, 0.4][lvl - 1] ?? 0.3
+      const dmg = Math.max(1, Math.round(baseDmg * baseRatio * this.getPlagueAuraMult()))
       this._enemy.takeDamage(dmg)
       this.emit('skeletonAttack', slotIndex)
     }, SKELETON_ATTACK_INTERVAL)

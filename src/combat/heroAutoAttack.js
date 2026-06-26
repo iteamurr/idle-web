@@ -67,7 +67,7 @@ class HeroAutoAttack extends EventEmitter {
     const dmg = Math.round(baseDmg * tokenTreeManager.getDamageMultiplier() * critMult * classMult)
     this._enemy.takeDamage(dmg)
 
-    const lifesteal = tokenTreeManager.getLifestealRatio()
+    const lifesteal = tokenTreeManager.getLifestealRatio() + classManager.getDKLifestealBonus()
     if (lifesteal > 0 && dmg > 0) hero.heal(Math.floor(dmg * lifesteal))
 
     this.emit('attack', dmg, critMult > 1.0)

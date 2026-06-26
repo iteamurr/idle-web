@@ -201,7 +201,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "combat_enemy",
-      "community": 8,
+      "community": 12,
       "norm_label": "enemy.js"
     },
     {
@@ -211,7 +211,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "combat_enemy_enemy_sprites",
-      "community": 8,
+      "community": 12,
       "norm_label": "enemy_sprites"
     },
     {
@@ -221,7 +221,7 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "combat_enemy_enemy_names",
-      "community": 8,
+      "community": 12,
       "norm_label": "enemy_names"
     },
     {
@@ -231,7 +231,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "combat_enemy_boss_sprites",
-      "community": 8,
+      "community": 12,
       "norm_label": "boss_sprites"
     },
     {
@@ -241,7 +241,7 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "combat_enemy_boss_names",
-      "community": 8,
+      "community": 12,
       "norm_label": "boss_names"
     },
     {
@@ -251,7 +251,7 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "combat_enemy_affixes",
-      "community": 8,
+      "community": 12,
       "norm_label": "affixes"
     },
     {
@@ -451,7 +451,7 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "combat_hero_hero",
-      "community": 8,
+      "community": 12,
       "norm_label": "hero"
     },
     {
@@ -461,7 +461,7 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "combat_hero_hero_constructor",
-      "community": 8,
+      "community": 12,
       "norm_label": ".constructor()"
     },
     {
@@ -471,7 +471,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "combat_hero_hero_recalculatemaxhp",
-      "community": 8,
+      "community": 12,
       "norm_label": ".recalculatemaxhp()"
     },
     {
@@ -481,7 +481,7 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "combat_hero_hero_takedamage",
-      "community": 8,
+      "community": 12,
       "norm_label": ".takedamage()"
     },
     {
@@ -491,7 +491,7 @@
       "source_location": "L49",
       "_origin": "ast",
       "id": "combat_hero_hero_heal",
-      "community": 8,
+      "community": 12,
       "norm_label": ".heal()"
     },
     {
@@ -501,7 +501,7 @@
       "source_location": "L54",
       "_origin": "ast",
       "id": "combat_hero_hero_restore",
-      "community": 8,
+      "community": 12,
       "norm_label": ".restore()"
     },
     {
@@ -511,7 +511,7 @@
       "source_location": "L59",
       "_origin": "ast",
       "id": "combat_hero_hero_die",
-      "community": 8,
+      "community": 12,
       "norm_label": ".die()"
     },
     {
@@ -521,7 +521,7 @@
       "source_location": "L65",
       "_origin": "ast",
       "id": "combat_hero_hero_startregentick",
-      "community": 8,
+      "community": 12,
       "norm_label": ".startregentick()"
     },
     {
@@ -541,7 +541,7 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "combat_heroautoattack_heroautoattack",
-      "community": 8,
+      "community": 12,
       "norm_label": "heroautoattack"
     },
     {
@@ -551,7 +551,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "combat_heroautoattack_heroautoattack_constructor",
-      "community": 8,
+      "community": 12,
       "norm_label": ".constructor()"
     },
     {
@@ -561,7 +561,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "combat_heroautoattack_heroautoattack_setenemy",
-      "community": 8,
+      "community": 12,
       "norm_label": ".setenemy()"
     },
     {
@@ -571,7 +571,7 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "combat_heroautoattack_heroautoattack_interval",
-      "community": 8,
+      "community": 12,
       "norm_label": "._interval()"
     },
     {
@@ -581,7 +581,7 @@
       "source_location": "L39",
       "_origin": "ast",
       "id": "combat_heroautoattack_heroautoattack_start",
-      "community": 8,
+      "community": 12,
       "norm_label": ".start()"
     },
     {
@@ -591,7 +591,7 @@
       "source_location": "L50",
       "_origin": "ast",
       "id": "combat_heroautoattack_heroautoattack_tick",
-      "community": 8,
+      "community": 12,
       "norm_label": "._tick()"
     },
     {
@@ -701,7 +701,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "core_balance",
-      "community": 8,
+      "community": 12,
       "norm_label": "balance.js"
     },
     {
@@ -711,7 +711,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "core_balance_balance",
-      "community": 8,
+      "community": 12,
       "norm_label": "balance"
     },
     {
@@ -738,7 +738,7 @@
       "label": "ClassManager",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L67",
+      "source_location": "L61",
       "_origin": "ast",
       "id": "core_classmanager_classmanager",
       "community": 5,
@@ -748,7 +748,7 @@
       "label": ".constructor()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L68",
+      "source_location": "L62",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_constructor",
       "community": 5,
@@ -758,7 +758,7 @@
       "label": ".setEnemy()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L109",
+      "source_location": "L110",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_setenemy",
       "community": 5,
@@ -768,7 +768,7 @@
       "label": ".setHero()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L113",
+      "source_location": "L114",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_sethero",
       "community": 5,
@@ -778,7 +778,7 @@
       "label": ".init()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L117",
+      "source_location": "L118",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_init",
       "community": 5,
@@ -788,7 +788,7 @@
       "label": ".selectClass()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L136",
+      "source_location": "L135",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_selectclass",
       "community": 5,
@@ -798,7 +798,7 @@
       "label": ".forceDeselect()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L145",
+      "source_location": "L144",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_forcedeselect",
       "community": 5,
@@ -808,7 +808,7 @@
       "label": "._reset()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L152",
+      "source_location": "L151",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_reset",
       "community": 5,
@@ -818,7 +818,7 @@
       "label": "._def()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L178",
+      "source_location": "L185",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_def",
       "community": 5,
@@ -828,7 +828,7 @@
       "label": ".getHpBonus()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L184",
+      "source_location": "L191",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_gethpbonus",
       "community": 5,
@@ -838,7 +838,7 @@
       "label": ".getDefenseBonus()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L187",
+      "source_location": "L194",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_getdefensebonus",
       "community": 5,
@@ -848,7 +848,7 @@
       "label": ".getDamageMultiplier()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L192",
+      "source_location": "L197",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_getdamagemultiplier",
       "community": 5,
@@ -858,7 +858,7 @@
       "label": ".getAttackSpeedBonus()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L200",
+      "source_location": "L209",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_getattackspeedbonus",
       "community": 5,
@@ -868,7 +868,7 @@
       "label": ".isShieldActive()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L209",
+      "source_location": "L218",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_isshieldactive",
       "community": 5,
@@ -878,7 +878,7 @@
       "label": ".checkShieldBlock()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L213",
+      "source_location": "L222",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_checkshieldblock",
       "community": 5,
@@ -888,7 +888,7 @@
       "label": ".checkTenacity()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L223",
+      "source_location": "L232",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_checktenacity",
       "community": 5,
@@ -898,7 +898,7 @@
       "label": ".rollCrit()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L228",
+      "source_location": "L237",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_rollcrit",
       "community": 5,
@@ -908,7 +908,7 @@
       "label": ".getSelectedClass()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L257",
+      "source_location": "L266",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_getselectedclass",
       "community": 5,
@@ -918,7 +918,7 @@
       "label": ".getSelectedClassDef()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L261",
+      "source_location": "L270",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_getselectedclassdef",
       "community": 5,
@@ -928,7 +928,7 @@
       "label": ".getSkillCooldownRemaining()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L267",
+      "source_location": "L276",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_getskillcooldownremaining",
       "community": 5,
@@ -938,7 +938,7 @@
       "label": ".getAbilityCooldownRemaining()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L271",
+      "source_location": "L280",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_getabilitycooldownremaining",
       "community": 5,
@@ -948,7 +948,7 @@
       "label": ".getEffectiveCooldown()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L277",
+      "source_location": "L287",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_geteffectivecooldown",
       "community": 5,
@@ -958,27 +958,17 @@
       "label": ".getRealCooldown()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L286",
+      "source_location": "L296",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_getrealcooldown",
       "community": 5,
       "norm_label": ".getrealcooldown()"
     },
     {
-      "label": ".reduceCooldown()",
-      "file_type": "code",
-      "source_file": "src/core/classManager.js",
-      "source_location": "L300",
-      "_origin": "ast",
-      "id": "core_classmanager_classmanager_reducecooldown",
-      "community": 5,
-      "norm_label": ".reducecooldown()"
-    },
-    {
       "label": ".rescaleSkillCooldowns()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L305",
+      "source_location": "L315",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_rescaleskillcooldowns",
       "community": 5,
@@ -988,7 +978,7 @@
       "label": ".activateSkill()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L326",
+      "source_location": "L340",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_activateskill",
       "community": 5,
@@ -998,7 +988,7 @@
       "label": "._fireSkillEffect()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L338",
+      "source_location": "L352",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_fireskilleffect",
       "community": 5,
@@ -1008,7 +998,7 @@
       "label": ".activateAbility()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L379",
+      "source_location": "L411",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_activateability",
       "community": 5,
@@ -1018,7 +1008,7 @@
       "label": "._activateShield()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L390",
+      "source_location": "L415",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_activateshield",
       "community": 5,
@@ -1028,7 +1018,7 @@
       "label": "._activateWarCry()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L395",
+      "source_location": "L420",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_activatewarcry",
       "community": 5,
@@ -1038,7 +1028,7 @@
       "label": "._activateShieldBash()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L401",
+      "source_location": "L426",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_activateshieldbash",
       "community": 5,
@@ -1048,7 +1038,7 @@
       "label": "._activateBerserker()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L406",
+      "source_location": "L431",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_activateberserker",
       "community": 5,
@@ -1058,7 +1048,7 @@
       "label": "._activateRallyingCry()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L412",
+      "source_location": "L437",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_activaterallyingcry",
       "community": 5,
@@ -1068,7 +1058,7 @@
       "label": "._activateIronWall()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L417",
+      "source_location": "L442",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_activateironwall",
       "community": 5,
@@ -1078,7 +1068,7 @@
       "label": "._activateShadowstrike()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L421",
+      "source_location": "L446",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_activateshadowstrike",
       "community": 5,
@@ -1088,7 +1078,7 @@
       "label": "._activateBattleFrenzy()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L426",
+      "source_location": "L451",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_activatebattlefrenzy",
       "community": 5,
@@ -1098,7 +1088,7 @@
       "label": "._activateMarkedForDeath()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L432",
+      "source_location": "L457",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_activatemarkedfordeath",
       "community": 5,
@@ -1108,7 +1098,7 @@
       "label": "._activateShadowBarrier()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L437",
+      "source_location": "L462",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_activateshadowbarrier",
       "community": 5,
@@ -1118,7 +1108,7 @@
       "label": "._activateKillingFrenzy()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L442",
+      "source_location": "L467",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_activatekillingfrenzy",
       "community": 5,
@@ -1128,7 +1118,7 @@
       "label": "._activateReapersTouch()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L447",
+      "source_location": "L472",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_activatereaperstouch",
       "community": 5,
@@ -1138,7 +1128,7 @@
       "label": ".isSkillActive()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L453",
+      "source_location": "L478",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_isskillactive",
       "community": 5,
@@ -1148,7 +1138,7 @@
       "label": ".getChargesFor()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L475",
+      "source_location": "L510",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_getchargesfor",
       "community": 5,
@@ -1158,7 +1148,7 @@
       "label": ".getBattleFrenzyMultiplier()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L483",
+      "source_location": "L518",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_getbattlefrenzymultiplier",
       "community": 5,
@@ -1168,17 +1158,37 @@
       "label": ".consumeBarrier()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L488",
+      "source_location": "L523",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_consumebarrier",
       "community": 5,
       "norm_label": ".consumebarrier()"
     },
     {
+      "label": ".getDKLifestealBonus()",
+      "file_type": "code",
+      "source_file": "src/core/classManager.js",
+      "source_location": "L537",
+      "_origin": "ast",
+      "id": "core_classmanager_classmanager_getdklifestealbonus",
+      "community": 5,
+      "norm_label": ".getdklifestealbonus()"
+    },
+    {
+      "label": ".getPlagueAuraMult()",
+      "file_type": "code",
+      "source_file": "src/core/classManager.js",
+      "source_location": "L542",
+      "_origin": "ast",
+      "id": "core_classmanager_classmanager_getplagueauramult",
+      "community": 5,
+      "norm_label": ".getplagueauramult()"
+    },
+    {
       "label": ".getShieldReflectRatio()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L495",
+      "source_location": "L547",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_getshieldreflectratio",
       "community": 5,
@@ -1188,7 +1198,7 @@
       "label": "._getMaxSkeletons()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L501",
+      "source_location": "L553",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_getmaxskeletons",
       "community": 5,
@@ -1198,7 +1208,7 @@
       "label": ".raiseDeadCheck()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L507",
+      "source_location": "L558",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_raisedeadcheck",
       "community": 5,
@@ -1208,17 +1218,67 @@
       "label": ".raiseArmy()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L513",
+      "source_location": "L563",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_raisearmy",
       "community": 5,
       "norm_label": ".raisearmy()"
     },
     {
+      "label": "._activateSoulDrain()",
+      "file_type": "code",
+      "source_file": "src/core/classManager.js",
+      "source_location": "L569",
+      "_origin": "ast",
+      "id": "core_classmanager_classmanager_activatesouldrain",
+      "community": 5,
+      "norm_label": "._activatesouldrain()"
+    },
+    {
+      "label": "._activateBoneArmor()",
+      "file_type": "code",
+      "source_file": "src/core/classManager.js",
+      "source_location": "L575",
+      "_origin": "ast",
+      "id": "core_classmanager_classmanager_activatebonearmor",
+      "community": 5,
+      "norm_label": "._activatebonearmor()"
+    },
+    {
+      "label": "._activateDeathGrip()",
+      "file_type": "code",
+      "source_file": "src/core/classManager.js",
+      "source_location": "L581",
+      "_origin": "ast",
+      "id": "core_classmanager_classmanager_activatedeathgrip",
+      "community": 5,
+      "norm_label": "._activatedeathgrip()"
+    },
+    {
+      "label": "._activateLichForm()",
+      "file_type": "code",
+      "source_file": "src/core/classManager.js",
+      "source_location": "L587",
+      "_origin": "ast",
+      "id": "core_classmanager_classmanager_activatelichform",
+      "community": 5,
+      "norm_label": "._activatelichform()"
+    },
+    {
+      "label": "._activatePlagueAura()",
+      "file_type": "code",
+      "source_file": "src/core/classManager.js",
+      "source_location": "L593",
+      "_origin": "ast",
+      "id": "core_classmanager_classmanager_activateplagueaura",
+      "community": 5,
+      "norm_label": "._activateplagueaura()"
+    },
+    {
       "label": "._raiseSkeleton()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L519",
+      "source_location": "L599",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_raiseskeleton",
       "community": 5,
@@ -1228,7 +1288,7 @@
       "label": ".clearSkeletons()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L540",
+      "source_location": "L619",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_clearskeletons",
       "community": 5,
@@ -1238,7 +1298,7 @@
       "label": ".getSerializableState()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L550",
+      "source_location": "L629",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_getserializablestate",
       "community": 5,
@@ -1248,7 +1308,7 @@
       "label": ".loadState()",
       "file_type": "code",
       "source_file": "src/core/classManager.js",
-      "source_location": "L554",
+      "source_location": "L633",
       "_origin": "ast",
       "id": "core_classmanager_classmanager_loadstate",
       "community": 5,
@@ -1858,7 +1918,7 @@
       "label": "SkillTreeManager",
       "file_type": "code",
       "source_file": "src/core/skillTreeManager.js",
-      "source_location": "L282",
+      "source_location": "L318",
       "_origin": "ast",
       "id": "core_skilltreemanager_skilltreemanager",
       "community": 11,
@@ -1868,7 +1928,7 @@
       "label": ".constructor()",
       "file_type": "code",
       "source_file": "src/core/skillTreeManager.js",
-      "source_location": "L283",
+      "source_location": "L319",
       "_origin": "ast",
       "id": "core_skilltreemanager_skilltreemanager_constructor",
       "community": 11,
@@ -1878,7 +1938,7 @@
       "label": ".getLevel()",
       "file_type": "code",
       "source_file": "src/core/skillTreeManager.js",
-      "source_location": "L288",
+      "source_location": "L324",
       "_origin": "ast",
       "id": "core_skilltreemanager_skilltreemanager_getlevel",
       "community": 11,
@@ -1888,7 +1948,7 @@
       "label": ".isPurchased()",
       "file_type": "code",
       "source_file": "src/core/skillTreeManager.js",
-      "source_location": "L291",
+      "source_location": "L327",
       "_origin": "ast",
       "id": "core_skilltreemanager_skilltreemanager_ispurchased",
       "community": 11,
@@ -1898,7 +1958,7 @@
       "label": ".isMaxed()",
       "file_type": "code",
       "source_file": "src/core/skillTreeManager.js",
-      "source_location": "L294",
+      "source_location": "L330",
       "_origin": "ast",
       "id": "core_skilltreemanager_skilltreemanager_ismaxed",
       "community": 11,
@@ -1908,7 +1968,7 @@
       "label": ".getCost()",
       "file_type": "code",
       "source_file": "src/core/skillTreeManager.js",
-      "source_location": "L297",
+      "source_location": "L333",
       "_origin": "ast",
       "id": "core_skilltreemanager_skilltreemanager_getcost",
       "community": 11,
@@ -1918,7 +1978,7 @@
       "label": ".prereqsMet()",
       "file_type": "code",
       "source_file": "src/core/skillTreeManager.js",
-      "source_location": "L301",
+      "source_location": "L337",
       "_origin": "ast",
       "id": "core_skilltreemanager_skilltreemanager_prereqsmet",
       "community": 11,
@@ -1928,7 +1988,7 @@
       "label": ".canBuy()",
       "file_type": "code",
       "source_file": "src/core/skillTreeManager.js",
-      "source_location": "L305",
+      "source_location": "L341",
       "_origin": "ast",
       "id": "core_skilltreemanager_skilltreemanager_canbuy",
       "community": 11,
@@ -1938,7 +1998,7 @@
       "label": ".buy()",
       "file_type": "code",
       "source_file": "src/core/skillTreeManager.js",
-      "source_location": "L312",
+      "source_location": "L348",
       "_origin": "ast",
       "id": "core_skilltreemanager_skilltreemanager_buy",
       "community": 11,
@@ -1948,77 +2008,27 @@
       "label": ".autoInitBase()",
       "file_type": "code",
       "source_file": "src/core/skillTreeManager.js",
-      "source_location": "L320",
+      "source_location": "L356",
       "_origin": "ast",
       "id": "core_skilltreemanager_skilltreemanager_autoinitbase",
       "community": 11,
       "norm_label": ".autoinitbase()"
     },
     {
-      "label": ".getCooldownReduction()",
-      "file_type": "code",
-      "source_file": "src/core/skillTreeManager.js",
-      "source_location": "L327",
-      "_origin": "ast",
-      "id": "core_skilltreemanager_skilltreemanager_getcooldownreduction",
-      "community": 11,
-      "norm_label": ".getcooldownreduction()"
-    },
-    {
       "label": ".getWarriorReflectRatio()",
       "file_type": "code",
       "source_file": "src/core/skillTreeManager.js",
-      "source_location": "L334",
+      "source_location": "L361",
       "_origin": "ast",
       "id": "core_skilltreemanager_skilltreemanager_getwarriorreflectratio",
       "community": 11,
       "norm_label": ".getwarriorreflectratio()"
     },
     {
-      "label": ".getSkeletonDamageBonus()",
-      "file_type": "code",
-      "source_file": "src/core/skillTreeManager.js",
-      "source_location": "L340",
-      "_origin": "ast",
-      "id": "core_skilltreemanager_skilltreemanager_getskeletondamagebonus",
-      "community": 11,
-      "norm_label": ".getskeletondamagebonus()"
-    },
-    {
-      "label": ".getBonusRaisedDeadCap()",
-      "file_type": "code",
-      "source_file": "src/core/skillTreeManager.js",
-      "source_location": "L345",
-      "_origin": "ast",
-      "id": "core_skilltreemanager_skilltreemanager_getbonusraiseddeadcap",
-      "community": 11,
-      "norm_label": ".getbonusraiseddeadcap()"
-    },
-    {
-      "label": ".getSoulHarvestConfig()",
-      "file_type": "code",
-      "source_file": "src/core/skillTreeManager.js",
-      "source_location": "L350",
-      "_origin": "ast",
-      "id": "core_skilltreemanager_skilltreemanager_getsoulharvestconfig",
-      "community": 11,
-      "norm_label": ".getsoulharvestconfig()"
-    },
-    {
-      "label": ".getBoneArmorBonusPerSkeleton()",
-      "file_type": "code",
-      "source_file": "src/core/skillTreeManager.js",
-      "source_location": "L356",
-      "_origin": "ast",
-      "id": "core_skilltreemanager_skilltreemanager_getbonearmorbonusperskeleton",
-      "community": 11,
-      "norm_label": ".getbonearmorbonusperskeleton()"
-    },
-    {
       "label": ".nodesForClass()",
       "file_type": "code",
       "source_file": "src/core/skillTreeManager.js",
-      "source_location": "L362",
+      "source_location": "L367",
       "_origin": "ast",
       "id": "core_skilltreemanager_skilltreemanager_nodesforclass",
       "community": 11,
@@ -2028,7 +2038,7 @@
       "label": ".getSerializableState()",
       "file_type": "code",
       "source_file": "src/core/skillTreeManager.js",
-      "source_location": "L366",
+      "source_location": "L371",
       "_origin": "ast",
       "id": "core_skilltreemanager_skilltreemanager_getserializablestate",
       "community": 11,
@@ -2038,7 +2048,7 @@
       "label": ".loadState()",
       "file_type": "code",
       "source_file": "src/core/skillTreeManager.js",
-      "source_location": "L370",
+      "source_location": "L375",
       "_origin": "ast",
       "id": "core_skilltreemanager_skilltreemanager_loadstate",
       "community": 11,
@@ -2081,7 +2091,7 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "core_tokentreemanager_token_tree",
-      "community": 6,
+      "community": 9,
       "norm_label": "token_tree"
     },
     {
@@ -2311,7 +2321,7 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "core_upgrademanager_upgrades",
-      "community": 12,
+      "community": 16,
       "norm_label": "upgrades"
     },
     {
@@ -2321,7 +2331,7 @@
       "source_location": "L56",
       "_origin": "ast",
       "id": "core_upgrademanager_upgrademanager",
-      "community": 12,
+      "community": 16,
       "norm_label": "upgrademanager"
     },
     {
@@ -2331,7 +2341,7 @@
       "source_location": "L57",
       "_origin": "ast",
       "id": "core_upgrademanager_upgrademanager_constructor",
-      "community": 12,
+      "community": 16,
       "norm_label": ".constructor()"
     },
     {
@@ -2341,7 +2351,7 @@
       "source_location": "L63",
       "_origin": "ast",
       "id": "core_upgrademanager_upgrademanager_getlevel",
-      "community": 12,
+      "community": 16,
       "norm_label": ".getlevel()"
     },
     {
@@ -2351,7 +2361,7 @@
       "source_location": "L67",
       "_origin": "ast",
       "id": "core_upgrademanager_upgrademanager_geteffect",
-      "community": 12,
+      "community": 16,
       "norm_label": ".geteffect()"
     },
     {
@@ -2361,7 +2371,7 @@
       "source_location": "L71",
       "_origin": "ast",
       "id": "core_upgrademanager_upgrademanager_getcost",
-      "community": 12,
+      "community": 16,
       "norm_label": ".getcost()"
     },
     {
@@ -2371,7 +2381,7 @@
       "source_location": "L78",
       "_origin": "ast",
       "id": "core_upgrademanager_upgrademanager_canbuy",
-      "community": 12,
+      "community": 16,
       "norm_label": ".canbuy()"
     },
     {
@@ -2381,7 +2391,7 @@
       "source_location": "L82",
       "_origin": "ast",
       "id": "core_upgrademanager_upgrademanager_buy",
-      "community": 12,
+      "community": 16,
       "norm_label": ".buy()"
     },
     {
@@ -2391,7 +2401,7 @@
       "source_location": "L91",
       "_origin": "ast",
       "id": "core_upgrademanager_upgrademanager_gettotalessencespent",
-      "community": 12,
+      "community": 16,
       "norm_label": ".gettotalessencespent()"
     },
     {
@@ -2401,7 +2411,7 @@
       "source_location": "L100",
       "_origin": "ast",
       "id": "core_upgrademanager_upgrademanager_getserializablestate",
-      "community": 12,
+      "community": 16,
       "norm_label": ".getserializablestate()"
     },
     {
@@ -2411,7 +2421,7 @@
       "source_location": "L104",
       "_origin": "ast",
       "id": "core_upgrademanager_upgrademanager_loadstate",
-      "community": 12,
+      "community": 16,
       "norm_label": ".loadstate()"
     },
     {
@@ -2461,7 +2471,7 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "items_equipmentmanager_equipmentmanager",
-      "community": 12,
+      "community": 2,
       "norm_label": "equipmentmanager"
     },
     {
@@ -2471,7 +2481,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "items_equipmentmanager_equipmentmanager_constructor",
-      "community": 12,
+      "community": 2,
       "norm_label": ".constructor()"
     },
     {
@@ -2481,7 +2491,7 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "items_equipmentmanager_equipmentmanager_setclassmanager",
-      "community": 12,
+      "community": 2,
       "norm_label": ".setclassmanager()"
     },
     {
@@ -2491,7 +2501,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "items_equipmentmanager_equipmentmanager_countarmortype",
-      "community": 12,
+      "community": 2,
       "norm_label": ".countarmortype()"
     },
     {
@@ -2501,7 +2511,7 @@
       "source_location": "L36",
       "_origin": "ast",
       "id": "items_equipmentmanager_equipmentmanager_issetcomplete",
-      "community": 12,
+      "community": 2,
       "norm_label": ".issetcomplete()"
     },
     {
@@ -2511,7 +2521,7 @@
       "source_location": "L40",
       "_origin": "ast",
       "id": "items_equipmentmanager_equipmentmanager_getslot",
-      "community": 12,
+      "community": 2,
       "norm_label": ".getslot()"
     },
     {
@@ -2521,7 +2531,7 @@
       "source_location": "L44",
       "_origin": "ast",
       "id": "items_equipmentmanager_equipmentmanager_equip",
-      "community": 12,
+      "community": 2,
       "norm_label": ".equip()"
     },
     {
@@ -2531,7 +2541,7 @@
       "source_location": "L49",
       "_origin": "ast",
       "id": "items_equipmentmanager_equipmentmanager_clearall",
-      "community": 12,
+      "community": 2,
       "norm_label": ".clearall()"
     },
     {
@@ -2541,7 +2551,7 @@
       "source_location": "L54",
       "_origin": "ast",
       "id": "items_equipmentmanager_equipmentmanager_getserializablestate",
-      "community": 12,
+      "community": 2,
       "norm_label": ".getserializablestate()"
     },
     {
@@ -2551,7 +2561,7 @@
       "source_location": "L58",
       "_origin": "ast",
       "id": "items_equipmentmanager_equipmentmanager_loadstate",
-      "community": 12,
+      "community": 2,
       "norm_label": ".loadstate()"
     },
     {
@@ -2561,7 +2571,7 @@
       "source_location": "L66",
       "_origin": "ast",
       "id": "items_equipmentmanager_equipmentmanager_recalculatebonuses",
-      "community": 12,
+      "community": 2,
       "norm_label": ".recalculatebonuses()"
     },
     {
@@ -2601,7 +2611,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "items_itembox",
-      "community": 12,
+      "community": 2,
       "norm_label": "itembox.js"
     },
     {
@@ -2911,7 +2921,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "quests_questmanager",
-      "community": 12,
+      "community": 2,
       "norm_label": "questmanager.js"
     },
     {
@@ -3101,7 +3111,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "ui_ascendbutton",
-      "community": 8,
+      "community": 12,
       "norm_label": "ascendbutton.js"
     },
     {
@@ -3201,7 +3211,7 @@
       "source_location": "L61",
       "_origin": "ast",
       "id": "ui_autoforge_autoforge_forge",
-      "community": 2,
+      "community": 7,
       "norm_label": "._forge()"
     },
     {
@@ -3371,7 +3381,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "ui_combatdisplay",
-      "community": 8,
+      "community": 12,
       "norm_label": "combatdisplay.js"
     },
     {
@@ -3381,7 +3391,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "ui_combatdisplay_anim",
-      "community": 8,
+      "community": 12,
       "norm_label": "_anim()"
     },
     {
@@ -3461,7 +3471,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "ui_essencepanel",
-      "community": 12,
+      "community": 16,
       "norm_label": "essencepanel.js"
     },
     {
@@ -3471,7 +3481,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "ui_essencepanel_render",
-      "community": 12,
+      "community": 16,
       "norm_label": "render()"
     },
     {
@@ -3481,7 +3491,7 @@
       "source_location": "L68",
       "_origin": "ast",
       "id": "ui_essencepanel_initessencepanel",
-      "community": 12,
+      "community": 16,
       "norm_label": "initessencepanel()"
     },
     {
@@ -3785,10 +3795,20 @@
       "norm_label": "rogue_ids"
     },
     {
+      "label": "DK_IDS",
+      "file_type": "code",
+      "source_file": "src/ui/groundPanel.js",
+      "source_location": "L9",
+      "_origin": "ast",
+      "id": "ui_groundpanel_dk_ids",
+      "community": 12,
+      "norm_label": "dk_ids"
+    },
+    {
       "label": "makeSvgRing()",
       "file_type": "code",
       "source_file": "src/ui/groundPanel.js",
-      "source_location": "L10",
+      "source_location": "L11",
       "_origin": "ast",
       "id": "ui_groundpanel_makesvgring",
       "community": 12,
@@ -3798,7 +3818,7 @@
       "label": "initSkillBar()",
       "file_type": "code",
       "source_file": "src/ui/groundPanel.js",
-      "source_location": "L55",
+      "source_location": "L56",
       "_origin": "ast",
       "id": "ui_groundpanel_initskillbar",
       "community": 12,
@@ -4011,7 +4031,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "ui_lockpicksdisplay",
-      "community": 2,
+      "community": 8,
       "norm_label": "lockpicksdisplay.js"
     },
     {
@@ -4021,7 +4041,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "ui_lockpicksdisplay_isautoopen",
-      "community": 2,
+      "community": 8,
       "norm_label": "isautoopen()"
     },
     {
@@ -4031,7 +4051,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "ui_lockpicksdisplay_initlockpicksdisplay",
-      "community": 2,
+      "community": 8,
       "norm_label": "initlockpicksdisplay()"
     },
     {
@@ -4311,7 +4331,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "ui_tokentreepanel",
-      "community": 6,
+      "community": 9,
       "norm_label": "tokentreepanel.js"
     },
     {
@@ -4321,7 +4341,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "ui_tokentreepanel_chain_names",
-      "community": 6,
+      "community": 9,
       "norm_label": "chain_names"
     },
     {
@@ -4331,7 +4351,7 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "ui_tokentreepanel_nodecenter",
-      "community": 6,
+      "community": 9,
       "norm_label": "nodecenter()"
     },
     {
@@ -4341,7 +4361,7 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "ui_tokentreepanel_buildsvglines",
-      "community": 6,
+      "community": 9,
       "norm_label": "buildsvglines()"
     },
     {
@@ -4351,7 +4371,7 @@
       "source_location": "L48",
       "_origin": "ast",
       "id": "ui_tokentreepanel_nodestate",
-      "community": 6,
+      "community": 9,
       "norm_label": "nodestate()"
     },
     {
@@ -4361,7 +4381,7 @@
       "source_location": "L56",
       "_origin": "ast",
       "id": "ui_tokentreepanel_short_labels",
-      "community": 6,
+      "community": 9,
       "norm_label": "short_labels"
     },
     {
@@ -4371,7 +4391,7 @@
       "source_location": "L69",
       "_origin": "ast",
       "id": "ui_tokentreepanel_rendernode",
-      "community": 6,
+      "community": 9,
       "norm_label": "rendernode()"
     },
     {
@@ -4381,7 +4401,7 @@
       "source_location": "L114",
       "_origin": "ast",
       "id": "ui_tokentreepanel_inittokentreepanel",
-      "community": 6,
+      "community": 9,
       "norm_label": "inittokentreepanel()"
     },
     {
@@ -4421,7 +4441,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "ui_upgradeshop",
-      "community": 12,
+      "community": 16,
       "norm_label": "upgradeshop.js"
     },
     {
@@ -4431,7 +4451,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "ui_upgradeshop_render",
-      "community": 12,
+      "community": 16,
       "norm_label": "render()"
     },
     {
@@ -4441,7 +4461,7 @@
       "source_location": "L61",
       "_origin": "ast",
       "id": "ui_upgradeshop_initupgradeshop",
-      "community": 12,
+      "community": 16,
       "norm_label": "initupgradeshop()"
     },
     {
@@ -4451,7 +4471,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "ui_wavedisplay",
-      "community": 8,
+      "community": 12,
       "norm_label": "wavedisplay.js"
     },
     {
@@ -5473,7 +5493,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 6,
+      "community": 9,
       "norm_label": "render (tokentreepanel)",
       "id": "ui_tokentreepanel_render"
     },
@@ -9535,6 +9555,26 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "src/core/classManager.js",
+      "source_location": "L575",
+      "weight": 1.0,
+      "source": "core_classmanager_classmanager",
+      "target": "core_classmanager_classmanager_activatebonearmor",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/core/classManager.js",
+      "source_location": "L581",
+      "weight": 1.0,
+      "source": "core_classmanager_classmanager",
+      "target": "core_classmanager_classmanager_activatedeathgrip",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/core/classManager.js",
       "source_location": "L427",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -9555,11 +9595,31 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "src/core/classManager.js",
+      "source_location": "L587",
+      "weight": 1.0,
+      "source": "core_classmanager_classmanager",
+      "target": "core_classmanager_classmanager_activatelichform",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/core/classManager.js",
       "source_location": "L374",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "core_classmanager_classmanager",
       "target": "core_classmanager_classmanager_activatemarkedfordeath"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/core/classManager.js",
+      "source_location": "L593",
+      "weight": 1.0,
+      "source": "core_classmanager_classmanager",
+      "target": "core_classmanager_classmanager_activateplagueaura",
+      "confidence_score": 1.0
     },
     {
       "relation": "method",
@@ -9630,6 +9690,16 @@
       "confidence_score": 1.0,
       "source": "core_classmanager_classmanager",
       "target": "core_classmanager_classmanager_activateskill"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/core/classManager.js",
+      "source_location": "L569",
+      "weight": 1.0,
+      "source": "core_classmanager_classmanager",
+      "target": "core_classmanager_classmanager_activatesouldrain",
+      "confidence_score": 1.0
     },
     {
       "relation": "method",
@@ -9785,6 +9855,16 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "src/core/classManager.js",
+      "source_location": "L537",
+      "weight": 1.0,
+      "source": "core_classmanager_classmanager",
+      "target": "core_classmanager_classmanager_getdklifestealbonus",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/core/classManager.js",
       "source_location": "L190",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -9810,6 +9890,16 @@
       "confidence_score": 1.0,
       "source": "core_classmanager_classmanager",
       "target": "core_classmanager_classmanager_getmaxskeletons"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/core/classManager.js",
+      "source_location": "L542",
+      "weight": 1.0,
+      "source": "core_classmanager_classmanager",
+      "target": "core_classmanager_classmanager_getplagueauramult",
+      "confidence_score": 1.0
     },
     {
       "relation": "method",
@@ -9940,16 +10030,6 @@
       "confidence_score": 1.0,
       "source": "core_classmanager_classmanager",
       "target": "core_classmanager_classmanager_raiseskeleton"
-    },
-    {
-      "relation": "method",
-      "confidence": "EXTRACTED",
-      "source_file": "src/core/classManager.js",
-      "source_location": "L272",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "core_classmanager_classmanager",
-      "target": "core_classmanager_classmanager_reducecooldown"
     },
     {
       "relation": "method",
@@ -10192,6 +10272,28 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/core/classManager.js",
+      "source_location": "L379",
+      "weight": 1.0,
+      "source": "core_classmanager_classmanager_fireskilleffect",
+      "target": "core_classmanager_classmanager_activatebonearmor",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/core/classManager.js",
+      "source_location": "L382",
+      "weight": 1.0,
+      "source": "core_classmanager_classmanager_fireskilleffect",
+      "target": "core_classmanager_classmanager_activatedeathgrip",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/core/classManager.js",
       "source_location": "L359",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -10214,11 +10316,33 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/core/classManager.js",
+      "source_location": "L385",
+      "weight": 1.0,
+      "source": "core_classmanager_classmanager_fireskilleffect",
+      "target": "core_classmanager_classmanager_activatelichform",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/core/classManager.js",
       "source_location": "L316",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "core_classmanager_classmanager_fireskilleffect",
       "target": "core_classmanager_classmanager_activatemarkedfordeath"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/core/classManager.js",
+      "source_location": "L388",
+      "weight": 1.0,
+      "source": "core_classmanager_classmanager_fireskilleffect",
+      "target": "core_classmanager_classmanager_activateplagueaura",
+      "confidence_score": 1.0
     },
     {
       "relation": "calls",
@@ -10291,11 +10415,33 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/core/classManager.js",
+      "source_location": "L376",
+      "weight": 1.0,
+      "source": "core_classmanager_classmanager_fireskilleffect",
+      "target": "core_classmanager_classmanager_activatesouldrain",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/core/classManager.js",
       "source_location": "L347",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "core_classmanager_classmanager_fireskilleffect",
       "target": "core_classmanager_classmanager_activatewarcry"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/core/classManager.js",
+      "source_location": "L373",
+      "weight": 1.0,
+      "source": "core_classmanager_classmanager_fireskilleffect",
+      "target": "core_classmanager_classmanager_raisearmy",
+      "confidence_score": 1.0
     },
     {
       "relation": "calls",
@@ -12353,36 +12499,6 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "src/core/skillTreeManager.js",
-      "source_location": "L333",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "core_skilltreemanager_skilltreemanager",
-      "target": "core_skilltreemanager_skilltreemanager_getbonearmorbonusperskeleton"
-    },
-    {
-      "relation": "method",
-      "confidence": "EXTRACTED",
-      "source_file": "src/core/skillTreeManager.js",
-      "source_location": "L182",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "core_skilltreemanager_skilltreemanager",
-      "target": "core_skilltreemanager_skilltreemanager_getbonusraiseddeadcap"
-    },
-    {
-      "relation": "method",
-      "confidence": "EXTRACTED",
-      "source_file": "src/core/skillTreeManager.js",
-      "source_location": "L151",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "core_skilltreemanager_skilltreemanager",
-      "target": "core_skilltreemanager_skilltreemanager_getcooldownreduction"
-    },
-    {
-      "relation": "method",
-      "confidence": "EXTRACTED",
-      "source_file": "src/core/skillTreeManager.js",
       "source_location": "L127",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -12408,26 +12524,6 @@
       "confidence_score": 1.0,
       "source": "core_skilltreemanager_skilltreemanager",
       "target": "core_skilltreemanager_skilltreemanager_getserializablestate"
-    },
-    {
-      "relation": "method",
-      "confidence": "EXTRACTED",
-      "source_file": "src/core/skillTreeManager.js",
-      "source_location": "L177",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "core_skilltreemanager_skilltreemanager",
-      "target": "core_skilltreemanager_skilltreemanager_getskeletondamagebonus"
-    },
-    {
-      "relation": "method",
-      "confidence": "EXTRACTED",
-      "source_file": "src/core/skillTreeManager.js",
-      "source_location": "L327",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "core_skilltreemanager_skilltreemanager",
-      "target": "core_skilltreemanager_skilltreemanager_getsoulharvestconfig"
     },
     {
       "relation": "method",
@@ -12538,65 +12634,10 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/core/skillTreeManager.js",
-      "source_location": "L334",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "core_skilltreemanager_skilltreemanager_getbonearmorbonusperskeleton",
-      "target": "core_skilltreemanager_skilltreemanager_getlevel"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/core/skillTreeManager.js",
-      "source_location": "L184",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "core_skilltreemanager_skilltreemanager_getbonusraiseddeadcap",
-      "target": "core_skilltreemanager_skilltreemanager_getlevel"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/core/skillTreeManager.js",
-      "source_location": "L154",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "core_skilltreemanager_skilltreemanager_getcooldownreduction",
-      "target": "core_skilltreemanager_skilltreemanager_getlevel"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/core/skillTreeManager.js",
       "source_location": "L128",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "core_skilltreemanager_skilltreemanager_getcost",
-      "target": "core_skilltreemanager_skilltreemanager_getlevel"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/core/skillTreeManager.js",
-      "source_location": "L179",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "core_skilltreemanager_skilltreemanager_getskeletondamagebonus",
-      "target": "core_skilltreemanager_skilltreemanager_getlevel"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/core/skillTreeManager.js",
-      "source_location": "L328",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "core_skilltreemanager_skilltreemanager_getsoulharvestconfig",
       "target": "core_skilltreemanager_skilltreemanager_getlevel"
     },
     {
@@ -17064,6 +17105,16 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/ui/groundPanel.js",
+      "source_location": "L9",
+      "weight": 1.0,
+      "source": "ui_groundpanel",
+      "target": "ui_groundpanel_dk_ids",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/ui/groundPanel.js",
       "source_location": "L6",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -20471,5 +20522,5 @@
       "source_file": ".claude/CLAUDE.md"
     }
   ],
-  "built_at_commit": "d1aee7a54e0f676c2f1dc93781dc98e3e5cf3bae"
+  "built_at_commit": "9063b635c76f5267ccba6dfaba2729e57f6c47d6"
 }

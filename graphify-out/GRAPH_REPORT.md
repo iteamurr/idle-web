@@ -1,16 +1,16 @@
 # Graph Report - idle-web  (2026-06-26)
 
 ## Corpus Check
-- 72 files · ~29,031 words
+- 72 files · ~29,420 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 707 nodes · 1293 edges · 60 communities (27 shown, 33 thin omitted)
+- 709 nodes · 1296 edges · 61 communities (28 shown, 33 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 10 edges (avg confidence: 0.6)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `d1aee7a5`
+- Built from commit: `9063b635`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -31,6 +31,7 @@
 - [[_COMMUNITY_Community 13|Community 13]]
 - [[_COMMUNITY_Community 14|Community 14]]
 - [[_COMMUNITY_Community 15|Community 15]]
+- [[_COMMUNITY_Community 16|Community 16]]
 - [[_COMMUNITY_Community 18|Community 18]]
 - [[_COMMUNITY_Community 20|Community 20]]
 - [[_COMMUNITY_Community 23|Community 23]]
@@ -70,14 +71,14 @@
 - [[_COMMUNITY_Community 65|Community 65]]
 
 ## God Nodes (most connected - your core abstractions)
-1. `GameManager` - 62 edges
-2. `ClassManager` - 60 edges
+1. `ClassManager` - 66 edges
+2. `GameManager` - 62 edges
 3. `TokenTreeManager` - 29 edges
 4. `Enemy` - 27 edges
 5. `EquipmentManager` - 24 edges
-6. `SkillTreeManager` - 23 edges
-7. `UpgradeManager` - 19 edges
-8. `HeroLevelManager` - 18 edges
+6. `UpgradeManager` - 19 edges
+7. `HeroLevelManager` - 18 edges
+8. `SkillTreeManager` - 18 edges
 9. `QuestManager` - 17 edges
 10. `Hero` - 16 edges
 
@@ -88,9 +89,9 @@
   src/ui/tutorialOverlay.js → src/ui/anvilButton.js
 - `initTutorial()` --references--> `initAscendButton()`  [INFERRED]
   src/ui/tutorialOverlay.js → src/ui/ascendButton.js
-- `initLockpicksDisplay()` --calls--> `bind()`  [EXTRACTED]
-  src/ui/lockpicksDisplay.js → src/ui/bind.js
 - `load()` --calls--> `seedPrng()`  [EXTRACTED]
+  src/core/saveManager.js → src/core/prng.js
+- `snapshot()` --calls--> `getPrngSeed()`  [EXTRACTED]
   src/core/saveManager.js → src/core/prng.js
 
 ## Import Cycles
@@ -103,7 +104,7 @@
 - **Phone Frame UI Components** — index_html_combat_area, index_html_tab_system, index_html_forge_bar, index_html_ability_bar, index_html_lp_sidebar [EXTRACTED 1.00]
 - **Core Game Design Decisions** — claude_md_prestige_system, claude_md_max_wave_decoupling, claude_md_currency_persistence, claude_md_balance_table, claude_md_singleton_pattern [EXTRACTED 1.00]
 
-## Communities (60 total, 33 thin omitted)
+## Communities (61 total, 33 thin omitted)
 
 ### Community 0 - "Forge & Ascend UI"
 Cohesion: 0.06
@@ -114,24 +115,24 @@ Cohesion: 0.07
 Nodes (47): initAdminPanel(), AFFIXES (enemy modifiers), initAnvilButton(), CLASS_ARMOR_TYPE, CLASS_DEFS (warrior/rogue/deathknight), ClassManager, ClassManager._raiseSkeleton(), classManager (singleton) (+39 more)
 
 ### Community 2 - "Item Box & Slot Locking"
-Cohesion: 0.07
-Nodes (28): LockpickGame, prng(), forgeRandom(), shouldDiscard(), ItemBox, ARMOR_SLOTS, ARMOR_TYPES, generate() (+20 more)
+Cohesion: 0.06
+Nodes (27): LockpickGame, prng(), EquipmentManager, forgeRandom(), shouldDiscard(), ItemBox, ARMOR_SLOTS, ARMOR_TYPES (+19 more)
 
 ### Community 4 - "Enchantment & Icons"
 Cohesion: 0.09
 Nodes (20): Slot Lock Pattern, applyEnchantment(), ENCHANTMENTS, itemIcons, ForgeState, enchEffect(), initGearInfoPanel(), openGearInfoPopup() (+12 more)
 
-### Community 6 - "Token Tree"
-Cohesion: 0.11
-Nodes (10): TOKEN_TREE, TokenTreeManager, buildSVGLines(), CHAIN_NAMES, initTokenTreePanel(), nodeCenter(), nodeState(), render (tokenTreePanel) (+2 more)
-
 ### Community 8 - "Enemy Combat"
-Cohesion: 0.05
-Nodes (34): AFFIXES, BOSS_NAMES, BOSS_SPRITES, ENEMY_NAMES, ENEMY_SPRITES, Hero, HeroAutoAttack, BALANCE (+26 more)
+Cohesion: 0.09
+Nodes (28): tabs, initAdminPanel(), initAnvilButton(), initAscendButton(), bind(), initBossChallengeButton(), initCombatDisplay(), initCombatEffects() (+20 more)
+
+### Community 9 - "Quest System"
+Cohesion: 0.13
+Nodes (10): TOKEN_TREE, QuestManager, buildSVGLines(), CHAIN_NAMES, initTokenTreePanel(), nodeCenter(), nodeState(), render (tokenTreePanel) (+2 more)
 
 ### Community 12 - "Community 12"
 Cohesion: 0.05
-Nodes (21): CLASS_DEFS, EventEmitter, HeroLevelManager, getPrngSeed(), seedPrng(), load(), save(), saveManager (+13 more)
+Nodes (26): AFFIXES, BOSS_NAMES, BOSS_SPRITES, ENEMY_NAMES, ENEMY_SPRITES, Hero, HeroAutoAttack, BALANCE (+18 more)
 
 ### Community 14 - "Community 14"
 Cohesion: 0.06
@@ -140,6 +141,10 @@ Nodes (34): Graphify Add URL / Watch Folder, AST Structural Extraction, Graphify
 ### Community 15 - "Community 15"
 Cohesion: 0.14
 Nodes (14): index.html (Main Game Entry), Ability Bar UI, Admin Panel UI, Class Visual Sprites (Warrior/Rogue/DK), Combat Area DOM, Forge Bar UI, Lockpick Sidebar UI, src/main.js Module Entry (+6 more)
+
+### Community 16 - "Community 16"
+Cohesion: 0.17
+Nodes (3): UpgradeManager, UPGRADES, initEssencePanel()
 
 ### Community 18 - "Community 18"
 Cohesion: 0.18
@@ -186,7 +191,7 @@ Cohesion: 0.50
 Nodes (3): For --cluster-only, For --update (incremental re-extraction), graphify reference: incremental update and cluster-only
 
 ## Knowledge Gaps
-- **105 isolated node(s):** `name`, `version`, `type`, `lint`, `lint:fix` (+100 more)
+- **106 isolated node(s):** `name`, `version`, `type`, `lint`, `lint:fix` (+101 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **33 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -194,16 +199,16 @@ Nodes (3): For --cluster-only, For --update (incremental re-extraction), graphif
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `ClassManager` connect `Class Manager & Abilities` to `Enemy Combat`, `Community 12`?**
-  _High betweenness centrality (0.083) - this node is a cross-community bridge._
-- **Why does `GameManager` connect `Game Manager Core` to `Item Box & Slot Locking`, `Enchantment & Icons`, `Token Tree`, `Enemy Combat`, `Community 12`?**
+  _High betweenness centrality (0.091) - this node is a cross-community bridge._
+- **Why does `GameManager` connect `Game Manager Core` to `Item Box & Slot Locking`, `Enchantment & Icons`, `Enemy Combat`, `Quest System`, `Community 12`, `Community 16`?**
   _High betweenness centrality (0.057) - this node is a cross-community bridge._
-- **Why does `TokenTreeManager` connect `Token Tree` to `Enemy Combat`, `Community 12`?**
+- **Why does `TokenTreeManager` connect `Token Tree` to `Enemy Combat`, `Quest System`, `Community 12`?**
   _High betweenness centrality (0.034) - this node is a cross-community bridge._
 - **What connects `name`, `version`, `type` to the rest of the system?**
-  _107 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _108 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Forge & Ascend UI` be split into smaller, more focused modules?**
   _Cohesion score 0.056866303690260134 - nodes in this community are weakly interconnected._
 - **Should `Class & Item System` be split into smaller, more focused modules?**
   _Cohesion score 0.07482993197278912 - nodes in this community are weakly interconnected._
 - **Should `Item Box & Slot Locking` be split into smaller, more focused modules?**
-  _Cohesion score 0.06502732240437159 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05879917184265011 - nodes in this community are weakly interconnected._

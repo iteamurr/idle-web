@@ -6,6 +6,7 @@ const CIRC = 75.4
 const NS = 'http://www.w3.org/2000/svg'
 const WARRIOR_IDS = Object.keys(SKILL_TREE).filter((id) => SKILL_TREE[id].class === 'warrior')
 const ROGUE_IDS = Object.keys(SKILL_TREE).filter((id) => SKILL_TREE[id].class === 'rogue')
+const DK_IDS = Object.keys(SKILL_TREE).filter((id) => SKILL_TREE[id].class === 'deathknight')
 
 function makeSvgRing(icon, label) {
   const svg = document.createElementNS(NS, 'svg')
@@ -68,7 +69,14 @@ export function initSkillBar() {
     const cls = classManager.getSelectedClass()
     if (!cls) return
 
-    const multiIds = cls === 'warrior' ? WARRIOR_IDS : cls === 'rogue' ? ROGUE_IDS : null
+    const multiIds =
+      cls === 'warrior'
+        ? WARRIOR_IDS
+        : cls === 'rogue'
+          ? ROGUE_IDS
+          : cls === 'deathknight'
+            ? DK_IDS
+            : null
     if (multiIds) {
       const purchased = multiIds.filter((id) => skillTreeManager.getLevel(id) > 0)
       for (const id of purchased) {
@@ -165,7 +173,7 @@ export function initSkillBar() {
   classManager.on('classChanged', rebuildIfNeeded)
   skillTreeManager.on('treeChanged', () => {
     const cls = classManager.getSelectedClass()
-    if (cls === 'rogue' || cls === 'warrior') buildRings()
+    if (cls === 'rogue' || cls === 'warrior' || cls === 'deathknight') buildRings()
   })
 
   buildRings()
