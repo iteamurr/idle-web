@@ -34,8 +34,10 @@ import { gameManager } from './core/gameManager.js'
 import { classManager } from './core/classManager.js'
 import { equipmentManager } from './items/equipmentManager.js'
 import { CLASS_ARMOR_TYPE } from './items/itemData.js'
-import { initClassesPanel, initAbilityBar } from './ui/classesPanel.js'
+import { initClassesPanel } from './ui/classesPanel.js'
 import { initCombatEffects } from './ui/combatEffects.js'
+import { initSkillBar } from './ui/groundPanel.js'
+import { initSkillTreePanel } from './ui/skillTreePanel.js'
 
 // load save before any UI init so UI reads correct state
 saveManager.load()
@@ -76,7 +78,8 @@ initAdminPanel()
 initLockpickPanel()
 initMapPanel()
 initClassesPanel()
-initAbilityBar()
+initSkillBar()
+initSkillTreePanel()
 initCombatEffects()
 
 // equip intent wired here so newItemPanel has no write dependency on equipmentManager

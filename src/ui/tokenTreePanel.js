@@ -87,9 +87,9 @@ function renderNode(id, node) {
 
   const badge =
     state === 'maxed'
-      ? '<span class="node-check">✓</span>'
+      ? '<span class="node-cost">✓</span>'
       : state === 'quest-locked'
-        ? '<span class="node-check">🔒</span>'
+        ? '<span class="node-cost">🔒</span>'
         : `<span class="node-cost">${tokenTreeManager.getCost(id)}</span>`
 
   // filled dots = current level, empty dots = remaining levels
@@ -168,17 +168,13 @@ export function initTokenTreePanel() {
           descLine = node.desc(nextLevel)
         }
 
-        const costSpan = state !== 'maxed' ? `${tokenTreeManager.getCost(id)}🪙` : ''
+        const costSpan = state !== 'maxed' ? `Cost: ${tokenTreeManager.getCost(id)} 🪙` : ''
         infoEl.querySelector('.tree-info-name').innerHTML =
           `<span><span class="info-meta">${level}/${node.maxLevel} · </span>${node.label}</span><span class="info-meta">${costSpan}</span>`
         infoEl.querySelector('.tree-info-desc').textContent = descLine
       })
 
-      el.addEventListener('mouseleave', () => {
-        if (!infoEl) return
-        infoEl.querySelector('.tree-info-name').innerHTML = ''
-        infoEl.querySelector('.tree-info-desc').textContent = ''
-      })
+      el.addEventListener('mouseleave', () => {})
 
       if (el.dataset.node) {
         el.addEventListener('click', () => tokenTreeManager.buy(id))

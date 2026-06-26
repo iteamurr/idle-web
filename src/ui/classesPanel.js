@@ -57,61 +57,6 @@ export function initClassesPanel() {
   render()
 }
 
-export function initAbilityBar() {
-  const bar = document.getElementById('abilityBar')
-  const btn = document.getElementById('abilityBtn')
-  const cdEl = document.getElementById('abilityCooldown')
-  const skEl = document.getElementById('skeletonCount')
-  if (!bar || !btn) return
-
-  function update() {
-    const cls = classManager.selectedClass
-    if (!cls) {
-      bar.style.display = 'none'
-      return
-    }
-    bar.style.display = 'flex'
-
-    const def = CLASS_DEFS[cls]
-    const rem = classManager.getAbilityCooldownRemaining()
-
-    btn.textContent = def.abilityName
-    btn.disabled = rem > 0
-
-    // class-specific button color + shield active state
-    const isShield = cls === 'warrior' && classManager.isShieldActive
-    btn.className = 'ability-btn ' + cls + (isShield ? ' shield-active' : '')
-
-    // cooldown text
-    if (cdEl) cdEl.textContent = rem > 0 ? `${Math.ceil(rem / 1000)}s` : ''
-
-    // shadowstrike charges
-    if (cls === 'rogue' && classManager._shadowstrikeCharges > 0) {
-      if (cdEl)
-        cdEl.textContent = `${classManager._shadowstrikeCharges} charge${classManager._shadowstrikeCharges > 1 ? 's' : ''}`
-    }
-
-    // skeleton counter
-    if (skEl) {
-      if (cls === 'deathknight') {
-        skEl.style.display = 'inline-flex'
-        skEl.textContent = `💀 ${classManager._skeletonCount} / ${CLASS_DEFS.deathknight.maxSkeletons}`
-      } else {
-        skEl.style.display = 'none'
-      }
-    }
-  }
-
-  btn.addEventListener('click', () => {
-    classManager.activateAbility()
-    update()
-  })
-
-  classManager.on('classChanged', update)
-  setInterval(update, 250)
-  update()
-}
-
 function _buildStats(def) {
   const parts = []
   if (def.hpBonus > 0) parts.push(`<span class="cstat pos">+${def.hpBonus} Max HP</span>`)

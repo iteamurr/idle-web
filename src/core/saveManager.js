@@ -4,6 +4,7 @@ import { equipmentManager } from '../items/equipmentManager.js'
 import { questManager } from '../quests/questManager.js'
 import { upgradeManager } from './upgradeManager.js'
 import { tokenTreeManager } from './tokenTreeManager.js'
+import { skillTreeManager } from './skillTreeManager.js'
 import { heroLevelManager } from './heroLevelManager.js'
 import { classManager } from './classManager.js'
 
@@ -28,6 +29,7 @@ function snapshot() {
     quests: questManager.getSerializableState(),
     upgrades: upgradeManager.getSerializableState(),
     tokenTree: tokenTreeManager.getSerializableState(),
+    skillTree: skillTreeManager.getSerializableState(),
     heroLevel: heroLevelManager.getSerializableState(),
     classData: classManager.getSerializableState(),
   }
@@ -85,6 +87,10 @@ function load() {
       classManager.loadState(data.classData)
     }
 
+    if (data.skillTree) {
+      skillTreeManager.loadState(data.skillTree)
+    }
+
     if (data.tokenTree) {
       tokenTreeManager.loadState(data.tokenTree)
     } else if (data.tokenShop) {
@@ -107,6 +113,7 @@ function startAutoSave() {
   questManager.on('questUpdated', scheduleSave)
   upgradeManager.on('upgradesChanged', scheduleSave)
   tokenTreeManager.on('treeChanged', scheduleSave)
+  skillTreeManager.on('treeChanged', scheduleSave)
   gameManager.on('tokensChanged', scheduleSave)
   gameManager.on('heroLevelChanged', scheduleSave)
   classManager.on('classChanged', scheduleSave)

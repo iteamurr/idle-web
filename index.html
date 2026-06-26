@@ -105,13 +105,17 @@
     <div class="dagger-sprite" id="dagger0" style="display:none">🗡</div>
     <div class="dagger-sprite" id="dagger1" style="display:none">🗡</div>
     <div class="dagger-sprite" id="dagger2" style="display:none">🗡</div>
+
   </div>
 
-  <!-- ABILITY BAR -->
-  <div class="ability-bar" id="abilityBar">
-    <button class="ability-btn" id="abilityBtn"></button>
-    <span class="skeleton-count" id="skeletonCount"></span>
-    <span class="ability-cooldown" id="abilityCooldown"></span>
+  <!-- SKILL BAR -->
+  <div class="skill-bar" id="skillBar" style="display:none">
+    <svg class="cooldown-ring" viewBox="0 0 32 32" width="32" height="32">
+      <circle class="ring-bg" cx="16" cy="16" r="12"/>
+      <circle class="ring-fill" cx="16" cy="16" r="12" id="ringFill"/>
+      <text class="ring-icon" x="16" y="16" id="ringIcon"></text>
+    </svg>
+    <button class="skill-plus-btn" id="skillPlusBtn" title="Skill upgrades">+</button>
   </div>
 
   <!-- ACTION BAR -->
@@ -317,6 +321,11 @@
   <div class="enemy-info-panel" id="enemyInfoPanel"></div>
   <div class="token-panel" id="tokenPanel"></div>
   <div class="essence-panel" id="essencePanel"></div>
+</div>
+
+<!-- SKILL TREE SIDEBAR (to the right of rp-sidebar) -->
+<div class="skill-tree-sidebar">
+  <div class="skill-tree-panel" id="skillTreePanel"></div>
 </div>
 
 </div><!-- end game-wrap -->

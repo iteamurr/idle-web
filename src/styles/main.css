@@ -137,7 +137,7 @@ body {
 /* ─── COMBAT AREA ─── */
 .combat-area {
   background: linear-gradient(180deg, #7a9e55 0%, #6a8e45 60%, #8b7055 100%);
-  height: 180px;
+  height: 195px;
   position: relative;
   border-bottom: 3px solid var(--brown-darkest);
   overflow: hidden;
@@ -171,7 +171,7 @@ body {
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(180deg, rgba(120, 170, 80, 0.3) 0%, transparent 60%);
+  background: linear-gradient(180deg, rgba(120, 170, 80, 0.3) 0%, transparent 85%);
 }
 
 /* fighters */
@@ -657,72 +657,93 @@ body {
   display: block;
 }
 
-/* ─── ABILITY BAR ─── */
-.ability-bar {
+/* ─── SKILL BAR (floats inside .combat-ground strip, 44px tall) ─── */
+.skill-bar {
   display: none;
   align-items: center;
   gap: 6px;
-  padding: 4px 8px;
+  padding: 6px 12px;
   background: var(--brown-dark);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.3);
+  border-bottom: 2px solid var(--brown-darkest);
 }
-.ability-btn {
-  flex: 1;
-  background: linear-gradient(135deg, #3a2a5e, #5a3a8e);
-  border: 1px solid #7a5aae;
-  border-radius: 4px;
-  color: var(--cream);
-  font-family: inherit;
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 0.5px;
-  padding: 5px 8px;
-  cursor: pointer;
-  transition:
-    opacity 0.15s,
-    background 0.15s;
-
-  &:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
-  }
-
-  &.warrior {
-    background: linear-gradient(135deg, #4a0808, #7a1515);
-    border-color: #aa2222;
-  }
-  &.rogue {
-    background: linear-gradient(135deg, #08380a, #156618);
-    border-color: #22aa33;
-  }
-  &.shield-active {
-    background: linear-gradient(135deg, #1a4a8e, #3a6abe);
-    border-color: #6a9aee;
-    animation: shield-pulse 0.8s ease-in-out infinite;
-  }
+.cooldown-ring {
+  display: block;
+  transform: rotate(-90deg);
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.6));
 }
-@keyframes shield-pulse {
+.ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.15);
+  stroke-width: 2.5;
+}
+.ring-fill {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 75.4;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.25s linear;
+}
+.ring-fill.ring-shield-active {
+  stroke: #6a9aee;
+  animation: ring-shield-pulse 0.8s ease-in-out infinite;
+}
+@keyframes ring-shield-pulse {
   0%,
   100% {
-    box-shadow: 0 0 6px rgba(100, 160, 255, 0.4);
+    filter: drop-shadow(0 0 2px rgba(100, 160, 255, 0.5));
   }
   50% {
-    box-shadow: 0 0 14px rgba(100, 160, 255, 0.9);
+    filter: drop-shadow(0 0 6px rgba(100, 160, 255, 0.9));
   }
 }
-.ability-cooldown {
-  font-size: 10px;
-  color: var(--brown-pale);
-  min-width: 32px;
-  text-align: right;
+.ring-icon {
+  fill: var(--cream);
+  font-size: 11px;
+  text-anchor: middle;
+  dominant-baseline: central;
+  transform: rotate(90deg);
+  transform-origin: 16px 16px;
 }
-.skeleton-count {
-  display: none;
-  font-size: 10px;
-  color: #aaddaa;
-  padding: 2px 6px;
-  background: rgba(0, 0, 0, 0.3);
-  border-radius: 4px;
+.skill-plus-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid var(--brown-mid);
+  background: rgba(0, 0, 0, 0.45);
+  color: var(--brown-pale);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    color 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+}
+
+/* ─── SKILL TREE SIDEBAR ─── */
+.skill-tree-sidebar {
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 0;
+  z-index: 200;
+}
+.skill-tree-sidebar.rp-open {
+  left: calc(100% + 12px + 220px + 8px);
+}
+.tree-no-class {
+  font-size: 9px;
+  color: var(--brown-pale);
+  text-align: center;
+  padding: 8px 0;
 }
 
 /* ─── TABS ─── */
@@ -2253,7 +2274,8 @@ body {
 .token-panel,
 .essence-panel,
 .gear-info-panel,
-.enemy-info-panel {
+.enemy-info-panel,
+.skill-tree-panel {
   display: none;
   flex-direction: column;
   background: rgba(20, 10, 5, 0.95);
