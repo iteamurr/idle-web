@@ -322,7 +322,7 @@ class SkillTreeManager extends EventEmitter {
     if (id && this.getLevel(id) === 0) this._levels.set(id, 1)
   }
 
-  // --- warrior ---
+  // --- death knight ---
 
   getCooldownReduction(cls) {
     if (cls === 'deathknight') {

@@ -70,8 +70,7 @@ class ClassManager extends EventEmitter {
     this.selectedClass = null
 
     // warrior
-    this._shieldActive = false
-    this._shieldTimer = null
+    this._shieldUntil = 0
     this._warCryUntil = 0
     this._warCryLevel = 0
     this._bashCharges = 0
@@ -152,11 +151,7 @@ class ClassManager extends EventEmitter {
 
   _reset() {
     this.clearSkeletons()
-    this._shieldActive = false
-    if (this._shieldTimer) {
-      clearTimeout(this._shieldTimer)
-      this._shieldTimer = null
-    }
+    this._shieldUntil = 0
     this._warCryUntil = 0
     this._warCryLevel = 0
     this._bashCharges = 0
@@ -212,7 +207,7 @@ class ClassManager extends EventEmitter {
   // --- combat hooks ---
 
   get isShieldActive() {
-    return this._shieldActive
+    return Date.now() < this._shieldUntil
   }
 
   checkShieldBlock() {
@@ -275,6 +270,7 @@ class ClassManager extends EventEmitter {
 
   getAbilityCooldownRemaining() {
     if (this.selectedClass === 'rogue') return this.getSkillCooldownRemaining('rogue_base')
+    if (this.selectedClass === 'warrior') return this.getSkillCooldownRemaining('warrior_base')
     return Math.max(0, this._abilityCooldownEnd - Date.now())
   }
 
@@ -322,6 +318,7 @@ class ClassManager extends EventEmitter {
     this._barrierUntil = scale(this._barrierUntil)
     this._killingFrenzyUntil = scale(this._killingFrenzyUntil)
     this._reaperUntil = scale(this._reaperUntil)
+    this._shieldUntil = scale(this._shieldUntil)
     this._warCryUntil = scale(this._warCryUntil)
     this._berserkerUntil = scale(this._berserkerUntil)
   }
@@ -384,22 +381,15 @@ class ClassManager extends EventEmitter {
       return false
     if (this.getAbilityCooldownRemaining() > 0) return false
     this._abilityCooldownEnd = Date.now() + this.getEffectiveCooldown() / speedManager.multiplier
-    if (this.selectedClass === 'warrior') this._activateShield()
-    else if (this.selectedClass === 'deathknight') this.raiseArmy()
+    if (this.selectedClass === 'deathknight') this.raiseArmy()
     this.emit('classChanged')
     this.emit('abilityActivated', this.selectedClass)
     return true
   }
 
   _activateShield(lvl) {
-    this._shieldActive = true
-    if (this._shieldTimer) clearTimeout(this._shieldTimer)
     const dur = ([5000, 7000, 10000][lvl - 1] ?? 5000) / speedManager.multiplier
-    this._shieldTimer = setTimeout(() => {
-      this._shieldActive = false
-      this._shieldTimer = null
-      this.emit('classChanged')
-    }, dur)
+    this._shieldUntil = Date.now() + dur
   }
 
   _activateWarCry(lvl) {
@@ -409,8 +399,8 @@ class ClassManager extends EventEmitter {
   }
 
   _activateShieldBash(lvl) {
-    this._bashCharges = [2, 3, 4][lvl - 1]
-    this._bashMult = [3, 3, 4][lvl - 1]
+    this._bashCharges = [2, 3, 4][lvl - 1] ?? 2
+    this._bashMult = [3, 3, 4][lvl - 1] ?? 3
   }
 
   _activateBerserker(lvl) {
@@ -425,7 +415,7 @@ class ClassManager extends EventEmitter {
   }
 
   _activateIronWall(lvl) {
-    this._ironWallCharges = [2, 3, 5][lvl - 1]
+    this._ironWallCharges = [2, 3, 5][lvl - 1] ?? 2
   }
 
   _activateShadowstrike(lvl) {
@@ -464,7 +454,7 @@ class ClassManager extends EventEmitter {
     const now = Date.now()
     switch (nodeId) {
       case 'warrior_base':
-        return this._shieldActive
+        return this.isShieldActive
       case 'warrior_s2l':
         return this._warCryUntil > now
       case 'warrior_s3l':
