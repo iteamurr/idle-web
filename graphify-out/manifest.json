@@ -85,8 +85,8 @@
     "semantic_hash": ""
   },
   "src/ui/adminPanel.js": {
-    "mtime": 1782496474.0603547,
-    "ast_hash": "261ae6f0aa6ffb71e0d7da1562801412",
+    "mtime": 1782496590.8032029,
+    "ast_hash": "eda5306d6de16f1da1e351caf154a6cd",
     "semantic_hash": ""
   },
   "src/ui/anvilButton.js": {
@@ -250,8 +250,8 @@
     "semantic_hash": "79f6c06d1b86fee792c909837f6fc9ee"
   },
   "index.html": {
-    "mtime": 1782496463.2330048,
-    "ast_hash": "fef06d3e61a0862cf8fb58e870280026",
+    "mtime": 1782496580.714391,
+    "ast_hash": "f34873e3587b80b8f76554f898b92c79",
     "semantic_hash": ""
   },
   "src/ui/heroStats.js": {
