@@ -150,6 +150,7 @@ class ClassManager extends EventEmitter {
 
   _reset() {
     this.clearSkeletons()
+    clearTimeout(this._shieldExpireTimer)
     this._shieldUntil = 0
     this._warCryUntil = 0
     this._warCryLevel = 0
@@ -329,6 +330,10 @@ class ClassManager extends EventEmitter {
     this._killingFrenzyUntil = scale(this._killingFrenzyUntil)
     this._reaperUntil = scale(this._reaperUntil)
     this._shieldUntil = scale(this._shieldUntil)
+    if (this._shieldUntil > now) {
+      clearTimeout(this._shieldExpireTimer)
+      this._shieldExpireTimer = setTimeout(() => this.emit('classChanged'), this._shieldUntil - now)
+    }
     this._warCryUntil = scale(this._warCryUntil)
     this._berserkerUntil = scale(this._berserkerUntil)
     this._dkBarrierUntil = scale(this._dkBarrierUntil)
@@ -414,7 +419,9 @@ class ClassManager extends EventEmitter {
 
   _activateShield(lvl) {
     const dur = ([5000, 7000, 10000][lvl - 1] ?? 5000) / speedManager.multiplier
+    clearTimeout(this._shieldExpireTimer)
     this._shieldUntil = Date.now() + dur
+    this._shieldExpireTimer = setTimeout(() => this.emit('classChanged'), dur)
   }
 
   _activateWarCry(lvl) {
