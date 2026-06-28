@@ -165,7 +165,7 @@ class Enemy extends EventEmitter {
       gameManager.fireEnemyKilled(reward)
       heroLevelManager.addXp(reward)
       gameManager.nextWave()
-      gameManager.addScrapsFromKill(reward)
+      gameManager.addScraps(reward)
       hero.restore()
       this._spawnNext()
     } else if (this.isChest) {
@@ -178,8 +178,8 @@ class Enemy extends EventEmitter {
       const reward = 1 + Math.floor((farmWave - 1) / 5)
       gameManager.fireEnemyKilled(reward)
       heroLevelManager.addXp(reward)
-      gameManager.addScrapsFromKill(reward)
-      if (Math.random() < 0.05) gameManager.addLockpicks(1)
+      gameManager.addScraps(reward)
+      if (gameManager.ascensions >= 3 && Math.random() < 0.05) gameManager.addLockpicks(1)
       hero.restore()
       this.spawnForWave(farmWave)
     } else {
@@ -188,9 +188,9 @@ class Enemy extends EventEmitter {
       const reward = baseReward + eliteBonus
       gameManager.fireEnemyKilled(reward)
       heroLevelManager.addXp(reward)
-      const spawnChest = Math.random() < 0.15
-      gameManager.addScrapsFromKill(reward)
-      if (Math.random() < 0.05) gameManager.addLockpicks(1)
+      const spawnChest = gameManager.ascensions >= 3 && Math.random() < 0.15
+      gameManager.addScraps(reward)
+      if (gameManager.ascensions >= 3 && Math.random() < 0.05) gameManager.addLockpicks(1)
       hero.restore()
       if (spawnChest) {
         this.spawnChest(gameManager.wave)

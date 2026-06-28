@@ -1,6 +1,7 @@
 import { gameManager } from '../core/gameManager.js'
 import { hero } from '../combat/hero.js'
 import { enemy } from '../combat/enemy.js'
+import { BALANCE } from '../core/balance.js'
 
 export function initAscendButton() {
   const btn = document.getElementById('ascendBtn')
@@ -20,7 +21,7 @@ export function initAscendButton() {
   function updateEssence(essence) {
     if (essenceCount) essenceCount.textContent = gameManager.ascensions
     if (essenceTop) essenceTop.textContent = essence
-    const pct = Math.round(essence * 10)
+    const pct = Math.round(gameManager.ascensions * BALANCE.ESSENCE_SCRAP_BONUS * 100)
     if (essenceBonus) essenceBonus.textContent = `+${pct}% scrap bonus per run`
   }
 

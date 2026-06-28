@@ -38,6 +38,7 @@ import { initClassesPanel } from './ui/classesPanel.js'
 import { initCombatEffects } from './ui/combatEffects.js'
 import { initSkillBar } from './ui/groundPanel.js'
 import { initSkillTreePanel } from './ui/skillTreePanel.js'
+import { initJourneyPanel } from './ui/journeyPanel.js'
 
 // load save before any UI init so UI reads correct state
 saveManager.load()
@@ -81,6 +82,7 @@ initMapPanel()
 initClassesPanel()
 initSkillBar()
 initSkillTreePanel()
+initJourneyPanel()
 initCombatEffects()
 
 // equip intent wired here so newItemPanel has no write dependency on equipmentManager

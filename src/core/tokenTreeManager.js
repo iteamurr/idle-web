@@ -206,8 +206,8 @@ class TokenTreeManager extends EventEmitter {
   getCritBonus() {
     return this.getLevel('critEdge') * 3
   }
-  getLegacyMultiplierBonus(essence) {
-    return this.getLevel('legacy') * essence * 0.03
+  getLegacyMultiplierBonus(ascensions) {
+    return this.getLevel('legacy') * ascensions * 0.03
   }
 
   getSerializableState() {

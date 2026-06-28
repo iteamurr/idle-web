@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="src/styles/main.css">
 
 </head>
-<body>
+<body class="enchants-locked classes-locked lockpicks-locked prestige-locked">
 
 
 <!-- ADMIN PANEL -->
@@ -60,8 +60,8 @@
     <div class="currency-chip"><span class="icon">⚙</span> <span id="scrapsTopCount">0</span></div>
     <div class="wave-chip" id="waveChip">Wave 1</div>
     <div class="top-bar-right">
-      <div class="currency-chip chip-clickable" id="tokenChip"><span class="icon">🪙</span> <span id="tokensTopCount">0</span></div>
-      <div class="currency-chip chip-clickable" id="essenceChip"><span class="icon">✨</span> <span id="essenceTopCount">0</span></div>
+      <div class="currency-chip chip-clickable" id="tokenChip" style="display:none"><span class="icon">🪙</span> <span id="tokensTopCount">0</span></div>
+      <div class="currency-chip chip-clickable" id="essenceChip" style="display:none"><span class="icon">✨</span> <span id="essenceTopCount">0</span></div>
     </div>
   </div>
 
@@ -134,14 +134,14 @@
     <button class="tab-btn active" id="tabBtnGear" data-tab="gear">
       <span class="tab-icon">⚔</span>Gear
     </button>
-    <button class="tab-btn" data-tab="quests">
+    <button class="tab-btn" data-tab="quests" style="display:none">
       <span class="tab-icon">📋</span>Quests
       <span class="tab-badge" id="questBadge">!</span>
     </button>
     <button class="tab-btn" data-tab="hero">
       <span class="tab-icon">🧔</span>Hero
     </button>
-    <button class="tab-btn" data-tab="classes">
+    <button class="tab-btn" data-tab="classes" style="display:none">
       <span class="tab-icon">🎭</span>Class
     </button>
   </div>
@@ -225,7 +225,7 @@
         </div>
       </div>
 
-      <div class="hero-section">
+      <div class="hero-section" id="prestigeSection">
         <div class="hero-section-label">Prestige</div>
         <div class="essence-box">
           <span class="essence-icon">✨</span>
@@ -291,8 +291,8 @@
   </div>
 </div>
 
-<!-- LOCKPICK SIDEBAR -->
-<div class="lp-sidebar">
+<!-- LOCKPICK EXTRA SIDEBAR (further left) -->
+<div class="lp-extra">
   <div class="lp-hud" id="lpHud">
     <div class="lp-hud-row">
       <span style="font-size:16px">📌</span>
@@ -308,7 +308,14 @@
     <button class="lp-turn-btn" id="lpTurnBtn">Turn Lock</button>
     <div class="lp-hint" id="lpHint">Click the lock to position your pick</div>
   </div>
-  <!-- MAP -->
+</div>
+
+<!-- LEFT SIDEBAR (journey + map) -->
+<div class="lp-sidebar">
+  <div class="journey-panel" id="journeyPanel">
+    <div class="journey-header">Your Journey</div>
+    <div class="milestone-goal" id="journeyNextGoal" style="display:none"></div>
+  </div>
   <div class="map-panel" id="mapPanel"></div>
 </div>
 

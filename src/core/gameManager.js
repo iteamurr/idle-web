@@ -35,8 +35,8 @@ class GameManager extends EventEmitter {
   get scrapMultiplier() {
     return (
       1 +
-      this.essence * BALANCE.ESSENCE_SCRAP_BONUS +
-      tokenTreeManager.getLegacyMultiplierBonus(this.essence)
+      this.ascensions * BALANCE.ESSENCE_SCRAP_BONUS +
+      tokenTreeManager.getLegacyMultiplierBonus(this.ascensions)
     )
   }
 
@@ -44,10 +44,6 @@ class GameManager extends EventEmitter {
     const amount = Math.floor(n * this.scrapMultiplier)
     this.scraps = Math.min(this.maxScraps, this.scraps + amount)
     this.emit('scrapsChanged', this.scraps)
-  }
-
-  addScrapsFromKill(n) {
-    this.addScraps(n)
   }
 
   spendScrap() {
@@ -112,10 +108,6 @@ class GameManager extends EventEmitter {
     this.emit('tokensChanged', this.tokens)
   }
 
-  fireTokensChanged() {
-    this.emit('tokensChanged', this.tokens)
-  }
-
   consumeLuckyForge() {
     if (this.luckyForgeCharges <= 0) return false
     this.luckyForgeCharges--
@@ -154,6 +146,7 @@ class GameManager extends EventEmitter {
     this.scraps = 0
     this.lockpicks = 0
     equipmentManager.clearAll()
+    this.emit('prestige')
     this.emit('essenceChanged', this.essence)
     this.emit('waveChanged', this.wave)
     this.emit('scrapsChanged', this.scraps)
