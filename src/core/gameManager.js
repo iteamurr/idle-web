@@ -1,5 +1,4 @@
 import { equipmentManager } from '../items/equipmentManager.js'
-import { upgradeManager } from './upgradeManager.js'
 import { tokenTreeManager } from './tokenTreeManager.js'
 import { EventEmitter } from './eventEmitter.js'
 import { BALANCE } from './balance.js'
@@ -141,7 +140,7 @@ class GameManager extends EventEmitter {
     this.exitFarmMode()
     this.essence++
     this.ascensions++
-    this.wave = 1 + upgradeManager.getEffect('startWave')
+    this.wave = 1
     this.maxWave = this.wave
     this.scraps = 0
     this.lockpicks = 0

@@ -104,19 +104,19 @@ const ITEM_NAMES = {
 }
 
 export function getTierForWave(wave) {
-  if (wave < 10) return ItemTier.D
-  if (wave < 20) return ItemTier.C
-  if (wave < 40) return ItemTier.B
-  if (wave < 70) return ItemTier.A
+  if (wave < 20) return ItemTier.D
+  if (wave < 40) return ItemTier.C
+  if (wave < 80) return ItemTier.B
+  if (wave < 140) return ItemTier.A
   return ItemTier.S
 }
 
-// ponytail: weights gate available tiers by wave floor; S is always 0.1% to stay super rare
+// weights gate available tiers by wave floor; S is always 0.1% to stay super rare
 const TIER_TABLE = [
-  { minWave: 70, w: [53.9, 25, 15, 5.9, 0.1] },
-  { minWave: 40, w: [55, 25, 15, 5, 0] },
-  { minWave: 20, w: [65, 25, 10, 0, 0] },
-  { minWave: 10, w: [80, 20, 0, 0, 0] },
+  { minWave: 140, w: [53.9, 25, 15, 5.9, 0.1] },
+  { minWave: 80, w: [55, 25, 15, 5, 0] },
+  { minWave: 40, w: [65, 25, 10, 0, 0] },
+  { minWave: 20, w: [80, 20, 0, 0, 0] },
   { minWave: 0, w: [100, 0, 0, 0, 0] },
 ]
 const TIER_KEYS = ['D', 'C', 'B', 'A', 'S']
@@ -138,10 +138,8 @@ function randInt(min, max) {
 
 function getStatKey(type) {
   const group = getItemGroup(type)
-  if (group === 'weapon') return 'weapon'
-  if (group === 'armor') return 'armor'
-  if (type === 'bag') return 'bag'
-  return 'ring'
+  if (group === 'weapon' || group === 'armor') return group
+  return type // 'bag' | 'ring'
 }
 
 export function generate(type, tier) {

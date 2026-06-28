@@ -5,28 +5,28 @@ import { equipmentManager } from '../items/equipmentManager.js'
 
 const MILESTONES = [
   {
+    id: 'essence',
+    icon: '🔮',
+    title: 'Essence',
+    desc: 'Power that survives death itself. Spend it on upgrades that never fade — tap ✨.',
+    goal: 'Something lingers after each Ascension. Ascend once to harness it.',
+    check: () => gameManager.ascensions >= 1,
+  },
+  {
     id: 'quests',
     icon: '📋',
     title: 'Quests',
     desc: 'Your deeds are being recorded. Kills, forges, victories — all earn lasting rewards.',
-    goal: 'Your deeds are being watched. Ascend once — and the chronicles will begin.',
-    check: () => gameManager.ascensions >= 1,
+    goal: 'Your deeds are being watched. Ascend twice — and the chronicles will begin.',
+    check: () => gameManager.ascensions >= 2,
   },
   {
     id: 'zones',
     icon: '🗺️',
     title: 'New Zones',
     desc: 'The world grows wider with every Ascension. Check the Map to venture further.',
-    goal: 'Beyond the Fields, darker lands wait. Ascend to push further.',
-    check: () => gameManager.ascensions >= 1,
-  },
-  {
-    id: 'essence',
-    icon: '🔮',
-    title: 'Essence',
-    desc: 'Power that survives death itself. Spend it on upgrades that never fade — tap ✨.',
-    goal: 'Something lingers after each battle. Complete a Quest to harness it.',
-    check: () => gameManager.essence > 0,
+    goal: 'Beyond the Fields, darker lands wait. Ascend twice to push further.',
+    check: () => gameManager.ascensions >= 2,
   },
   {
     id: 'tokens',
@@ -41,8 +41,8 @@ const MILESTONES = [
     icon: '✦',
     title: 'Enchantments',
     desc: 'Your gear can be awakened. Tap ✦ on any equipped item to imbue it with power.',
-    goal: "Forge enough, and the art of enchanting reveals itself. Five items — that's the threshold.",
-    check: () => questManager._forges >= 5,
+    goal: 'The art of enchanting reveals itself after the third Ascension.',
+    check: () => gameManager.ascensions >= 3,
   },
   {
     id: 'lockpicks',
@@ -104,7 +104,7 @@ function render() {
   if (!panel) return
 
   let nextShown = false
-  // ponytail: stops evaluating check() once chain breaks — prevents out-of-order
+  // stops evaluating check() once chain breaks — prevents out-of-order
   // unlocks from saved state (e.g. classId persists across prestige but set doesn't)
   let gateOpen = true
 

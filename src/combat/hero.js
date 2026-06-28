@@ -5,6 +5,8 @@ import { speedManager } from '../core/speedManager.js'
 import { heroLevelManager } from '../core/heroLevelManager.js'
 import { classManager } from '../core/classManager.js'
 import { EventEmitter } from '../core/eventEmitter.js'
+import { gameManager } from '../core/gameManager.js'
+import { BALANCE } from '../core/balance.js'
 
 const BASE_MAX_HP = 60
 
@@ -17,8 +19,9 @@ class Hero extends EventEmitter {
   }
 
   recalculateMaxHp() {
+    const ascMult = 1 + gameManager.ascensions * BALANCE.ASCENSION_STAT_BONUS
     this.maxHp =
-      BASE_MAX_HP +
+      Math.round(BASE_MAX_HP * ascMult) +
       upgradeManager.getEffect('heroHp') +
       tokenTreeManager.getHpBonus() +
       heroLevelManager.getHpBonus() +

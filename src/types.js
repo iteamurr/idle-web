@@ -41,7 +41,7 @@
  */
 
 /**
- * @typedef {'startWave'|'heroHp'|'attackSpeed'|'scrapCap'|'startScraps'} UpgradeId
+ * @typedef {'heroHp'|'attackSpeed'|'scrapCap'|'startScraps'} UpgradeId
  */
 
 /**

@@ -37,9 +37,9 @@ export const AFFIXES = [
 ]
 
 function affixChance(wave) {
-  if (wave < 10) return 0
-  if (wave < 20) return 0.1
-  if (wave < 40) return 0.2
+  if (wave < 20) return 0
+  if (wave < 40) return 0.1
+  if (wave < 80) return 0.2
   return 0.3
 }
 

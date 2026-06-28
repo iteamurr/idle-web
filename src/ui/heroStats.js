@@ -3,29 +3,48 @@ import { equipmentManager } from '../items/equipmentManager.js'
 import { upgradeManager } from '../core/upgradeManager.js'
 import { tokenTreeManager } from '../core/tokenTreeManager.js'
 import { heroLevelManager } from '../core/heroLevelManager.js'
+import { classManager } from '../core/classManager.js'
+import { BALANCE } from '../core/balance.js'
 const BASE_DAMAGE = 5
 const BASE_INTERVAL_MS = 1500
 const BASE_MAX_HP = 60
 
-function fmt(base, equip, lvl) {
+function ascBonus(base) {
+  return Math.round(base * (1 + gameManager.ascensions * BALANCE.ASCENSION_STAT_BONUS)) - base
+}
+
+function fmt(base, equip, lvl, asc = 0) {
   let s = `${base}`
+  if (asc > 0) s += ` <span class="stat-bonus asc">+${asc}</span>`
   if (equip > 0) s += ` <span class="stat-bonus equip">+${equip}</span>`
   if (lvl > 0) s += ` <span class="stat-bonus lvl">+${lvl}</span>`
+  return s
+}
+
+function fmtSpd(upgradeMs, treeMs, lvlMs) {
+  const permanentMs = upgradeMs + treeMs
+  const finalMs = Math.max(300, BASE_INTERVAL_MS - permanentMs - lvlMs)
+  let s = `${(finalMs / 1000).toFixed(2)}s`
+  if (permanentMs > 0) s += ` <span class="stat-bonus asc">−${permanentMs}ms</span>`
+  if (lvlMs > 0) s += ` <span class="stat-bonus lvl">−${lvlMs}ms</span>`
+  return s
+}
+
+function fmtRegen(equipRegen, ratePct) {
+  if (equipRegen <= 0) return '0 /s'
+  const final = Math.max(1, Math.round(equipRegen * (1 + ratePct / 100)))
+  let s = `${final} /s`
+  if (ratePct > 0) s += ` <span class="stat-bonus asc">+${ratePct}%</span>`
   return s
 }
 
 export function initHeroStats() {
   const els = {
     hp: document.getElementById('statHp'),
-    barHp: document.getElementById('statBarHp'),
     atk: document.getElementById('statAtk'),
-    barAtk: document.getElementById('statBarAtk'),
     spd: document.getElementById('statAtkSpeed'),
-    barSpd: document.getElementById('statBarSpd'),
     def: document.getElementById('statDef'),
-    barDef: document.getElementById('statBarDef'),
     regen: document.getElementById('statRegen'),
-    barRegen: document.getElementById('statBarRegen'),
   }
 
   function update() {
@@ -37,43 +56,34 @@ export function initHeroStats() {
     const lvlSpd = heroLevelManager.getAttackSpeedBonus()
 
     const upgradeHp = upgradeManager.getEffect('heroHp')
-    const treeHp = tokenTreeManager.getHpBonus()
-
+    const upgradeAtk = upgradeManager.getEffect('flatDamage')
     const upgradeSpd = upgradeManager.getEffect('attackSpeed')
+    const upgradeRegenPct = upgradeManager.getEffect('regenRate')
+
+    const treeHp = tokenTreeManager.getHpBonus()
+    const treeAtk = tokenTreeManager.getAttackBonus()
     const treeSpdMs = tokenTreeManager.getAttackSpeedBonus()
-    const intervalMs = Math.max(300, BASE_INTERVAL_MS - upgradeSpd - treeSpdMs - lvlSpd)
-    const spdSec = (intervalMs / 1000).toFixed(2)
+    const treeRegenPct = tokenTreeManager.getRegenRateBonus()
 
-    const totalAtk = BASE_DAMAGE + equipAtk + lvlAtk
+    const classHp = classManager.getHpBonus()
+    const setHp = equipmentManager.setHpBonus
 
-    // HP bar — full = 100% of maxHp
-    if (els.hp) els.hp.innerHTML = fmt(BASE_MAX_HP, upgradeHp + treeHp, lvlHp)
-    if (els.barHp) els.barHp.style.width = '100%'
-
-    // Attack bar — cap reference 120
-    if (els.atk) els.atk.innerHTML = fmt(BASE_DAMAGE, equipAtk, lvlAtk)
-    if (els.barAtk) els.barAtk.style.width = Math.min(100, (totalAtk / 120) * 100) + '%'
-
-    // Speed bar — lower is better; show as fraction of base
-    if (els.spd) els.spd.textContent = `${spdSec}s`
-    if (els.barSpd) {
-      const pct = Math.min(100, ((BASE_INTERVAL_MS - intervalMs) / (BASE_INTERVAL_MS - 300)) * 100)
-      els.barSpd.style.width = pct + '%'
-    }
-
-    // Defense bar — cap reference 80
-    if (els.def) {
-      els.def.innerHTML =
-        equipDef > 0 ? `0 <span class="stat-bonus equip">+${equipDef}</span>` : '0'
-    }
-    if (els.barDef) els.barDef.style.width = Math.min(100, (equipDef / 80) * 100) + '%'
-
-    // Regen bar — cap reference 30
-    if (els.regen) els.regen.textContent = `${equipRegen} /s`
-    if (els.barRegen) els.barRegen.style.width = Math.min(100, (equipRegen / 30) * 100) + '%'
+    if (els.hp)
+      els.hp.innerHTML = fmt(BASE_MAX_HP, setHp, lvlHp, ascBonus(BASE_MAX_HP) + upgradeHp + treeHp + classHp)
+    if (els.atk)
+      els.atk.innerHTML = fmt(
+        BASE_DAMAGE,
+        equipAtk,
+        lvlAtk,
+        ascBonus(BASE_DAMAGE) + upgradeAtk + treeAtk
+      )
+    if (els.spd) els.spd.innerHTML = fmtSpd(upgradeSpd, treeSpdMs, lvlSpd)
+    if (els.def) els.def.innerHTML = fmt(0, equipDef, 0)
+    if (els.regen) els.regen.innerHTML = fmtRegen(equipRegen, upgradeRegenPct + treeRegenPct)
   }
 
   gameManager.on('equipChanged', update)
   gameManager.on('heroLevelChanged', update)
+  gameManager.on('prestige', update)
   update()
 }

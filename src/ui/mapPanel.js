@@ -4,32 +4,39 @@ import { hero } from '../combat/hero.js'
 import { bind } from './bind.js'
 
 const AREAS = [
-  { tier: 'D', name: 'Fields', emoji: '🌾', startWave: 1, endLabel: '1–9', requiredAscensions: 0 },
+  { tier: 'D', name: 'Fields', emoji: '🌾', startWave: 1, endLabel: '1–19', requiredAscensions: 0 },
   {
     tier: 'C',
     name: 'Forest',
     emoji: '🌲',
-    startWave: 10,
-    endLabel: '10–19',
-    requiredAscensions: 1,
+    startWave: 20,
+    endLabel: '20–39',
+    requiredAscensions: 2,
   },
   {
     tier: 'B',
     name: 'Caverns',
     emoji: '🪨',
-    startWave: 20,
-    endLabel: '20–39',
-    requiredAscensions: 3,
+    startWave: 40,
+    endLabel: '40–79',
+    requiredAscensions: 4,
   },
   {
     tier: 'A',
     name: 'Ruins',
     emoji: '🏚',
-    startWave: 40,
-    endLabel: '40–69',
-    requiredAscensions: 6,
+    startWave: 80,
+    endLabel: '80–139',
+    requiredAscensions: 7,
   },
-  { tier: 'S', name: 'Abyss', emoji: '🌋', startWave: 70, endLabel: '70+', requiredAscensions: 10 },
+  {
+    tier: 'S',
+    name: 'Abyss',
+    emoji: '🌋',
+    startWave: 140,
+    endLabel: '140+',
+    requiredAscensions: 11,
+  },
 ]
 
 export function initMapPanel() {

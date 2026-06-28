@@ -1,14 +1,6 @@
 // Permanent upgrades purchased with Essence; persist across resets
 
 export const UPGRADES = {
-  startWave: {
-    name: 'Quick Start',
-    desc: 'Begin each run at a higher wave',
-    effectLabel: (level) => `+${level * 2} starting wave`,
-    maxLevel: 5,
-    costs: [1, 2, 3, 5, 8],
-    effect: (level) => level * 2,
-  },
   heroHp: {
     name: 'Iron Will',
     desc: 'Increase max hero HP',

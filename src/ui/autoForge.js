@@ -68,11 +68,15 @@ class AutoForge {
 
   _tryForge() {
     if (!this._enabled || this._timer || this._overlayOpen()) return
-    if (gameManager.scraps <= 0) {
-      this._disable()
-      return
-    }
+    if (gameManager.scraps <= 0) return
     this._startTimer()
+  }
+
+  _enable() {
+    this._enabled = true
+    this._btn?.classList.add('active')
+    this._panel?.classList.add('show')
+    this._tryForge()
   }
 
   _disable() {
@@ -85,6 +89,7 @@ class AutoForge {
   reset() {
     this._disable()
     this._updateReviewBtn()
+    if (gameManager.ascensions >= 1) this._enable()
   }
 
   restartIfRunning() {
@@ -103,14 +108,8 @@ class AutoForge {
     if (!this._btn) return
 
     this._btn.addEventListener('click', () => {
-      this._enabled = !this._enabled
-      this._btn.classList.toggle('active', this._enabled)
-      this._panel?.classList.toggle('show', this._enabled)
-      if (this._enabled) {
-        this._tryForge()
-      } else {
-        this._cancelTimer()
-      }
+      if (this._enabled) this._disable()
+      else this._enable()
     })
 
     gameManager.on('scrapsChanged', () => this._tryForge())

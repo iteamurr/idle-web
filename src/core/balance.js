@@ -6,9 +6,12 @@ export const BALANCE = Object.freeze({
   ENEMY_ATK_EXP: 1.12,
 
   // Prestige threshold: round(PRESTIGE_BASE * PRESTIGE_EXP^ascensions)
-  PRESTIGE_BASE: 25,
-  PRESTIGE_EXP: 1.45,
+  PRESTIGE_BASE: 20,
+  PRESTIGE_EXP: 1.25,
 
-  // Scrap multiplier: 1 + essence * ESSENCE_SCRAP_BONUS
+  // Scrap multiplier: 1 + ascensions * ESSENCE_SCRAP_BONUS
   ESSENCE_SCRAP_BONUS: 0.1,
+
+  // Base stat bonus per ascension: HP and damage scale as BASE * (1 + ascensions * this)
+  ASCENSION_STAT_BONUS: 0.1,
 })
