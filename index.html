@@ -179,14 +179,6 @@
     <div class="panel-scroll">
 
       <div class="hero-section">
-        <div class="hero-section-label">Level</div>
-        <div class="level-hero-row">
-          <span class="level-hero-badge">Lv <span id="levelPanelNum">1</span></span>
-          <div class="level-hero-xp">
-            <div class="level-panel-xp-bar"><div class="level-panel-xp-fill" id="levelPanelFill"></div></div>
-            <div class="level-panel-xp-text" id="levelPanelXpText">0 / 20 XP</div>
-          </div>
-        </div>
         <div class="stat-points-header">STAT POINTS: <span id="statPointsAvail">0</span></div>
         <div class="stat-alloc-list" id="statAllocList"></div>
       </div>
@@ -218,6 +210,11 @@
           <span class="stat-name">HP Regen</span>
           <span class="stat-val" id="statRegen">0 /s</span>
         </div>
+        <div class="stat-row" id="statCritRow" style="display:none">
+          <span class="stat-icon">🎯</span>
+          <span class="stat-name">Crit Chance</span>
+          <span class="stat-val" id="statCrit">0%</span>
+        </div>
       </div>
 
       <div class="hero-section" id="prestigeSection">
@@ -228,6 +225,7 @@
             <div class="essence-title">ESSENCE</div>
             <div class="essence-count" id="essenceCount">0</div>
             <div class="essence-bonus" id="essenceBonus">+0% scrap bonus</div>
+            <div class="essence-bonus" id="essenceStatBonus">+0% base stats</div>
           </div>
         </div>
       </div>

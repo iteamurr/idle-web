@@ -45,6 +45,8 @@ export function initHeroStats() {
     spd: document.getElementById('statAtkSpeed'),
     def: document.getElementById('statDef'),
     regen: document.getElementById('statRegen'),
+    crit: document.getElementById('statCrit'),
+    critRow: document.getElementById('statCritRow'),
   }
 
   function update() {
@@ -85,10 +87,16 @@ export function initHeroStats() {
     if (els.spd) els.spd.innerHTML = fmtSpd(upgradeSpd, treeSpdMs, lvlSpd)
     if (els.def) els.def.innerHTML = fmt(0, equipDef, 0)
     if (els.regen) els.regen.innerHTML = fmtRegen(equipRegen, upgradeRegenPct + treeRegenPct)
+
+    const critPct = Math.round(classManager.getCritChance() * 100 + tokenTreeManager.getCritBonus())
+    if (els.critRow) els.critRow.style.display = critPct > 0 ? '' : 'none'
+    if (els.crit) els.crit.textContent = `${critPct}%`
   }
 
   gameManager.on('equipChanged', update)
   gameManager.on('heroLevelChanged', update)
   gameManager.on('prestige', update)
+  classManager.on('classChanged', update)
+  tokenTreeManager.on('treeChanged', update)
   update()
 }

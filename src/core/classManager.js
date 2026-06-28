@@ -264,6 +264,10 @@ class ClassManager extends EventEmitter {
     return 1.0
   }
 
+  getCritChance() {
+    return CLASS_DEFS[this.selectedClass]?.critChance ?? 0
+  }
+
   getSelectedClass() {
     return this.selectedClass
   }

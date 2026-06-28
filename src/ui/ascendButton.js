@@ -8,6 +8,7 @@ export function initAscendButton() {
   const sub = document.getElementById('ascendSub')
   const essenceCount = document.getElementById('essenceCount')
   const essenceBonus = document.getElementById('essenceBonus')
+  const essenceStatBonus = document.getElementById('essenceStatBonus')
   const essenceTop = document.getElementById('essenceTopCount')
 
   function update() {
@@ -23,6 +24,8 @@ export function initAscendButton() {
     if (essenceTop) essenceTop.textContent = essence
     const pct = Math.round(gameManager.ascensions * BALANCE.ESSENCE_SCRAP_BONUS * 100)
     if (essenceBonus) essenceBonus.textContent = `+${pct}% scrap bonus per run`
+    const statPct = Math.round(gameManager.ascensions * BALANCE.ASCENSION_STAT_BONUS * 100)
+    if (essenceStatBonus) essenceStatBonus.textContent = `+${statPct}% base stats`
   }
 
   btn.addEventListener('click', () => {

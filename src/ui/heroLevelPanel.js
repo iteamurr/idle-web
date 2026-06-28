@@ -9,9 +9,6 @@ const STAT_DEFS = [
 ]
 
 export function initHeroLevelPanel() {
-  const levelPanelNum = document.getElementById('levelPanelNum')
-  const levelPanelFill = document.getElementById('levelPanelFill')
-  const levelPanelXp = document.getElementById('levelPanelXpText')
   const statPointsEl = document.getElementById('statPointsAvail')
   const allocList = document.getElementById('statAllocList')
 
@@ -38,15 +35,8 @@ export function initHeroLevelPanel() {
   }
 
   function update() {
-    const lvl = heroLevelManager.level
-    const xp = heroLevelManager.xp
-    const xpNeeded = heroLevelManager.xpForLevel(lvl)
     const pts = heroLevelManager.statPoints
-    const pct = Math.min(100, (xp / xpNeeded) * 100)
 
-    if (levelPanelNum) levelPanelNum.textContent = lvl
-    if (levelPanelFill) levelPanelFill.style.width = pct + '%'
-    if (levelPanelXp) levelPanelXp.textContent = `${xp} / ${xpNeeded} XP`
     if (statPointsEl) statPointsEl.textContent = pts
 
     for (const def of STAT_DEFS) {
