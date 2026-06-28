@@ -69,7 +69,12 @@ export function initHeroStats() {
     const setHp = equipmentManager.setHpBonus
 
     if (els.hp)
-      els.hp.innerHTML = fmt(BASE_MAX_HP, setHp, lvlHp, ascBonus(BASE_MAX_HP) + upgradeHp + treeHp + classHp)
+      els.hp.innerHTML = fmt(
+        BASE_MAX_HP,
+        setHp,
+        lvlHp,
+        ascBonus(BASE_MAX_HP) + upgradeHp + treeHp + classHp
+      )
     if (els.atk)
       els.atk.innerHTML = fmt(
         BASE_DAMAGE,
