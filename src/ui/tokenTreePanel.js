@@ -157,8 +157,13 @@ export function initTokenTreePanel() {
         if (state === 'maxed') {
           descLine = node.desc(node.maxLevel)
         } else if (state === 'quest-locked') {
-          const gateName = CHAIN_NAMES[node.questGate.chainId] ?? node.questGate.chainId
-          descLine = `🔒 Requires: ${gateName} step ${node.questGate.minStep}\n${node.desc(1)}`
+          const unmet = node.questGates.filter(
+            (g) => questManager.getChainStep(g.chainId) < g.minStep
+          )
+          const gateDesc = unmet
+            .map((g) => `${CHAIN_NAMES[g.chainId] ?? g.chainId} step ${g.minStep}`)
+            .join(' + ')
+          descLine = `🔒 Requires: ${gateDesc}\n${node.desc(1)}`
         } else if (state === 'locked') {
           const prereqLabels = node.requires.map(
             (r) => SHORT_LABELS[r] ?? TOKEN_TREE[r]?.label ?? r
@@ -173,8 +178,6 @@ export function initTokenTreePanel() {
           `<span><span class="info-meta">${level}/${node.maxLevel} · </span>${node.label}</span><span class="info-meta">${costSpan}</span>`
         infoEl.querySelector('.tree-info-desc').textContent = descLine
       })
-
-      el.addEventListener('mouseleave', () => {})
 
       if (el.dataset.node) {
         el.addEventListener('click', () => tokenTreeManager.buy(id))

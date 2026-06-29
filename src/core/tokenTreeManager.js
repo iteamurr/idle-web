@@ -15,7 +15,7 @@ export const TOKEN_TREE = {
     costs: [2, 3, 4],
     maxLevel: 3,
     requires: [],
-    questGate: null,
+    questGates: [],
     desc: (lvl) => `+${lvl * 4} attack damage`,
     row: 0,
     col: 0,
@@ -26,7 +26,7 @@ export const TOKEN_TREE = {
     costs: [3, 4, 5],
     maxLevel: 3,
     requires: [],
-    questGate: null,
+    questGates: [],
     desc: (lvl) => `+${lvl * 2} flat defense`,
     row: 0,
     col: 2,
@@ -37,7 +37,7 @@ export const TOKEN_TREE = {
     costs: [4, 6],
     maxLevel: 2,
     requires: ['blade'],
-    questGate: { chainId: 'chain-kills', minStep: 1 },
+    questGates: [{ chainId: 'chain-kills', minStep: 1 }],
     desc: (lvl) => `−${lvl * 100}ms attack interval`,
     row: 1,
     col: 0,
@@ -45,10 +45,10 @@ export const TOKEN_TREE = {
   critEdge: {
     label: 'Critical Edge',
     icon: '🎯',
-    costs: [3, 5],
+    costs: [4, 6],
     maxLevel: 2,
     requires: ['blade', 'ironSkin'],
-    questGate: null,
+    questGates: [{ chainId: 'chain-forges', minStep: 1 }],
     desc: (lvl) => `+${lvl * 3}% crit chance`,
     row: 1,
     col: 1,
@@ -59,7 +59,7 @@ export const TOKEN_TREE = {
     costs: [5, 7],
     maxLevel: 2,
     requires: ['ironSkin'],
-    questGate: { chainId: 'chain-wave', minStep: 1 },
+    questGates: [{ chainId: 'chain-wave', minStep: 1 }],
     desc: (lvl) => `+${lvl * 15} max HP`,
     row: 1,
     col: 2,
@@ -67,10 +67,13 @@ export const TOKEN_TREE = {
   berserk: {
     label: 'Berserker',
     icon: '💢',
-    costs: [8, 12],
+    costs: [9, 14],
     maxLevel: 2,
     requires: ['swift', 'critEdge'],
-    questGate: { chainId: 'chain-kills', minStep: 2 },
+    questGates: [
+      { chainId: 'chain-kills', minStep: 2 },
+      { chainId: 'chain-wave', minStep: 2 },
+    ],
     desc: (lvl) => `+${lvl * 15}% damage multiplier`,
     row: 2,
     col: 0,
@@ -78,10 +81,13 @@ export const TOKEN_TREE = {
   restoration: {
     label: 'Restoration',
     icon: '💚',
-    costs: [6, 9],
+    costs: [7, 11],
     maxLevel: 2,
     requires: ['bulwark', 'critEdge'],
-    questGate: { chainId: 'chain-forges', minStep: 1 },
+    questGates: [
+      { chainId: 'chain-forges', minStep: 1 },
+      { chainId: 'chain-kills', minStep: 1 },
+    ],
     desc: (lvl) => `+${lvl * 20}% HP regen rate`,
     row: 2,
     col: 2,
@@ -89,10 +95,13 @@ export const TOKEN_TREE = {
   bloodthirst: {
     label: 'Bloodthirst',
     icon: '🩸',
-    costs: [5, 8],
+    costs: [9, 13],
     maxLevel: 2,
     requires: ['berserk'],
-    questGate: { chainId: 'chain-kills', minStep: 2 },
+    questGates: [
+      { chainId: 'chain-ascend', minStep: 1 },
+      { chainId: 'chain-kills', minStep: 2 },
+    ],
     desc: (lvl) => `${lvl * 3}% lifesteal on hit`,
     row: 3,
     col: 0,
@@ -100,10 +109,10 @@ export const TOKEN_TREE = {
   legacy: {
     label: 'Legacy',
     icon: '✨',
-    costs: [10, 14],
+    costs: [12, 17],
     maxLevel: 2,
     requires: ['berserk', 'restoration'],
-    questGate: { chainId: 'chain-ascend', minStep: 1 },
+    questGates: [{ chainId: 'chain-ascend', minStep: 1 }],
     desc: (lvl) => `+${lvl * 3}% scrap bonus per essence`,
     row: 3,
     col: 1,
@@ -111,10 +120,13 @@ export const TOKEN_TREE = {
   vampiric: {
     label: 'Vampiric',
     icon: '🧛',
-    costs: [9, 13],
+    costs: [10, 15],
     maxLevel: 2,
     requires: ['restoration'],
-    questGate: { chainId: 'chain-forges', minStep: 2 },
+    questGates: [
+      { chainId: 'chain-ascend', minStep: 1 },
+      { chainId: 'chain-forges', minStep: 2 },
+    ],
     desc: (lvl) => `lifesteal heals ${lvl * 50}% more`,
     row: 3,
     col: 2,
@@ -155,8 +167,8 @@ class TokenTreeManager extends EventEmitter {
 
   questGateMet(id) {
     const node = TOKEN_TREE[id]
-    if (!node || !node.questGate) return true
-    return questManager.getChainStep(node.questGate.chainId) >= node.questGate.minStep
+    if (!node || !node.questGates.length) return true
+    return node.questGates.every((g) => questManager.getChainStep(g.chainId) >= g.minStep)
   }
 
   canBuy(id) {
