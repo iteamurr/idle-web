@@ -1,4 +1,5 @@
 import { prng } from '../core/prng.js'
+import { BALANCE } from '../core/balance.js'
 
 export const itemIcons = {
   leftHand: '⚔',
@@ -55,7 +56,7 @@ export function getItemGroup(type) {
   }
 }
 
-const STAT_RANGES = {
+export const STAT_RANGES = {
   weapon: { D: [6, 12], C: [11, 20], B: [18, 32], A: [28, 50], S: [45, 80] },
   armor: { D: [3, 8], C: [6, 13], B: [11, 20], A: [18, 30], S: [28, 48] },
   bag: { D: [3, 7], C: [5, 10], B: [8, 15], A: [13, 22], S: [20, 35] },
@@ -111,25 +112,21 @@ export function getTierForWave(wave) {
   return ItemTier.S
 }
 
-// weights gate available tiers by wave floor; S is always 0.1% to stay super rare
-const TIER_TABLE = [
-  { minWave: 140, w: [53.9, 25, 15, 5.9, 0.1] },
-  { minWave: 80, w: [55, 25, 15, 5, 0] },
-  { minWave: 40, w: [65, 25, 10, 0, 0] },
-  { minWave: 20, w: [80, 20, 0, 0, 0] },
-  { minWave: 0, w: [100, 0, 0, 0, 0] },
-]
-const TIER_KEYS = ['D', 'C', 'B', 'A', 'S']
+const TIER_ORDER = ['D', 'C', 'B', 'A', 'S']
 
-export function rollTierForWave(wave) {
-  const row = TIER_TABLE.find((r) => wave >= r.minWave)
-  const total = row.w.reduce((a, b) => a + b, 0)
+export function rollTierForForgeLevel(forgeLevel, { excludeD = false } = {}) {
+  const tiers = excludeD ? TIER_ORDER.slice(1) : TIER_ORDER
+  const weights = tiers.map((t) => {
+    const { base, growth } = BALANCE.FORGE_TIER_WEIGHTS[t]
+    return base * Math.pow(growth, forgeLevel)
+  })
+  const total = weights.reduce((a, b) => a + b, 0)
   let r = prng() * total
-  for (let i = 0; i < TIER_KEYS.length; i++) {
-    if (r < row.w[i]) return TIER_KEYS[i]
-    r -= row.w[i]
+  for (let i = 0; i < tiers.length; i++) {
+    if (r < weights[i]) return tiers[i]
+    r -= weights[i]
   }
-  return TIER_KEYS[TIER_KEYS.length - 1]
+  return tiers[tiers.length - 1]
 }
 
 function randInt(min, max) {
@@ -161,8 +158,8 @@ export function generate(type, tier) {
   }
 }
 
-export function generateRandom(wave) {
+export function generateRandom(tier) {
   const types = Object.values(ItemType)
   const type = types[Math.floor(prng() * types.length)]
-  return generate(type, rollTierForWave(wave))
+  return generate(type, tier)
 }
