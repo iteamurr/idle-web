@@ -12,7 +12,10 @@ export const BALANCE = Object.freeze({
   BOSS_ATK_MULT: 3.2,
 
   // Forge upgrade cost: round(FORGE_LEVEL_COST_BASE * FORGE_LEVEL_COST_EXP^forgeLevel)
-  FORGE_LEVEL_COST_BASE: 50,
+  // kept low relative to BASE_MAX_SCRAPS=10 (gameManager.js) — max achievable
+  // scrap cap is ~45 with a best-case S-tier bag (+35), so cost must stay
+  // affordable well past forgeLevel 10 or the core loop softlocks
+  FORGE_LEVEL_COST_BASE: 5,
   FORGE_LEVEL_COST_EXP: 1.15,
 
   // Forge tier odds: weight_i(forgeLevel) = base_i * growth_i^forgeLevel, normalized to 100%
