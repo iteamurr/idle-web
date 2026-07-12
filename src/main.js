@@ -26,6 +26,7 @@ import { initMapPanel } from './ui/mapPanel.js'
 import { itemBox } from './items/itemBox.js'
 import { newItemPanel } from './ui/newItemPanel.js'
 import { initHeroStats } from './ui/heroStats.js'
+import { initForgeLevelPanel } from './ui/forgeLevelPanel.js'
 import { initSidebarToggle } from './ui/sidebarToggle.js'
 import { initGearInfoPanel } from './ui/gearInfoPanel.js'
 import { initEnemyInfoPanel } from './ui/enemyInfoPanel.js'
@@ -69,6 +70,7 @@ initAnvilButton()
 initAutoForge()
 initAutoForgeSettings()
 initHeroStats()
+initForgeLevelPanel()
 initHeroLevelPanel()
 initQuestsPanel(tabs)
 initTokenTreePanel()
