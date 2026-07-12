@@ -75,8 +75,7 @@ export function initCombatDisplay() {
 
   gameManager.on('enemyKilled', (wave, scraps) => {
     if (scrapFlash) {
-      const multiplied = Math.floor(scraps * gameManager.scrapMultiplier)
-      scrapFlash.textContent = `+${multiplied} ⚙`
+      scrapFlash.textContent = `+${scraps} ⚙`
       scrapFlash.classList.remove('show')
       void scrapFlash.offsetWidth
       scrapFlash.classList.add('show')
