@@ -12,5 +12,5 @@ export function shouldDiscard(item) {
 }
 
 export function forgeRandom() {
-  return generateRandom(gameManager.maxWave)
+  return generateRandom(gameManager.rollForgeTier())
 }

@@ -1,5 +1,5 @@
 import { gameManager } from '../core/gameManager.js'
-import { generate, generateRandom, ItemTier, ItemType, rollTierForWave } from '../items/itemData.js'
+import { generate, generateRandom, ItemTier, ItemType } from '../items/itemData.js'
 import { prng } from '../core/prng.js'
 import { newItemPanel } from './newItemPanel.js'
 import { forgeState } from './forgeState.js'
@@ -31,8 +31,8 @@ export function initAnvilButton() {
       gameManager.consumeLuckyForge()
     } else {
       item = locked
-        ? generate(locked, rollTierForWave(gameManager.maxWave))
-        : generateRandom(gameManager.maxWave)
+        ? generate(locked, gameManager.rollForgeTier())
+        : generateRandom(gameManager.rollForgeTier())
     }
 
     if (locked) forgeState.clearLock()
