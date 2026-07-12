@@ -4,7 +4,7 @@ const STEPS = [
   { targetId: 'combatArea', text: 'Your hero fights enemies automatically — no clicks needed!' },
   { targetId: 'forgeBtn', text: 'Spend scraps to forge random equipment and grow stronger.' },
   { targetId: 'tabBtnGear', text: 'Equip better items here to survive higher waves.' },
-  { targetId: 'ascendBtn', text: 'Ascend at the wave threshold to earn permanent Essence.' },
+  { targetId: 'forgeLevelSection', text: 'Upgrade the forge with scraps to craft better gear.' },
 ]
 
 export function initTutorial() {

@@ -619,51 +619,6 @@ body {
   margin-top: 2px;
 }
 
-.ascend-btn {
-  background: var(--brown-mid);
-  border: 2px solid var(--brown-darkest);
-  border-radius: 8px;
-  padding: 5px 10px;
-  color: var(--brown-pale);
-  font-size: 10px;
-  cursor: not-allowed;
-  opacity: 0.65;
-  text-align: center;
-  min-width: 72px;
-  transition: all 0.2s;
-  font-family: inherit;
-
-  &.ready {
-    background: var(--gold);
-    border-color: var(--brown-darkest);
-    color: var(--brown-darkest);
-    opacity: 1;
-    cursor: pointer;
-    font-weight: bold;
-    animation: pulse 1.5s infinite;
-    box-shadow: 0 0 12px rgba(240, 192, 64, 0.5);
-  }
-}
-@keyframes pulse {
-  0%,
-  100% {
-    box-shadow: 0 0 8px rgba(240, 192, 64, 0.4);
-  }
-  50% {
-    box-shadow: 0 0 18px rgba(240, 192, 64, 0.8);
-  }
-}
-.ascend-btn-label {
-  font-size: 11px;
-  font-weight: bold;
-  display: block;
-}
-.ascend-btn-sub {
-  font-size: 9px;
-  opacity: 0.8;
-  display: block;
-}
-
 /* ─── SKILL BAR (floats inside .combat-ground strip, 44px tall) ─── */
 .skill-bar {
   display: none;
@@ -1498,40 +1453,6 @@ body {
   }
 }
 
-.essence-box {
-  background: linear-gradient(135deg, var(--brown-dark), #4a2e10);
-  border: 2px solid var(--gold);
-  border-radius: 8px;
-  padding: 8px 10px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  box-shadow: inset 0 0 12px rgba(240, 192, 64, 0.1);
-}
-.essence-icon {
-  font-size: 24px;
-}
-.essence-info {
-  flex: 1;
-}
-.essence-title {
-  font-size: 10px;
-  color: var(--gold);
-  letter-spacing: 1px;
-  font-weight: bold;
-}
-.essence-count {
-  font-size: 20px;
-  color: var(--cream);
-  font-weight: bold;
-  line-height: 1;
-}
-.essence-bonus {
-  font-size: 10px;
-  color: var(--green);
-  margin-top: 1px;
-}
-
 /* ─── CLASSES TAB ─── */
 .class-grid {
   display: flex;
@@ -2188,11 +2109,6 @@ body {
   font-style: italic;
 }
 body.enchants-locked .slot-enchant-btn {
-  display: none;
-}
-body.prestige-locked #prestigeSection,
-body.prestige-locked #autoForgeBtn,
-body.prestige-locked #afsPanel {
   display: none;
 }
 body.lockpicks-locked .lp-extra {

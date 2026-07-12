@@ -13,7 +13,6 @@ import { initGearPanel } from './ui/gearPanel.js'
 import { initAnvilButton } from './ui/anvilButton.js'
 import { initAutoForge, autoForge } from './ui/autoForge.js'
 import { initAutoForgeSettings } from './ui/autoForgeSettings.js'
-import { initAscendButton } from './ui/ascendButton.js'
 import { initHeroLevelPanel } from './ui/heroLevelPanel.js'
 import { initQuestsPanel } from './ui/questsPanel.js'
 import { initTokenTreePanel } from './ui/tokenTreePanel.js'
@@ -51,13 +50,13 @@ classManager.setHero(hero)
 // inject classManager into equipmentManager (avoids circular import)
 equipmentManager.setClassManager(classManager)
 
-// wire classManager event subscriptions (raise dead on kill, skeleton clear on prestige)
+// wire classManager event subscriptions (raise dead on kill)
 classManager.init(gameManager)
-gameManager.on('essenceChanged', () => classManager.clearSkeletons())
 
 // apply saved upgrades/class to live systems immediately after load
 hero.recalculateMaxHp()
 heroAutoAttack.start()
+autoForge.reset()
 
 // init UI
 const tabs = initTabs()
@@ -69,7 +68,6 @@ initGearPanel()
 initAnvilButton()
 initAutoForge()
 initAutoForgeSettings()
-initAscendButton()
 initHeroStats()
 initHeroLevelPanel()
 initQuestsPanel(tabs)
@@ -91,13 +89,8 @@ newItemPanel.onEquipIntent.push((item) => {
   gameManager.fireEquipChanged()
 })
 
-// items closed without decision go to box; clear box on prestige
+// items closed without decision go to box
 newItemPanel.onKept.push((item) => itemBox.add(item))
-gameManager.on('essenceChanged', () => {
-  itemBox.clearAll()
-  newItemPanel.dismiss()
-  autoForge.reset()
-})
 
 // on boss wipe: enter farm mode, spawn pre-boss wave enemy
 hero.on('death', () => {
