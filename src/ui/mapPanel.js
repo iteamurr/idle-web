@@ -32,7 +32,7 @@ export function initMapPanel() {
       const cls = ['map-row', active ? 'map-active' : '', unlocked ? '' : 'map-locked']
         .filter(Boolean)
         .join(' ')
-      const lockLabel = unlocked ? '' : `<span class="map-lock">🔒</span>`
+      const lockLabel = unlocked ? '' : '<span class="map-lock">🔒</span>'
       return `<div class="${cls}" data-idx="${i}" ${unlocked ? 'role="button" tabindex="0"' : ''}>
         <span class="map-emoji">${a.emoji}</span>
         <span class="map-tier" style="color:var(--tier-${a.tier.toLowerCase()})">[${a.tier}]</span>
