@@ -1,5 +1,5 @@
 import { equipmentManager } from '../items/equipmentManager.js'
-import { tokenTreeManager } from './tokenTreeManager.js'
+import { rollTierForForgeLevel } from '../items/itemData.js'
 import { EventEmitter } from './eventEmitter.js'
 import { BALANCE } from './balance.js'
 
@@ -12,7 +12,8 @@ class GameManager extends EventEmitter {
     this.wave = 1
     this.maxWave = 1
     this.essence = 0
-    this.ascensions = 0
+    this.forgeLevel = 1
+    this.pityCounter = 0
     this.tokens = 0
     this.luckyForgeCharges = 0
     this.farmMode = { active: false, bossWave: 0 }
@@ -23,25 +24,38 @@ class GameManager extends EventEmitter {
     return BASE_MAX_SCRAPS + (equipmentManager.maxScrapsBonus ?? 0)
   }
 
-  get prestigeThreshold() {
-    return Math.round(BALANCE.PRESTIGE_BASE * Math.pow(BALANCE.PRESTIGE_EXP, this.ascensions))
-  }
-
-  get canPrestige() {
-    return this.wave >= this.prestigeThreshold
-  }
-
-  get scrapMultiplier() {
-    return (
-      1 +
-      this.ascensions * BALANCE.ESSENCE_SCRAP_BONUS +
-      tokenTreeManager.getLegacyMultiplierBonus(this.ascensions)
+  get forgeUpgradeCost() {
+    return Math.round(
+      BALANCE.FORGE_LEVEL_COST_BASE * Math.pow(BALANCE.FORGE_LEVEL_COST_EXP, this.forgeLevel)
     )
   }
 
+  purchaseForgeUpgrade() {
+    const cost = this.forgeUpgradeCost
+    if (this.scraps < cost) return false
+    this.scraps -= cost
+    this.forgeLevel++
+    this.emit('scrapsChanged', this.scraps)
+    this.emit('forgeLevelChanged', this.forgeLevel)
+    return true
+  }
+
+  rollForgeTier() {
+    let tier = rollTierForForgeLevel(this.forgeLevel)
+    if (tier === 'D') {
+      this.pityCounter++
+      if (this.pityCounter >= BALANCE.FORGE_PITY_LIMIT) {
+        this.pityCounter = 0
+        tier = rollTierForForgeLevel(this.forgeLevel, { excludeD: true })
+      }
+    } else {
+      this.pityCounter = 0
+    }
+    return tier
+  }
+
   addScraps(n) {
-    const amount = Math.floor(n * this.scrapMultiplier)
-    this.scraps = Math.min(this.maxScraps, this.scraps + amount)
+    this.scraps = Math.min(this.maxScraps, this.scraps + Math.floor(n))
     this.emit('scrapsChanged', this.scraps)
   }
 
@@ -114,6 +128,11 @@ class GameManager extends EventEmitter {
     return true
   }
 
+  addEssence(n) {
+    this.essence += n
+    this.emit('essenceChanged', this.essence)
+  }
+
   spendEssence(n) {
     this.essence = Math.max(0, this.essence - n)
     this.emit('essenceChanged', this.essence)
@@ -134,23 +153,6 @@ class GameManager extends EventEmitter {
     this.lockpicks--
     this.emit('lockpicksChanged', this.lockpicks)
     return true
-  }
-
-  prestige() {
-    this.exitFarmMode()
-    this.essence++
-    this.ascensions++
-    this.wave = 1
-    this.maxWave = this.wave
-    this.scraps = 0
-    this.lockpicks = 0
-    equipmentManager.clearAll()
-    this.emit('prestige')
-    this.emit('essenceChanged', this.essence)
-    this.emit('waveChanged', this.wave)
-    this.emit('scrapsChanged', this.scraps)
-    this.emit('lockpicksChanged', this.lockpicks)
-    this.emit('equipChanged')
   }
 }
 
