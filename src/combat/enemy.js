@@ -4,6 +4,7 @@ import { speedManager } from '../core/speedManager.js'
 import { heroLevelManager } from '../core/heroLevelManager.js'
 import { EventEmitter } from '../core/eventEmitter.js'
 import { BALANCE } from '../core/balance.js'
+import { getTierForWave } from '../items/itemData.js'
 
 const ATTACK_INTERVAL_MS = 2000
 
@@ -110,8 +111,8 @@ class Enemy extends EventEmitter {
     this.isBoss = true
     this.affix = null
     const { hp: baseHp, atk: baseAtk } = this._baseStats(wave)
-    this.maxHp = Math.round(baseHp * 5)
-    this.attack = Math.round(baseAtk * 1.5)
+    this.maxHp = Math.round(baseHp * BALANCE.BOSS_HP_MULT)
+    this.attack = Math.round(baseAtk * BALANCE.BOSS_ATK_MULT)
     this.hp = this.maxHp
     this.emit('hpChanged', this.hp, this.maxHp)
     gameManager.fireEnemySpawned()
@@ -161,6 +162,8 @@ class Enemy extends EventEmitter {
     this._stopRegenTick()
     if (this.isBoss) {
       gameManager.exitFarmMode()
+      const zoneRank = ['D', 'C', 'B', 'A', 'S'].indexOf(getTierForWave(gameManager.wave))
+      gameManager.addEssence(BALANCE.ESSENCE_PER_BOSS_BY_ZONE_RANK[zoneRank])
       const reward = (1 + Math.floor((gameManager.wave - 1) / 5)) * 3
       gameManager.fireEnemyKilled(reward)
       heroLevelManager.addXp(reward)
@@ -179,7 +182,7 @@ class Enemy extends EventEmitter {
       gameManager.fireEnemyKilled(reward)
       heroLevelManager.addXp(reward)
       gameManager.addScraps(reward)
-      if (gameManager.ascensions >= 3 && Math.random() < 0.05) gameManager.addLockpicks(1)
+      if (gameManager.forgeLevel >= 1 && Math.random() < 0.05) gameManager.addLockpicks(1)
       hero.restore()
       this.spawnForWave(farmWave)
     } else {
@@ -188,9 +191,9 @@ class Enemy extends EventEmitter {
       const reward = baseReward + eliteBonus
       gameManager.fireEnemyKilled(reward)
       heroLevelManager.addXp(reward)
-      const spawnChest = gameManager.ascensions >= 3 && Math.random() < 0.15
+      const spawnChest = gameManager.forgeLevel >= 1 && Math.random() < 0.15
       gameManager.addScraps(reward)
-      if (gameManager.ascensions >= 3 && Math.random() < 0.05) gameManager.addLockpicks(1)
+      if (gameManager.forgeLevel >= 1 && Math.random() < 0.05) gameManager.addLockpicks(1)
       hero.restore()
       if (spawnChest) {
         this.spawnChest(gameManager.wave)
