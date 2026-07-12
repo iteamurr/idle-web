@@ -57,7 +57,6 @@ classManager.init(gameManager)
 // apply saved upgrades/class to live systems immediately after load
 hero.recalculateMaxHp()
 heroAutoAttack.start()
-autoForge.reset()
 
 // init UI
 const tabs = initTabs()
@@ -69,6 +68,7 @@ initGearPanel()
 initAnvilButton()
 initAutoForge()
 initAutoForgeSettings()
+autoForge.reset()
 initHeroStats()
 initForgeLevelPanel()
 initHeroLevelPanel()
