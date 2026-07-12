@@ -6,8 +6,6 @@ import { heroLevelManager } from '../core/heroLevelManager.js'
 import { classManager } from '../core/classManager.js'
 import { hero } from './hero.js'
 import { EventEmitter } from '../core/eventEmitter.js'
-import { gameManager } from '../core/gameManager.js'
-import { BALANCE } from '../core/balance.js'
 
 const BASE_DAMAGE = 5
 const BASE_INTERVAL_MS = 1500
@@ -51,9 +49,8 @@ class HeroAutoAttack extends EventEmitter {
 
   _tick() {
     if (!this._enemy) return
-    const ascMult = 1 + gameManager.ascensions * BALANCE.ASCENSION_STAT_BONUS
     const baseDmg =
-      Math.round(BASE_DAMAGE * ascMult) +
+      BASE_DAMAGE +
       equipmentManager.attackBonus +
       tokenTreeManager.getAttackBonus() +
       heroLevelManager.getAttackBonus() +

@@ -5,8 +5,7 @@ import { speedManager } from '../core/speedManager.js'
 import { heroLevelManager } from '../core/heroLevelManager.js'
 import { classManager } from '../core/classManager.js'
 import { EventEmitter } from '../core/eventEmitter.js'
-import { gameManager } from '../core/gameManager.js'
-import { BALANCE } from '../core/balance.js'
+import { armorMitigationMultiplier } from './formulas.js'
 
 const BASE_MAX_HP = 60
 
@@ -19,9 +18,8 @@ class Hero extends EventEmitter {
   }
 
   recalculateMaxHp() {
-    const ascMult = 1 + gameManager.ascensions * BALANCE.ASCENSION_STAT_BONUS
     this.maxHp =
-      Math.round(BASE_MAX_HP * ascMult) +
+      BASE_MAX_HP +
       upgradeManager.getEffect('heroHp') +
       tokenTreeManager.getHpBonus() +
       heroLevelManager.getHpBonus() +
@@ -37,13 +35,9 @@ class Hero extends EventEmitter {
     if (classManager.checkTenacity()) return
     const remaining = classManager.consumeBarrier(raw)
     if (remaining === 0) return
-    const dmg = Math.max(
-      1,
-      remaining -
-        equipmentManager.defenseBonus -
-        classManager.getDefenseBonus() -
-        tokenTreeManager.getDefenseBonus()
-    )
+    const gearArmor =
+      equipmentManager.defenseBonus + classManager.getDefenseBonus() + tokenTreeManager.getDefenseBonus()
+    const dmg = Math.max(1, Math.round(remaining / armorMitigationMultiplier(gearArmor)))
     this.hp = Math.max(0, this.hp - dmg)
     this.emit('hpChanged', this.hp, this.maxHp)
     if (this.hp <= 0) this.die()
