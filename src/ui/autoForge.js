@@ -89,7 +89,7 @@ class AutoForge {
   reset() {
     this._disable()
     this._updateReviewBtn()
-    if (gameManager.ascensions >= 1) this._enable()
+    if (gameManager.forgeLevel >= 1) this._enable()
   }
 
   restartIfRunning() {

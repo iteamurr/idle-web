@@ -19,7 +19,8 @@ function snapshot() {
       wave: gameManager.wave,
       maxWave: gameManager.maxWave,
       essence: gameManager.essence,
-      ascensions: gameManager.ascensions,
+      forgeLevel: gameManager.forgeLevel,
+      pityCounter: gameManager.pityCounter,
       tokens: gameManager.tokens,
       luckyForgeCharges: gameManager.luckyForgeCharges,
       lockpicks: gameManager.lockpicks,
@@ -65,6 +66,8 @@ function load() {
     if (typeof g.lockpicks === 'number') gameManager.lockpicks = g.lockpicks
     if (typeof g.prngSeed === 'number') seedPrng(g.prngSeed)
     gameManager.maxWave = typeof g.maxWave === 'number' ? g.maxWave : gameManager.wave
+    gameManager.forgeLevel = typeof g.forgeLevel === 'number' ? g.forgeLevel : 1
+    gameManager.pityCounter = typeof g.pityCounter === 'number' ? g.pityCounter : 0
 
     equipmentManager.loadState(data.equipment)
 
@@ -75,11 +78,6 @@ function load() {
     if (data.upgrades) {
       upgradeManager.loadState(data.upgrades)
     }
-    // migration: ascensions didn't exist before; derive from essence + spent
-    gameManager.ascensions =
-      typeof g.ascensions === 'number'
-        ? g.ascensions
-        : (g.essence ?? 0) + upgradeManager.getTotalEssenceSpent()
 
     if (data.heroLevel) {
       heroLevelManager.loadState(data.heroLevel)

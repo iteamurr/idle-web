@@ -4,39 +4,11 @@ import { hero } from '../combat/hero.js'
 import { bind } from './bind.js'
 
 const AREAS = [
-  { tier: 'D', name: 'Fields', emoji: '🌾', startWave: 1, endLabel: '1–19', requiredAscensions: 0 },
-  {
-    tier: 'C',
-    name: 'Forest',
-    emoji: '🌲',
-    startWave: 20,
-    endLabel: '20–39',
-    requiredAscensions: 2,
-  },
-  {
-    tier: 'B',
-    name: 'Caverns',
-    emoji: '🪨',
-    startWave: 40,
-    endLabel: '40–79',
-    requiredAscensions: 4,
-  },
-  {
-    tier: 'A',
-    name: 'Ruins',
-    emoji: '🏚',
-    startWave: 80,
-    endLabel: '80–139',
-    requiredAscensions: 7,
-  },
-  {
-    tier: 'S',
-    name: 'Abyss',
-    emoji: '🌋',
-    startWave: 140,
-    endLabel: '140+',
-    requiredAscensions: 11,
-  },
+  { tier: 'D', name: 'Fields', emoji: '🌾', startWave: 1, endLabel: '1–19' },
+  { tier: 'C', name: 'Forest', emoji: '🌲', startWave: 20, endLabel: '20–39' },
+  { tier: 'B', name: 'Caverns', emoji: '🪨', startWave: 40, endLabel: '40–79' },
+  { tier: 'A', name: 'Ruins', emoji: '🏚', startWave: 80, endLabel: '80–139' },
+  { tier: 'S', name: 'Abyss', emoji: '🌋', startWave: 140, endLabel: '140+' },
 ]
 
 export function initMapPanel() {
@@ -49,8 +21,7 @@ export function initMapPanel() {
   }
 
   function isUnlocked(a) {
-    // permanently unlocked after enough ascensions, or reached this run
-    return gameManager.ascensions >= a.requiredAscensions || gameManager.maxWave >= a.startWave
+    return gameManager.maxWave >= a.startWave
   }
 
   function render() {
@@ -61,8 +32,7 @@ export function initMapPanel() {
       const cls = ['map-row', active ? 'map-active' : '', unlocked ? '' : 'map-locked']
         .filter(Boolean)
         .join(' ')
-      const needed = a.requiredAscensions - gameManager.ascensions
-      const lockLabel = unlocked ? '' : `<span class="map-lock">🔒 ${needed}↑</span>`
+      const lockLabel = unlocked ? '' : `<span class="map-lock">🔒</span>`
       return `<div class="${cls}" data-idx="${i}" ${unlocked ? 'role="button" tabindex="0"' : ''}>
         <span class="map-emoji">${a.emoji}</span>
         <span class="map-tier" style="color:var(--tier-${a.tier.toLowerCase()})">[${a.tier}]</span>

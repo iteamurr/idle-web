@@ -10,7 +10,6 @@ class QuestManager extends EventEmitter {
     this._stepIndex = QUEST_CHAINS.map(() => 0)
     this._kills = 0
     this._forges = 0
-    this._lastAscensions = 0
   }
 
   init() {
@@ -23,15 +22,6 @@ class QuestManager extends EventEmitter {
       this._checkProgress()
     })
     gameManager.on('waveChanged', () => {
-      this._checkProgress()
-    })
-    gameManager.on('essenceChanged', () => {
-      // only reset run counters on actual prestige (ascensions increment)
-      if (gameManager.ascensions > this._lastAscensions) {
-        this._lastAscensions = gameManager.ascensions
-        this._kills = 0
-        this._forges = 0
-      }
       this._checkProgress()
     })
   }
@@ -111,7 +101,6 @@ class QuestManager extends EventEmitter {
       stepIndex: [...this._stepIndex],
       kills: this._kills,
       forges: this._forges,
-      lastAscensions: this._lastAscensions,
     }
   }
 
@@ -122,14 +111,13 @@ class QuestManager extends EventEmitter {
     }
     if (typeof data.kills === 'number') this._kills = data.kills
     if (typeof data.forges === 'number') this._forges = data.forges
-    if (typeof data.lastAscensions === 'number') this._lastAscensions = data.lastAscensions
   }
 
   _getProgress(condition) {
     if (condition.type === 'wave') return gameManager.wave
     if (condition.type === 'kills') return this._kills
     if (condition.type === 'forges') return this._forges
-    if (condition.type === 'ascensions') return gameManager.ascensions
+    if (condition.type === 'ascensions') return gameManager.forgeLevel
     return 0
   }
 

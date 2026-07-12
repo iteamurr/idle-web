@@ -4,14 +4,9 @@ import { upgradeManager } from '../core/upgradeManager.js'
 import { tokenTreeManager } from '../core/tokenTreeManager.js'
 import { heroLevelManager } from '../core/heroLevelManager.js'
 import { classManager } from '../core/classManager.js'
-import { BALANCE } from '../core/balance.js'
 const BASE_DAMAGE = 5
 const BASE_INTERVAL_MS = 1500
 const BASE_MAX_HP = 60
-
-function ascBonus(base) {
-  return Math.round(base * (1 + gameManager.ascensions * BALANCE.ASCENSION_STAT_BONUS)) - base
-}
 
 function fmt(base, equip, lvl, asc = 0) {
   let s = `${base}`
@@ -71,19 +66,9 @@ export function initHeroStats() {
     const setHp = equipmentManager.setHpBonus
 
     if (els.hp)
-      els.hp.innerHTML = fmt(
-        BASE_MAX_HP,
-        setHp,
-        lvlHp,
-        ascBonus(BASE_MAX_HP) + upgradeHp + treeHp + classHp
-      )
+      els.hp.innerHTML = fmt(BASE_MAX_HP, setHp, lvlHp, upgradeHp + treeHp + classHp)
     if (els.atk)
-      els.atk.innerHTML = fmt(
-        BASE_DAMAGE,
-        equipAtk,
-        lvlAtk,
-        ascBonus(BASE_DAMAGE) + upgradeAtk + treeAtk
-      )
+      els.atk.innerHTML = fmt(BASE_DAMAGE, equipAtk, lvlAtk, upgradeAtk + treeAtk)
     if (els.spd) els.spd.innerHTML = fmtSpd(upgradeSpd, treeSpdMs, lvlSpd)
     if (els.def) els.def.innerHTML = fmt(0, equipDef, 0)
     if (els.regen) els.regen.innerHTML = fmtRegen(equipRegen, upgradeRegenPct + treeRegenPct)
@@ -95,7 +80,6 @@ export function initHeroStats() {
 
   gameManager.on('equipChanged', update)
   gameManager.on('heroLevelChanged', update)
-  gameManager.on('prestige', update)
   classManager.on('classChanged', update)
   tokenTreeManager.on('treeChanged', update)
   update()
