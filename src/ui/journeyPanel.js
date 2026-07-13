@@ -95,7 +95,6 @@ function syncGating() {
   if (tokenChip) tokenChip.style.display = unlocked.has('tokens') ? '' : 'none'
   if (classTabBtn) classTabBtn.style.display = unlocked.has('classes') ? '' : 'none'
   document.body.classList.toggle('enchants-locked', !unlocked.has('enchants'))
-  document.body.classList.toggle('classes-locked', !unlocked.has('classes'))
   document.body.classList.toggle('lockpicks-locked', !unlocked.has('lockpicks'))
 }
 

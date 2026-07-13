@@ -8,6 +8,13 @@ export function initSidebarToggle() {
   gameManager.on('tokensChanged', updateTokensDisplay)
   updateTokensDisplay()
 
+  const essenceTopCount = document.getElementById('essenceTopCount')
+  function updateEssenceDisplay(n) {
+    if (essenceTopCount) essenceTopCount.textContent = n ?? gameManager.essence
+  }
+  gameManager.on('essenceChanged', updateEssenceDisplay)
+  updateEssenceDisplay()
+
   const tokenChip = document.getElementById('tokenChip')
   const essenceChip = document.getElementById('essenceChip')
   const enemyInfoBtn = document.getElementById('enemyInfoBtn')

@@ -61,7 +61,7 @@ export function initHeroLevelPanel() {
     const xpText = document.getElementById('levelXpCount')
     if (numEl) numEl.textContent = lvl
     if (fill) fill.style.width = pct + '%'
-    if (xpText) xpText.textContent = `${xp} / ${xpNeeded} XP`
+    if (xpText) xpText.textContent = `${Math.floor(xp)} / ${xpNeeded} XP`
   }
 
   function fullUpdate() {

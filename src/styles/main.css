@@ -2114,10 +2114,10 @@ body.enchants-locked .slot-enchant-btn {
 body.lockpicks-locked .lp-extra {
   display: none;
 }
-body.classes-locked .armor-type-badge,
-body.classes-locked .set-complete-badge,
-body.classes-locked .set-partial,
-body.classes-locked #itemArmorType {
+body.lockpicks-locked .armor-type-badge,
+body.lockpicks-locked .set-complete-badge,
+body.lockpicks-locked .set-partial,
+body.lockpicks-locked #itemArmorType {
   display: none !important;
 }
 @keyframes milestone-glow {
