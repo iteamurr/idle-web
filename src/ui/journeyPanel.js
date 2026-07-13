@@ -9,24 +9,24 @@ const MILESTONES = [
     icon: '🔮',
     title: 'Essence',
     desc: 'Power that survives death itself. Spend it on upgrades that never fade — tap ✨.',
-    goal: 'Something lingers after each Ascension. Ascend once to harness it.',
-    check: () => gameManager.forgeLevel >= 1,
+    goal: 'Something lingers after every kill. Defeat your first boss to harness it.',
+    check: () => gameManager.essence > 0,
   },
   {
     id: 'quests',
     icon: '📋',
     title: 'Quests',
     desc: 'Your deeds are being recorded. Kills, forges, victories — all earn lasting rewards.',
-    goal: 'Your deeds are being watched. Ascend twice — and the chronicles will begin.',
-    check: () => gameManager.forgeLevel >= 1,
+    goal: 'Your deeds are being watched. Upgrade the forge twice — and the chronicles will begin.',
+    check: () => gameManager.forgeLevel >= 2,
   },
   {
     id: 'zones',
     icon: '🗺️',
     title: 'New Zones',
     desc: 'The world grows wider with every Ascension. Check the Map to venture further.',
-    goal: 'Beyond the Fields, darker lands wait. Ascend twice to push further.',
-    check: () => gameManager.forgeLevel >= 1,
+    goal: 'Beyond the Fields, darker lands wait. Upgrade the forge to push further.',
+    check: () => gameManager.forgeLevel >= 3,
   },
   {
     id: 'tokens',
@@ -41,16 +41,16 @@ const MILESTONES = [
     icon: '✦',
     title: 'Enchantments',
     desc: 'Your gear can be awakened. Tap ✦ on any equipped item to imbue it with power.',
-    goal: 'The art of enchanting reveals itself after the third Ascension.',
-    check: () => gameManager.forgeLevel >= 1,
+    goal: 'The art of enchanting reveals itself once the forge reaches level 10.',
+    check: () => gameManager.forgeLevel >= 10,
   },
   {
     id: 'lockpicks',
     icon: '📌',
     title: 'Lockpicks',
     desc: 'Treasure chests lurk in combat now. Pick the lock — or lose the loot forever.',
-    goal: 'Rumours of hidden treasure grow with each Ascension. Three — and chests begin to appear.',
-    check: () => gameManager.forgeLevel >= 1,
+    goal: 'Rumours of hidden treasure grow with the forge. Level 10 — and chests begin to appear.',
+    check: () => gameManager.forgeLevel >= 10,
   },
   {
     id: 'classes',
@@ -76,8 +76,8 @@ const MILESTONES = [
     icon: '🌑',
     title: 'The Abyss',
     desc: 'The deepest dungeon opens its maw. Face what waits below — if you dare.',
-    goal: 'Ten Ascensions. One final zone. Keep climbing to earn the right to enter.',
-    check: () => gameManager.forgeLevel >= 1,
+    goal: 'Forge level 35. One final zone. Keep climbing to earn the right to enter.',
+    check: () => gameManager.forgeLevel >= 35,
   },
 ]
 
@@ -160,6 +160,7 @@ export function initJourneyPanel() {
   gameManager.on('equipChanged', render)
   gameManager.on('essenceChanged', render)
   gameManager.on('tokensChanged', render)
+  gameManager.on('forgeLevelChanged', render)
   questManager.on('questUpdated', render)
   classManager.on('classChanged', render)
 }
