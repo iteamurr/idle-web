@@ -185,7 +185,7 @@ class Enemy extends EventEmitter {
       gameManager.fireEnemyKilled(reward)
       heroLevelManager.addXp(reward)
       gameManager.addScraps(reward)
-      if (gameManager.forgeLevel >= 1 && Math.random() < 0.05) gameManager.addLockpicks(1)
+      if (gameManager.forgeLevel >= 10 && Math.random() < 0.05) gameManager.addLockpicks(1)
       hero.restore()
       this.spawnForWave(farmWave)
     } else {
@@ -194,9 +194,9 @@ class Enemy extends EventEmitter {
       const reward = baseReward + eliteBonus
       gameManager.fireEnemyKilled(reward)
       heroLevelManager.addXp(reward)
-      const spawnChest = gameManager.forgeLevel >= 1 && Math.random() < 0.15
+      const spawnChest = gameManager.forgeLevel >= 10 && Math.random() < 0.15
       gameManager.addScraps(reward)
-      if (gameManager.forgeLevel >= 1 && Math.random() < 0.05) gameManager.addLockpicks(1)
+      if (gameManager.forgeLevel >= 10 && Math.random() < 0.05) gameManager.addLockpicks(1)
       hero.restore()
       if (spawnChest) {
         this.spawnChest(gameManager.wave)
