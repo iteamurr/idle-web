@@ -5,7 +5,7 @@ import { speedManager } from '../core/speedManager.js'
 import { heroLevelManager } from '../core/heroLevelManager.js'
 import { EventEmitter } from '../core/eventEmitter.js'
 import { BALANCE } from '../core/balance.js'
-import { getTierForWave } from '../items/itemData.js'
+import { getTierForWave, TIER_ORDER } from '../items/itemData.js'
 
 const ATTACK_INTERVAL_MS = 2000
 
@@ -163,7 +163,7 @@ class Enemy extends EventEmitter {
     this._stopRegenTick()
     if (this.isBoss) {
       gameManager.exitFarmMode()
-      const zoneRank = ['D', 'C', 'B', 'A', 'S'].indexOf(getTierForWave(gameManager.wave))
+      const zoneRank = TIER_ORDER.indexOf(getTierForWave(gameManager.wave))
       const baseEssence = BALANCE.ESSENCE_PER_BOSS_BY_ZONE_RANK[zoneRank]
       const bonusPct = tokenTreeManager.getEssenceBonusPct()
       gameManager.addEssence(Math.round(baseEssence * (1 + bonusPct / 100)))

@@ -1,13 +1,8 @@
 import { gameManager } from '../core/gameManager.js'
-import { BALANCE } from '../core/balance.js'
-
-const TIER_ORDER = ['D', 'C', 'B', 'A', 'S']
+import { TIER_ORDER, forgeTierWeights } from '../items/itemData.js'
 
 function weightsAtLevel(forgeLevel) {
-  const raw = TIER_ORDER.map((t) => {
-    const { base, growth } = BALANCE.FORGE_TIER_WEIGHTS[t]
-    return base * Math.pow(growth, forgeLevel)
-  })
+  const raw = forgeTierWeights(forgeLevel)
   const total = raw.reduce((a, b) => a + b, 0)
   return raw.map((w) => (w / total) * 100)
 }

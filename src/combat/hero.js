@@ -36,7 +36,9 @@ class Hero extends EventEmitter {
     const remaining = classManager.consumeBarrier(raw)
     if (remaining === 0) return
     const gearArmor =
-      equipmentManager.defenseBonus + classManager.getDefenseBonus() + tokenTreeManager.getDefenseBonus()
+      equipmentManager.defenseBonus +
+      classManager.getDefenseBonus() +
+      tokenTreeManager.getDefenseBonus()
     const dmg = Math.max(1, Math.round(remaining / armorMitigationMultiplier(gearArmor)))
     this.hp = Math.max(0, this.hp - dmg)
     this.emit('hpChanged', this.hp, this.maxHp)

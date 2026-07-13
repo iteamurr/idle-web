@@ -1,14 +1,5 @@
 const TIER_RANK = { D: 0, C: 1, B: 2, A: 3, S: 4 }
-const GEAR_SLOTS = [
-  'leftHand',
-  'rightHand',
-  'helmet',
-  'bodyArmor',
-  'boots',
-  'coat',
-  'bag',
-  'ring',
-]
+const GEAR_SLOTS = ['leftHand', 'rightHand', 'helmet', 'bodyArmor', 'boots', 'coat', 'bag', 'ring']
 
 export function computeDps({ baseDamage, gearDamage, attackIntervalMs, abilityAvgDps = 0 }) {
   return (baseDamage + gearDamage) * (1000 / attackIntervalMs) + abilityAvgDps

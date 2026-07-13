@@ -24,6 +24,9 @@ class QuestManager extends EventEmitter {
     gameManager.on('waveChanged', () => {
       this._checkProgress()
     })
+    gameManager.on('forgeLevelChanged', () => {
+      this._checkProgress()
+    })
   }
 
   // Returns the step object for chainIdx/stepIdx — resolves infinite tail if needed

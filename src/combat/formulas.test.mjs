@@ -1,11 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import {
-  computeDps,
-  armorMitigationMultiplier,
-  computeEhp,
-  computeGearScore,
-} from './formulas.js'
+import { computeDps, armorMitigationMultiplier, computeEhp, computeGearScore } from './formulas.js'
 
 test('computeDps: base damage + gear damage over attack interval', () => {
   const dps = computeDps({ baseDamage: 5, gearDamage: 10, attackIntervalMs: 1500 })
@@ -37,7 +32,16 @@ test('computeGearScore: all-D (empty) slots score 0', () => {
 
 test('computeGearScore: all-S slots score 8', () => {
   const allS = {}
-  for (const slot of ['leftHand', 'rightHand', 'helmet', 'bodyArmor', 'boots', 'coat', 'bag', 'ring']) {
+  for (const slot of [
+    'leftHand',
+    'rightHand',
+    'helmet',
+    'bodyArmor',
+    'boots',
+    'coat',
+    'bag',
+    'ring',
+  ]) {
     allS[slot] = { tier: 'S' }
   }
   assert.equal(computeGearScore(allS), 8)
@@ -45,7 +49,16 @@ test('computeGearScore: all-S slots score 8', () => {
 
 test('computeGearScore: all-B slots score 4', () => {
   const allB = {}
-  for (const slot of ['leftHand', 'rightHand', 'helmet', 'bodyArmor', 'boots', 'coat', 'bag', 'ring']) {
+  for (const slot of [
+    'leftHand',
+    'rightHand',
+    'helmet',
+    'bodyArmor',
+    'boots',
+    'coat',
+    'bag',
+    'ring',
+  ]) {
     allB[slot] = { tier: 'B' }
   }
   assert.equal(computeGearScore(allB), 4)

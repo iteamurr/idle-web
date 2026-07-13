@@ -7,14 +7,12 @@
 // against an exponential enemy curve.
 import { BALANCE } from '../src/core/balance.js'
 import { computeDps, computeEhp } from '../src/combat/formulas.js'
-import { STAT_RANGES, getTierForWave } from '../src/items/itemData.js'
+import { STAT_RANGES, getTierForWave, TIER_ORDER as TIERS } from '../src/items/itemData.js'
 
 const BASE_DAMAGE = 5
 const BASE_INTERVAL_MS = 1500
 const BASE_MAX_HP = 60
 const BOSS_ATTACK_INTERVAL_S = 2
-
-const TIERS = ['D', 'C', 'B', 'A', 'S']
 
 function midpoint(group, tier) {
   const [min, max] = STAT_RANGES[group][tier]

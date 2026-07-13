@@ -112,14 +112,19 @@ export function getTierForWave(wave) {
   return ItemTier.S
 }
 
-const TIER_ORDER = ['D', 'C', 'B', 'A', 'S']
+export const TIER_ORDER = ['D', 'C', 'B', 'A', 'S']
 
-export function rollTierForForgeLevel(forgeLevel, { excludeD = false } = {}) {
-  const tiers = excludeD ? TIER_ORDER.slice(1) : TIER_ORDER
-  const weights = tiers.map((t) => {
+// raw (unnormalized) forge weight per tier at a given forgeLevel, in TIER_ORDER order
+export function forgeTierWeights(forgeLevel) {
+  return TIER_ORDER.map((t) => {
     const { base, growth } = BALANCE.FORGE_TIER_WEIGHTS[t]
     return base * Math.pow(growth, forgeLevel)
   })
+}
+
+export function rollTierForForgeLevel(forgeLevel, { excludeD = false } = {}) {
+  const tiers = excludeD ? TIER_ORDER.slice(1) : TIER_ORDER
+  const weights = excludeD ? forgeTierWeights(forgeLevel).slice(1) : forgeTierWeights(forgeLevel)
   const total = weights.reduce((a, b) => a + b, 0)
   let r = prng() * total
   for (let i = 0; i < tiers.length; i++) {

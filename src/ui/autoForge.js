@@ -113,6 +113,9 @@ class AutoForge {
     })
 
     gameManager.on('scrapsChanged', () => this._tryForge())
+    gameManager.on('forgeLevelChanged', () => {
+      if (!this._enabled && gameManager.forgeLevel >= 10) this._enable()
+    })
     newItemPanel.onAlwaysClosed.push(() => this._tryForge())
     itemBox.on('changed', () => this._updateReviewBtn())
   }

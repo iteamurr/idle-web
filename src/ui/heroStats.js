@@ -65,10 +65,8 @@ export function initHeroStats() {
     const classHp = classManager.getHpBonus()
     const setHp = equipmentManager.setHpBonus
 
-    if (els.hp)
-      els.hp.innerHTML = fmt(BASE_MAX_HP, setHp, lvlHp, upgradeHp + treeHp + classHp)
-    if (els.atk)
-      els.atk.innerHTML = fmt(BASE_DAMAGE, equipAtk, lvlAtk, upgradeAtk + treeAtk)
+    if (els.hp) els.hp.innerHTML = fmt(BASE_MAX_HP, setHp, lvlHp, upgradeHp + treeHp + classHp)
+    if (els.atk) els.atk.innerHTML = fmt(BASE_DAMAGE, equipAtk, lvlAtk, upgradeAtk + treeAtk)
     if (els.spd) els.spd.innerHTML = fmtSpd(upgradeSpd, treeSpdMs, lvlSpd)
     if (els.def) els.def.innerHTML = fmt(0, equipDef, 0)
     if (els.regen) els.regen.innerHTML = fmtRegen(equipRegen, upgradeRegenPct + treeRegenPct)
