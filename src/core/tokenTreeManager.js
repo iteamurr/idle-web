@@ -113,7 +113,7 @@ export const TOKEN_TREE = {
     maxLevel: 2,
     requires: ['berserk', 'restoration'],
     questGates: [{ chainId: 'chain-ascend', minStep: 1 }],
-    desc: (lvl) => `+${lvl * 3}% scrap bonus per essence`,
+    desc: (lvl) => `+${lvl === 1 ? 8 : 15}% essence per boss kill`,
     row: 3,
     col: 1,
   },
@@ -217,6 +217,9 @@ class TokenTreeManager extends EventEmitter {
   }
   getCritBonus() {
     return this.getLevel('critEdge') * 3
+  }
+  getEssenceBonusPct() {
+    return [0, 8, 15][this.getLevel('legacy')] ?? 0
   }
 
   getSerializableState() {

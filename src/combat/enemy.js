@@ -1,4 +1,5 @@
 import { gameManager } from '../core/gameManager.js'
+import { tokenTreeManager } from '../core/tokenTreeManager.js'
 import { hero } from './hero.js'
 import { speedManager } from '../core/speedManager.js'
 import { heroLevelManager } from '../core/heroLevelManager.js'
@@ -163,7 +164,9 @@ class Enemy extends EventEmitter {
     if (this.isBoss) {
       gameManager.exitFarmMode()
       const zoneRank = ['D', 'C', 'B', 'A', 'S'].indexOf(getTierForWave(gameManager.wave))
-      gameManager.addEssence(BALANCE.ESSENCE_PER_BOSS_BY_ZONE_RANK[zoneRank])
+      const baseEssence = BALANCE.ESSENCE_PER_BOSS_BY_ZONE_RANK[zoneRank]
+      const bonusPct = tokenTreeManager.getEssenceBonusPct()
+      gameManager.addEssence(Math.round(baseEssence * (1 + bonusPct / 100)))
       const reward = (1 + Math.floor((gameManager.wave - 1) / 5)) * 3
       gameManager.fireEnemyKilled(reward)
       heroLevelManager.addXp(reward)
