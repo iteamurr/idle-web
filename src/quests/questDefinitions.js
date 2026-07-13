@@ -118,26 +118,26 @@ export const QUEST_CHAINS = [
     icon: '🔮',
     steps: [
       {
-        name: 'Ascend Once',
-        condition: { type: 'ascensions', target: 1 },
+        name: 'Upgrade the Forge 10 Times',
+        condition: { type: 'ascensions', target: 10 },
         reward: { type: 'tokens', value: 2 },
       },
       {
-        name: 'Ascend 3 Times',
-        condition: { type: 'ascensions', target: 3 },
+        name: 'Upgrade the Forge 20 Times',
+        condition: { type: 'ascensions', target: 20 },
         reward: { type: 'tokens', value: 3 },
       },
       {
-        name: 'Ascend 7 Times',
-        condition: { type: 'ascensions', target: 7 },
+        name: 'Upgrade the Forge 35 Times',
+        condition: { type: 'ascensions', target: 35 },
         reward: { type: 'essence', value: 1 },
       },
     ],
     infiniteScaling: {
-      seed: 7,
-      additive: 5,
-      round: 1,
-      nameTemplate: (t) => `Ascend ${t} Times`,
+      seed: 35,
+      multiplier: 1.4,
+      round: 5,
+      nameTemplate: (t) => `Upgrade the Forge ${t} Times`,
       rewardCycle: [
         { type: 'tokens', value: 4 },
         { type: 'tokens', value: 5 },
