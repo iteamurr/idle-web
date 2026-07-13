@@ -7,6 +7,9 @@ screenshots/
 # graphify build artifacts (regenerable)
 graphify-out/
 
+# superpowers specs/plans — local working docs, never committed
+docs/superpowers/
+
 # macOS
 .DS_Store
 
