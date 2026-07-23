@@ -4,7 +4,7 @@ const STEPS = [
   { targetId: 'combatArea', text: 'Your hero fights enemies automatically — no clicks needed!' },
   { targetId: 'forgeBtn', text: 'Spend scraps to forge random equipment and grow stronger.' },
   { targetId: 'tabBtnGear', text: 'Equip better items here to survive higher waves.' },
-  { targetId: 'forgeLevelSection', text: 'Upgrade the forge with scraps to craft better gear.' },
+  { targetId: 'flpBadge', text: 'Upgrade the forge with scraps to craft better gear.' },
 ]
 
 export function initTutorial() {
@@ -44,8 +44,8 @@ export function initTutorial() {
     card.style.transform = ''
 
     const target = document.getElementById(s.targetId)
-    if (target) {
-      const rect = target.getBoundingClientRect()
+    const rect = target?.getBoundingClientRect()
+    if (rect && rect.width > 0) {
       const cardH = card.offsetHeight || 90 // matches .tutorial-card CSS
       const cardW = 210
       const margin = 8

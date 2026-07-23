@@ -7,14 +7,16 @@ import { itemBox } from '../items/itemBox.js'
 
 export function initAnvilButton() {
   const btn = document.getElementById('forgeBtn')
-  const costEl = btn.querySelector('.forge-cost')
+  const costNumEl = document.getElementById('forgeCostNum')
+  const lockIconEl = document.getElementById('forgeLockIcon')
 
   function updateState() {
     const locked = !!forgeState.lockedType
     const cost = locked ? 5 : 1
     btn.classList.toggle('disabled', gameManager.scraps < cost)
     btn.classList.toggle('lucky-active', gameManager.luckyForgeCharges > 0 && !locked)
-    if (costEl) costEl.textContent = locked ? '5 scraps (locked)' : '1 scrap'
+    if (costNumEl) costNumEl.textContent = cost
+    if (lockIconEl) lockIconEl.style.display = locked ? '' : 'none'
   }
 
   btn.addEventListener('click', () => {

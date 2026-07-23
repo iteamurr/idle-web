@@ -175,7 +175,7 @@
     <div class="panel-scroll">
 
       <div class="hero-section">
-        <div class="stat-points-header">STAT POINTS: <span id="statPointsAvail">0</span></div>
+        <div class="hero-section-label">STAT POINTS: <span id="statPointsAvail">0</span></div>
         <div class="stat-alloc-list" id="statAllocList"></div>
       </div>
 
@@ -213,20 +213,6 @@
         </div>
       </div>
 
-      <div class="hero-section" id="forgeLevelSection">
-        <div class="hero-section-label">Forge</div>
-        <div class="flp-header">
-          <span class="flp-level">Level <span id="flpLevel">1</span></span>
-          <button class="flp-upgrade-btn" id="flpUpgradeBtn">Улучшить ковальню (<span id="flpCost">6</span> scraps)</button>
-        </div>
-        <table class="flp-table">
-          <thead>
-            <tr><th>Tier</th><th>Now</th><th>Next</th></tr>
-          </thead>
-          <tbody id="flpTiers"></tbody>
-        </table>
-      </div>
-
     </div>
   </div>
 
@@ -242,10 +228,13 @@
     <button class="review-btn" id="reviewBtn" disabled>📦 <span id="reviewCount">0</span></button>
     <div class="forge-btn-wrap" id="forgeBtnWrap">
       <button class="forge-btn disabled" id="forgeBtn">
-        <span class="forge-icon">🔨</span>
-        <span>FORGE</span>
-        <span class="forge-cost">1 scrap</span>
+        <span class="forge-btn-content">
+          <span class="forge-icon">🔨</span>
+          <span>FORGE</span>
+        </span>
+        <span class="forge-cost"><span class="icon">⚙</span><span id="forgeCostNum">1</span><span class="forge-lock-icon" id="forgeLockIcon" style="display:none">🔒</span></span>
       </button>
+      <span class="flp-badge" id="flpBadge">⬆</span>
     </div>
     <button class="auto-forge-btn" id="autoForgeBtn">AUTO</button>
   </div>
@@ -260,23 +249,35 @@
       <div class="gh-desc"></div>
     </div>
   </div>
-  <div class="afs-panel" id="afsPanel">
-    <div class="afs-title">Auto-discard</div>
-    <label class="afs-row">
-      <input type="checkbox" id="afsDiscardWorse" checked>
-      Worse than equipped
-    </label>
-    <label class="afs-row">
-      <input type="checkbox" id="afsDiscardEqual">
-      Equal to equipped
-    </label>
-    <div class="afs-row" style="cursor:default;opacity:0.55;font-size:10px;letter-spacing:0.5px">Always discard:</div>
-    <div class="afs-tiers">
-      <label class="afs-tier" style="color:var(--tier-d)"><input type="checkbox" id="afsDiscardTierD"> D</label>
-      <label class="afs-tier" style="color:var(--tier-c)"><input type="checkbox" id="afsDiscardTierC"> C</label>
-      <label class="afs-tier" style="color:var(--tier-b)"><input type="checkbox" id="afsDiscardTierB"> B</label>
-      <label class="afs-tier" style="color:var(--tier-a)"><input type="checkbox" id="afsDiscardTierA"> A</label>
-      <label class="afs-tier" style="color:var(--tier-s)"><input type="checkbox" id="afsDiscardTierS"> S</label>
+  <div class="br-forge-row">
+    <div class="afs-panel" id="afsPanel">
+      <div class="afs-title">Auto-discard</div>
+      <label class="afs-row">
+        <input type="checkbox" id="afsDiscardWorse" checked>
+        Worse than equipped
+      </label>
+      <label class="afs-row">
+        <input type="checkbox" id="afsDiscardEqual">
+        Equal to equipped
+      </label>
+      <div class="afs-row" style="cursor:default;opacity:0.55;font-size:10px;letter-spacing:0.5px">Always discard:</div>
+      <div class="afs-tiers">
+        <label class="afs-tier" style="color:var(--tier-d)"><input type="checkbox" id="afsDiscardTierD"> D</label>
+        <label class="afs-tier" style="color:var(--tier-c)"><input type="checkbox" id="afsDiscardTierC"> C</label>
+        <label class="afs-tier" style="color:var(--tier-b)"><input type="checkbox" id="afsDiscardTierB"> B</label>
+        <label class="afs-tier" style="color:var(--tier-a)"><input type="checkbox" id="afsDiscardTierA"> A</label>
+        <label class="afs-tier" style="color:var(--tier-s)"><input type="checkbox" id="afsDiscardTierS"> S</label>
+      </div>
+    </div>
+    <div class="flp-panel" id="flpPanel">
+      <div class="afs-title">Forge Level <span id="flpLevel">1</span></div>
+      <table class="flp-table">
+        <thead>
+          <tr><th>Tier</th><th>Now</th><th>Next</th></tr>
+        </thead>
+        <tbody id="flpTiers"></tbody>
+      </table>
+      <button class="flp-upgrade-btn" id="flpUpgradeBtn">Upgrade <span class="icon">⚙</span><span id="flpCost">6</span></button>
     </div>
   </div>
 </div>

@@ -46,7 +46,7 @@ export function initSkillTreePanel() {
       const reqLabels = n.requires.map((r) => SKILL_TREE[r]?.label ?? r).join(', ')
       desc = `🔒 Requires: ${reqLabels}\n${desc}`
     }
-    infoEl.innerHTML = `<div class="tree-info-name"><span>${n.icon} ${n.label}</span>${costLine}</div>
+    infoEl.innerHTML = `<div class="tree-info-name"><span><span class="info-meta">${lvl}/${n.maxLevel} · </span>${n.label}</span>${costLine}</div>
       <div class="tree-info-desc">${desc}</div>`
   }
 

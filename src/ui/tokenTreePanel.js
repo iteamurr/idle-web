@@ -175,7 +175,7 @@ export function initTokenTreePanel() {
 
         const costSpan = state !== 'maxed' ? `Cost: ${tokenTreeManager.getCost(id)} 🪙` : ''
         infoEl.querySelector('.tree-info-name').innerHTML =
-          `<span><span class="info-meta">${level}/${node.maxLevel} · </span>${node.label}</span><span class="info-meta">${costSpan}</span>`
+          `<span><span class="info-meta">${level}/${node.maxLevel} · </span>${node.label}</span><span style="color:var(--brown-pale)">${costSpan}</span>`
         infoEl.querySelector('.tree-info-desc').textContent = descLine
       })
 

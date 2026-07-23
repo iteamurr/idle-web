@@ -12,12 +12,17 @@ export function initForgeLevelPanel() {
   const costEl = document.getElementById('flpCost')
   const upgradeBtn = document.getElementById('flpUpgradeBtn')
   const tiersEl = document.getElementById('flpTiers')
+  const badge = document.getElementById('flpBadge')
+  const panel = document.getElementById('flpPanel')
+  const forgeBtn = document.getElementById('forgeBtn')
   if (!upgradeBtn) return
 
   function render() {
     levelEl.textContent = gameManager.forgeLevel
     costEl.textContent = gameManager.forgeUpgradeCost
-    upgradeBtn.disabled = gameManager.scraps < gameManager.forgeUpgradeCost
+    const canAfford = gameManager.scraps >= gameManager.forgeUpgradeCost
+    upgradeBtn.disabled = !canAfford
+    badge?.classList.toggle('affordable', canAfford)
 
     const nowPct = weightsAtLevel(gameManager.forgeLevel)
     const nextPct = weightsAtLevel(gameManager.forgeLevel + 1)
@@ -30,6 +35,14 @@ export function initForgeLevelPanel() {
   upgradeBtn.addEventListener('click', () => {
     gameManager.purchaseForgeUpgrade()
   })
+
+  badge?.addEventListener('click', (e) => {
+    e.stopPropagation()
+    panel?.classList.toggle('show')
+  })
+
+  badge?.addEventListener('mouseenter', () => forgeBtn?.classList.add('badge-hover'))
+  badge?.addEventListener('mouseleave', () => forgeBtn?.classList.remove('badge-hover'))
 
   gameManager.on('scrapsChanged', render)
   gameManager.on('forgeLevelChanged', render)
