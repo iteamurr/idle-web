@@ -40,7 +40,7 @@ export function initSkillTreePanel() {
     const costLine =
       state === 'maxed'
         ? '<span style="color:var(--gold)">Maxed</span>'
-        : `<span style="color:var(--brown-pale)">Cost: ${cost} 🪙</span>`
+        : `<span style="color:var(--brown-pale)">Cost: ${cost} ✨</span>`
     let desc = n.desc(nextLvl)
     if (state === 'locked') {
       const reqLabels = n.requires.map((r) => SKILL_TREE[r]?.label ?? r).join(', ')
@@ -56,7 +56,7 @@ export function initSkillTreePanel() {
 
     const header = `<div class="tree-header">
       <span class="tree-title">SKILL TREE</span>
-      <span class="tree-balance">🪙 ${gameManager.tokens}</span>
+      <span class="tree-balance">✨ ${gameManager.essence}</span>
     </div>`
 
     if (!cls) {
@@ -137,6 +137,6 @@ export function initSkillTreePanel() {
 
   skillTreeManager.on('treeChanged', render)
   classManager.on('classChanged', render)
-  gameManager.on('tokensChanged', render)
+  gameManager.on('essenceChanged', render)
   render()
 }

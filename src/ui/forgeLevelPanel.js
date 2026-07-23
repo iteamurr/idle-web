@@ -20,7 +20,7 @@ export function initForgeLevelPanel() {
   function render() {
     levelEl.textContent = gameManager.forgeLevel
     costEl.textContent = gameManager.forgeUpgradeCost
-    const canAfford = gameManager.scraps >= gameManager.forgeUpgradeCost
+    const canAfford = gameManager.essence >= gameManager.forgeUpgradeCost
     upgradeBtn.disabled = !canAfford
     badge?.classList.toggle('affordable', canAfford)
 
@@ -44,7 +44,7 @@ export function initForgeLevelPanel() {
   badge?.addEventListener('mouseenter', () => forgeBtn?.classList.add('badge-hover'))
   badge?.addEventListener('mouseleave', () => forgeBtn?.classList.remove('badge-hover'))
 
-  gameManager.on('scrapsChanged', render)
+  gameManager.on('essenceChanged', render)
   gameManager.on('forgeLevelChanged', render)
   render()
 }

@@ -341,13 +341,13 @@ class SkillTreeManager extends EventEmitter {
   canBuy(id) {
     if (!SKILL_TREE[id]) return false
     if (this.isMaxed(id)) return false
-    if (gameManager.tokens < this.getCost(id)) return false
+    if (gameManager.essence < this.getCost(id)) return false
     return this.prereqsMet(id)
   }
 
   buy(id) {
     if (!this.canBuy(id)) return false
-    gameManager.spendTokens(this.getCost(id))
+    gameManager.spendEssence(this.getCost(id))
     this._levels.set(id, this.getLevel(id) + 1)
     this.emit('treeChanged')
     return true

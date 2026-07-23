@@ -32,10 +32,9 @@ class GameManager extends EventEmitter {
 
   purchaseForgeUpgrade() {
     const cost = this.forgeUpgradeCost
-    if (this.scraps < cost) return false
-    this.scraps -= cost
+    if (this.essence < cost) return false
+    this.spendEssence(cost)
     this.forgeLevel++
-    this.emit('scrapsChanged', this.scraps)
     this.emit('forgeLevelChanged', this.forgeLevel)
     return true
   }
