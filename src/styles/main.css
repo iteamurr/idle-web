@@ -1808,8 +1808,8 @@ body {
 /* ─── AUTO-FORGE SETTINGS PANEL ─── */
 .flp-panel {
   display: none;
-  background: rgba(30, 18, 8, 0.92);
-  border: 1px solid var(--brown-dark);
+  background: rgba(20, 10, 5, 0.95);
+  border: 1px solid var(--brown-mid);
   border-radius: 10px;
   padding: 10px 12px;
   flex-direction: column;
@@ -1858,8 +1858,8 @@ body {
 }
 .afs-panel {
   display: none;
-  background: rgba(30, 18, 8, 0.92);
-  border: 1px solid var(--brown-dark);
+  background: rgba(20, 10, 5, 0.95);
+  border: 1px solid var(--brown-mid);
   border-radius: 10px;
   padding: 10px 12px;
   flex-direction: column;
@@ -2454,6 +2454,11 @@ body.lockpicks-locked #itemArmorType {
   gap: 8px;
   align-items: flex-end;
 }
+.afs-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
 .gear-help-panel {
   display: none;
   position: fixed;
@@ -2495,7 +2500,7 @@ body.lockpicks-locked #itemArmorType {
   border-radius: 10px;
   padding: 10px;
   gap: 8px;
-  width: 240px;
+  width: 200px;
 
   &.show {
     display: flex;
