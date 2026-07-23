@@ -17,7 +17,7 @@ const MILESTONES = [
     icon: '📋',
     title: 'Quests',
     desc: 'Your deeds are being recorded. Kills, forges, victories — all earn lasting rewards.',
-    goal: 'Your deeds are being watched. Upgrade the forge twice — and the chronicles will begin.',
+    goal: 'Your deeds are being watched. Upgrade the forge — and the chronicles will begin.',
     check: () => gameManager.forgeLevel >= 2,
   },
   {
@@ -25,7 +25,7 @@ const MILESTONES = [
     icon: '🗺️',
     title: 'New Zones',
     desc: 'The world grows wider with every Ascension. Check the Map to venture further.',
-    goal: 'Beyond the Fields, darker lands wait. Upgrade the forge to push further.',
+    goal: 'Beyond the Fields, darker lands wait. Upgrade the forge one more time to push further.',
     check: () => gameManager.forgeLevel >= 3,
   },
   {

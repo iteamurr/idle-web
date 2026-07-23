@@ -1820,7 +1820,7 @@ body {
   }
 }
 .flp-badge {
-  display: none;
+  display: flex;
   position: absolute;
   top: 8px;
   left: 8px;
@@ -1836,7 +1836,6 @@ body {
   transition: transform 0.15s;
 
   &.affordable {
-    display: flex;
     animation: flp-badge-pulse 1.4s ease-in-out infinite;
   }
 
