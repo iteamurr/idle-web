@@ -1,15 +1,18 @@
 export const BALANCE = Object.freeze({
   // Enemy scaling: HP = ENEMY_HP_BASE * ENEMY_HP_EXP^(wave-1)
-  // exponents are gentle by design: gearScore caps at 8 (no infinite essence
-  // scaling in this spec), so enemy stats can't outrun a capped DPS/EHP ceiling
+  // re-tuned against a sim that models capped gearScore *and* maxed essence-
+  // upgrade/token-tree investment (previously gear-only, which undercounted
+  // real hero power and made high-wave bosses look harder than they are),
+  // checked against every real boss wave's tier-entry/tier-exit extremes
+  // (gameManager.isBossWave() fires every 5 waves, not just tier starts)
   ENEMY_HP_BASE: 15,
-  ENEMY_HP_EXP: 1.012,
+  ENEMY_HP_EXP: 1.015,
   ENEMY_ATK_BASE: 4,
-  ENEMY_ATK_EXP: 1.012,
+  ENEMY_ATK_EXP: 1.007,
 
   // Boss stats vs a normal enemy on the same wave
-  BOSS_HP_MULT: 6,
-  BOSS_ATK_MULT: 3.2,
+  BOSS_HP_MULT: 8.25,
+  BOSS_ATK_MULT: 6,
 
   // Forge upgrade cost: round(FORGE_LEVEL_COST_BASE * FORGE_LEVEL_COST_EXP^forgeLevel)
   // kept low relative to BASE_MAX_SCRAPS=10 (gameManager.js) — max achievable
