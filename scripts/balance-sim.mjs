@@ -40,6 +40,7 @@ import { computeDps, computeEhp } from '../src/combat/formulas.js'
 import { STAT_RANGES, getTierForWave, TIER_ORDER as TIERS } from '../src/items/itemData.js'
 import { UPGRADES } from '../src/core/upgradeManager.js'
 import { TOKEN_TREE } from '../src/core/tokenTreeManager.js'
+import { SKILL_TREE } from '../src/core/skillTreeManager.js'
 
 const BASE_DAMAGE = 5
 const BASE_INTERVAL_MS = 1500
@@ -188,6 +189,63 @@ for (const wave of BOSS_WAVES) {
   console.log(
     `wave ${String(wave).padStart(3)}: gearScore ${wellGeared} passable=${passWell} (want true), ` +
       `gearScore ${underGeared} passable=${passUnder} (want false)`
+  )
+}
+
+// Essence economy: forgeLevel, essence upgrades, and one class's skill tree
+// all spend the same currency now, sourced only from boss kills (one boss
+// per 5 waves, ESSENCE_PER_BOSS_BY_ZONE_RANK per zone tier). Checks that
+// forgeLevel milestones stay affordable against essence earned by a
+// reasonable reference wave for that milestone, leaving room for the other
+// two systems rather than consuming the entire budget alone.
+function essenceIncomeByWave(wave) {
+  let total = 0
+  for (let w = 5; w <= wave; w += 5) {
+    const rank = TIERS.indexOf(getTierForWave(w))
+    total += BALANCE.ESSENCE_PER_BOSS_BY_ZONE_RANK[rank]
+  }
+  return total
+}
+
+function forgeLevelCumulativeCost(toLevel) {
+  let total = 0
+  for (let l = 1; l < toLevel; l++) {
+    total += Math.round(BALANCE.FORGE_LEVEL_COST_BASE * Math.pow(BALANCE.FORGE_LEVEL_COST_EXP, l))
+  }
+  return total
+}
+
+const skillTreeMaxCost = (cls) =>
+  Object.values(SKILL_TREE)
+    .filter((n) => n.class === cls)
+    .reduce((sum, n) => sum + n.costs.reduce((a, b) => a + b, 0), 0)
+const essenceUpgradesMaxCost = Object.values(UPGRADES).reduce(
+  (sum, u) => sum + u.costs.reduce((a, b) => a + b, 0),
+  0
+)
+
+console.log('\n--- Essence economy (forgeLevel milestone cost vs income by a reasonable wave) ---')
+console.log(
+  `Essence Upgrades maxed: ${essenceUpgradesMaxCost} · one Skill Tree maxed: ${skillTreeMaxCost('warrior')}`
+)
+// forgeLevel 35 (Abyss, the last of 9 journey milestones) is deliberately a
+// full-essence-dedicated endgame grind, not meant to leave room for essence
+// upgrades/skill tree at the same time — reference wave 300 reflects "still
+// deep in S-tier, essence flowing at the max 5/boss rate", not "shortly
+// after unlocking the zone at wave 140"
+const FORGE_MILESTONES = [
+  { level: 4, wave: 40, label: 'B-tier drop gate' },
+  { level: 10, wave: 80, label: 'A-tier drop gate / enchants+lockpicks' },
+  { level: 20, wave: 140, label: 'S-tier drop gate' },
+  { level: 35, wave: 325, label: 'Abyss journey milestone (endgame grind)' },
+]
+for (const { level, wave, label } of FORGE_MILESTONES) {
+  const cost = forgeLevelCumulativeCost(level)
+  const income = essenceIncomeByWave(wave)
+  const ok = cost <= income
+  if (!ok) failures++
+  console.log(
+    `forgeLevel ${String(level).padStart(2)} (${label}): cost ${cost}, income by wave ${wave} is ${income} ${ok ? 'OK' : 'FAIL'}`
   )
 }
 

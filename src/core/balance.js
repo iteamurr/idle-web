@@ -15,11 +15,14 @@ export const BALANCE = Object.freeze({
   BOSS_ATK_MULT: 6,
 
   // Forge upgrade cost: round(FORGE_LEVEL_COST_BASE * FORGE_LEVEL_COST_EXP^forgeLevel)
-  // kept low relative to BASE_MAX_SCRAPS=10 (gameManager.js) — max achievable
-  // scrap cap is ~45 with a best-case S-tier bag (+35), so cost must stay
-  // affordable well past forgeLevel 10 or the core loop softlocks
-  FORGE_LEVEL_COST_BASE: 5,
-  FORGE_LEVEL_COST_EXP: 1.15,
+  // kept low relative to essence income (~1-5/boss kill, one boss per 5 waves —
+  // see ESSENCE_PER_BOSS_BY_ZONE_RANK below) since forgeLevel now spends the
+  // same currency as Essence Upgrades and Skill Trees; the prior 5/1.15 was
+  // tuned for scraps (near-unlimited, regenerates every kill) and left over
+  // 5000 cumulative essence to reach forgeLevel 36 — more than 30x the total
+  // essence a wave-200 playthrough earns, softlocking forge progression
+  FORGE_LEVEL_COST_BASE: 2,
+  FORGE_LEVEL_COST_EXP: 1.07,
 
   // Forge tier odds: weight_i(forgeLevel) = base_i * growth_i^forgeLevel, normalized to 100%
   // min = forgeLevel below which the tier has zero weight (hard-gated, not just rare)
