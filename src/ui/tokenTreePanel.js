@@ -19,7 +19,7 @@ const CHAIN_NAMES = {
   'chain-kills': 'Kill quest',
   'chain-wave': 'Wave quest',
   'chain-forges': 'Forge quest',
-  'chain-ascend': 'Ascend quest',
+  'chain-ascend': 'Forge Mastery',
 }
 
 function nodeCenter(row, col) {
