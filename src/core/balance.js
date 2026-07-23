@@ -19,12 +19,13 @@ export const BALANCE = Object.freeze({
   FORGE_LEVEL_COST_EXP: 1.15,
 
   // Forge tier odds: weight_i(forgeLevel) = base_i * growth_i^forgeLevel, normalized to 100%
+  // min = forgeLevel below which the tier has zero weight (hard-gated, not just rare)
   FORGE_TIER_WEIGHTS: {
-    D: { base: 100, growth: 0.85 },
-    C: { base: 20, growth: 1.05 },
-    B: { base: 4, growth: 1.1 },
-    A: { base: 0.5, growth: 1.15 },
-    S: { base: 0.05, growth: 1.22 },
+    D: { base: 100, growth: 0.85, min: 1 },
+    C: { base: 15, growth: 1.03, min: 1 },
+    B: { base: 3, growth: 1.08, min: 4 },
+    A: { base: 0.4, growth: 1.13, min: 10 },
+    S: { base: 0.03, growth: 1.2, min: 20 },
   },
 
   // consecutive D results before the next craft is guaranteed C or above

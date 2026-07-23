@@ -117,7 +117,8 @@ export const TIER_ORDER = ['D', 'C', 'B', 'A', 'S']
 // raw (unnormalized) forge weight per tier at a given forgeLevel, in TIER_ORDER order
 export function forgeTierWeights(forgeLevel) {
   return TIER_ORDER.map((t) => {
-    const { base, growth } = BALANCE.FORGE_TIER_WEIGHTS[t]
+    const { base, growth, min } = BALANCE.FORGE_TIER_WEIGHTS[t]
+    if (forgeLevel < min) return 0
     return base * Math.pow(growth, forgeLevel)
   })
 }
